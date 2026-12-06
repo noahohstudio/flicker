@@ -1,0 +1,101 @@
+/* Flicker · UI, round 3 (Dec 3 2026), built on B · Darkroom from Noah's notes of Dec 3.
+   EB Garamond, upright, regular and medium only (Noah, Dec 3). Never italics (Noah, Dec 2).
+   The ground is black so the photos are the only light; colours follow Paper and ink once it's chosen. */
+
+:root {
+  --black: #000;
+  --ink-1: #d6d2cb;   /* fibre-paper grey, never white: the photos stay brightest */
+  --ink-2: #8f8b84;
+  --ink-3: #5d5a55;
+  --rule: #1f1e1c;
+  --wash: rgba(214, 210, 203, 0.085);
+
+  --serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+
+  /* the design system (Dec 3): three type sizes, five spaces, two eases. Shown on design/ui/system.html. */
+
+  /* type: three sizes, no more (Noah, Dec 3: "Lets lock it down to 2-3 max") */
+  --t-small: 15px;    /* labels, dates, the filter, edge print */
+  --t-body: 18px;     /* everything you read (Noah, Dec 3: "15, 18 and 28") */
+  --t-large: 28px;    /* the title and the one number that matters */
+
+  /* space: five steps (Noah, Dec 3: "we should list consistent buffer sizes") */
+  --s-1: 4px;         /* between photos */
+  --s-2: 8px;         /* photos to the edge of the glass; a label to its line */
+  --s-3: 12px;        /* inside a section */
+  --s-4: 20px;        /* words to the edge of the glass; a section's padding */
+  --s-5: 32px;        /* between sections */
+  --edge: var(--s-4);
+  --gut: var(--s-2);
+  --gap: var(--s-1);
+
+  /* motion: two eases (Noah, Dec 3: "and motion eases") */
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);   /* anything that moves, opens or slides */
+  --ease-fade: linear;                           /* anything that appears or goes */
+  --quick: 200ms;     /* a touch answered */
+  --move: 400ms;      /* a sheet, the details, a photo sliding */
+  --fade: 500ms;      /* a photo coming in */
+  --open: 1600ms;     /* a new roll opening in the library (Noah, Dec 3, on Reveal v9: "Yes, v9") */
+}
+
+* { box-sizing: border-box; }
+html { background: var(--black); scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0; width: 402px; min-height: 874px; position: relative; overflow-x: hidden;
+  background: var(--black); color: var(--ink-1);
+  font-family: var(--serif); font-size: var(--t-body); font-weight: 400; line-height: 1.4;
+  font-synthesis: none; font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+body.fixed { height: 874px; overflow: hidden; }
+
+h1, h2, p, figure, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 1px solid var(--ink-2); outline-offset: 4px; }
+
+.hi { color: var(--ink-1); }
+.mid { color: var(--ink-2); }
+.dim { color: var(--ink-3); }
+.s { font-size: var(--t-small); }
+.xs { font-size: var(--t-small); letter-spacing: 0.01em; }
+.pad { padding-left: var(--edge); padding-right: var(--edge); }
+
+/* iOS status bar: system chrome, so it keeps the system face */
+.sb {
+  position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 40;
+  color: #f2f0ec; font: 600 16px/1 var(--sys); letter-spacing: -0.01em; pointer-events: none;
+}
+.sb .t { position: absolute; left: 0; width: 138px; top: 20px; text-align: center; }
+.sb .i { position: absolute; right: 0; width: 138px; top: 21px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.sb svg { display: block; }
+
+/* top bar: the way back sits small at the top left, as in the Camera app */
+.bar { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--edge) - 10px); }
+.bar a, .bar button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; color: var(--ink-2); }
+.bar .back::before {
+  content: ""; width: 9px; height: 9px; margin-left: 4px;
+  border-left: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg);
+}
+
+/* photos: frames are never cropped unless the grid asks for squares */
+.ph { position: relative; display: block; overflow: hidden; background: #0b0b0a; }
+.ph > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--quick) var(--ease-fade); }
+.bw > img { filter: grayscale(1) contrast(1.08) brightness(0.97) sepia(0.07); }
+.digi > img { filter: saturate(1.4) contrast(1.12); }
+.daylook > img { filter: saturate(0.94) sepia(0.05); }
+
+/* never italics (Noah, Dec 2) */
+*, *::before, *::after { font-style: normal !important; }
+
+/* the type a step up (Noah, Dec 3, on the Camera app comparison: "I'm noticing that our text is very small - could it be
+   helpful to make it slightly bigger?" and "our icon too"; chosen, "15, 18 and 28"). The library icon grows with it
+   (31 by 26, was 27 by 23). ?type=16 still shows the step not taken (16, 19, 28). */
+.libicon svg { width: 31px; height: 26px; }
+html.type-16 { --t-small: 16px; --t-body: 19px; }
+html.type-16 .libicon svg { width: 35px; height: 30px; }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<meta name="robots" content="noindex">
+<title>Out of film v2 · Flicker round 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Flicker · UI round 3: out of film, in its two states (Noah, Dec 3: "we need a screen for when you have no more
+     film left, or when you have a voucher for an extra"). v2, from Noah's notes on v1 (Dec 3): "the captions are
+     redundant. The only caption should be if they user needs one more, with an option to tap into that" and "vouchers
+     are also time-sensitive, with maybe a week expiry date?". Built on Camera v4 · B. */
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: #000; }
+  body { min-height: 100vh; color: #d6d2cb; font-family: "EB Garamond", Georgia, serif; font-synthesis: none; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center; padding: 48px 40px; }
+  .intro { width: 844px; display: flex; justify-content: space-between; align-items: baseline; }
+  .intro h1 { font-size: 28px; font-weight: 400; }
+  .intro p { font-size: 14px; color: #8f8b84; max-width: 460px; text-align: right; }
+  .row { display: flex; gap: 40px; margin-top: 28px; }
+  .col .k { font-size: 17px; }
+  .col iframe { display: block; width: 402px; height: 874px; margin-top: 12px; border: 0; border-radius: 40px; background: #000; box-shadow: 0 0 0 1px #1f1e1c; }
+</style>
+</head>
+<body>
+<div class="intro"><h1>Out of film</h1><p>All 12 taken. The line under the frame already says when they develop, so the only words are about one more roll. A voucher lasts a week.</p></div>
+<div class="row">
+  <div class="col"><p class="k">No film left</p><iframe src="camera.html?v=h&out=none" title="No film left" scrolling="no"></iframe></div>
+  <div class="col"><p class="k">A voucher for one more roll</p><iframe src="camera.html?v=h&out=voucher" title="A voucher for one more roll" scrolling="no"></iframe></div>
+</div>
+</body>
+</html>

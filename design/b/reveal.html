@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Reveal – Flicker B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="screen reveal">
+<div class="top s mid ui">Your Day roll is back</div>
+<div class="tray">
+  <figure class="print develops" style="--src:url(../photos/portrait__day.jpg);aspect-ratio:900/1200" id="pr"><img src="../photos/portrait__day.jpg" alt="A young man in round glasses"></figure>
+  <div class="under ui"><span class="hi" id="no">1</span> of 12</div>
+</div>
+<p class="wait s dim">Developing</p>
+<div class="acts pair ui"><button class="btn" id="next">Next frame</button><a class="btn" href="sheet.html">See all 12</a></div>
+</main>
+<script>
+  const frames = [
+    ['portrait__day', 900, 1200, 'Monday 30 November'], ['ref01', 640, 424, 'Monday 30 November'],
+    ['ref03', 640, 509, 'Tuesday 1 December'], ['ref05', 640, 507, 'Tuesday 1 December'],
+    ['ref08', 640, 450, 'Tuesday 1 December'], ['nest__day', 1200, 900, 'Thursday 3 December'],
+    ['ref10', 640, 421, 'Friday 4 December'], ['ref07', 640, 473, 'Saturday 5 December'],
+    ['ref02', 640, 468, 'Saturday 5 December'], ['ref01', 640, 424, 'Saturday 5 December'],
+    ['ref05', 640, 507, 'Sunday 6 December'], ['ref03', 640, 509, 'Sunday 6 December']
+  ];
+  let i = 0;
+  const pr = document.getElementById('pr'), img = pr.querySelector('img'), next = document.getElementById('next');
+  next.addEventListener('click', () => {
+    if (i >= 11) { location.href = 'sheet.html'; return; }
+    i += 1;
+    const [f, w, h, d] = frames[i];
+    pr.classList.remove('develops'); void pr.offsetWidth;
+    pr.style.setProperty('--src', 'url(../photos/' + f + '.jpg)');
+    pr.style.setProperty('--delay', '0.15s');
+    pr.style.aspectRatio = w + '/' + h;
+    img.src = '../photos/' + f + '.jpg';
+    pr.classList.add('develops');
+    document.getElementById('no').textContent = i + 1;
+    if (i === 11) next.textContent = 'See the roll';
+  });
+</script>
+</body>
+</html>

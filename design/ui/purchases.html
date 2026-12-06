@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Purchases · Flicker round 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* Flecker · the two purchases, Purchases v1 (Dec 5). Noah, Dec 5: "these screens for purchases are not very well
+     constructed. So I want to just touch back up on those and how they, you know, loop back into our flow after you're
+     done with them". Each rendition walks One more roll (bought and on a voucher) and Develop early, step by step, in
+     the chosen camera and library. Every phone is live: buy.js does the purchase, ?step= opens it at rest on a step.
+     ?v=a straight to Apple · ?v=b a shelf first · ?v=c in place */
+  * { font-style: normal !important; }
+  body { width: auto; min-height: 100vh; padding: var(--s-5) var(--s-5) 64px; }
+  .top { max-width: 760px; }
+  h1 { font-size: var(--t-large); font-weight: 400; line-height: 1.15; }
+  .lead { margin-top: var(--s-3); color: var(--ink-2); }
+  .notes { margin-top: var(--s-4); font-size: var(--t-small); color: var(--ink-2); display: grid; gap: var(--s-2); }
+  .notes b { font-weight: 400; color: var(--ink-1); }
+  section { margin-top: 48px; }
+  .head { display: flex; align-items: baseline; gap: var(--s-4); }
+  .head h2 { font-size: var(--t-body); font-weight: 400; }
+  .head button { font-size: var(--t-small); color: var(--ink-3); min-height: 32px; }
+  .head button:hover { color: var(--ink-2); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-4); margin-top: var(--s-3); }
+  .step .k { font-size: var(--t-small); color: var(--ink-2); max-width: 241px; min-height: 42px; }
+  .step .k span { color: var(--ink-3); margin-right: var(--s-1); }
+  .phone { position: relative; width: 241px; height: 524px; margin-top: var(--s-2); border-radius: 29px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); background: #000; }
+  .phone iframe { position: absolute; left: 0; top: 0; width: 402px; height: 874px; border: 0; transform: scale(0.6); transform-origin: 0 0; background: #000; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="notes">
+    <p><b>Coming back.</b> Bought, you land where you started, changed in place: the camera lights up again with 12 frames, or the countdown says Developing and the roll opens, as it does on Monday. Cancelled, or a tap outside, and nothing has changed. Nothing opens another page, so no earlier version can show.</p>
+    <p><b>Apple’s sheet</b> is drawn here as a stand-in, in the system’s type and the phone’s dark appearance. The real one is Apple’s own and can’t be styled. The price comes from the App Store for each country; $1.99 is the price in the United States.</p>
+    <p><b>Develop early</b> takes the frames not yet taken with the roll, as film would. That’s a stand-in until you decide [?] (launch plan, question 1).</p>
+    <p>Every phone is live. To feel it on a real roll, open Play and choose A, B or C beside the phone.</p>
+  </div>
+</div>
+<div id="flows"></div>
+<script>
+  const V = ['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('v')) ? new URLSearchParams(location.search).get('v') : 'a';
+  const R = {
+    a: { title: 'Purchases v1 · A, straight to Apple', lead: 'The tap brings Apple’s purchase sheet at once, with nothing of ours in between. The closest to your note of December 4: “Maybe it’s like very simple to just press reload and then you get charged.” With a voucher there’s nothing to pay, so the roll loads at once.' },
+    b: { title: 'Purchases v1 · B, a shelf first', lead: 'A small sheet of ours comes up first, the way the film sheet does: what you get in one line, and one button with the price. Apple’s sheet then comes over it; cancel that and you’re back on the shelf. With a voucher the shelf asks once, and there’s no Apple sheet.' },
+    c: { title: 'Purchases v1 · C, in place', lead: 'No sheet of ours: the words you tapped open into the offer where they are, one line and one button with the price, then Apple’s sheet. A tap anywhere else folds it back. With a voucher there’s nothing to pay, so the roll loads at once.' },
+  }[V];
+  document.getElementById('title').textContent = R.title;
+  document.getElementById('lead').textContent = R.lead;
+  document.title = R.title + ' · Flecker';
+
+  const cam = (x) => `camera.html?v=m&s=during&buy=${V}${x}`, lib = (x) => `library.html?buy=${V}${x}`;
+  const OFFER = { b: 'Our shelf', c: 'The offer, in place' }[V];
+  const flows = [
+    { name: 'One more roll', steps: [
+      ['Out of film. Tap Need one more roll?', cam('&out=none')],
+      ...(V === 'a' ? [] : [[OFFER, cam('&out=none&step=offer')]]),
+      ['Apple’s sheet, $1.99', cam('&out=none&step=apple')],
+      ['Back in the camera, 12 frames', cam('&left=12')],
+    ] },
+    { name: 'One more roll, with a voucher', steps: [
+      ['Out of film, with a voucher. Tap Load one more roll', cam('&out=voucher')],
+      ...(V === 'b' ? [['Our shelf', cam('&out=voucher&step=offer')]] : []),
+      ['Back in the camera, 12 frames', cam('&left=12')],
+    ] },
+    { name: 'Develop early', steps: [
+      ['The library. Tap the countdown', lib('')],
+      ...(V === 'a' ? [] : [[OFFER, lib('&step=offer')]]),
+      ['Apple’s sheet, $1.99', lib('&step=apple')],
+      ['Developing, then the roll opens, as on Monday', 'reveal-v11.html?full'],
+    ] },
+  ];
+  document.getElementById('flows').innerHTML = flows.map((f, i) => `<section><div class="head"><h2>${f.name}</h2><button type="button" data-again="${i}">Start again</button></div>
+    <div class="row" id="row${i}">${f.steps.map(([k, src], n) => `<div class="step"><p class="k"><span>${n + 1}</span>${k}</p><div class="phone"><iframe src="${src}" title="${k}" scrolling="no" loading="lazy"></iframe></div></div>`).join('')}</div></section>`).join('');
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-again]'); if (!b) return;
+    document.querySelectorAll(`#row${b.dataset.again} iframe`).forEach((f) => { f.src = f.src; });
+  });
+</script>
+</body>
+</html>

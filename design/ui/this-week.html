@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<meta name="robots" content="noindex">
+<title>This week · Flicker round 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Flicker · UI round 3: this week, its own section at the top of the library, in its three moments.
+     Noah, Dec 3: "with a countdown for next roll/week. Before you shoot anything, during your shooting week, and
+     after you're all done, waiting for it to develop." ?count=line|words */
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: #000; }
+  body { min-height: 100vh; color: #d6d2cb; font-family: "EB Garamond", Georgia, serif; font-synthesis: none; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; align-items: center; padding: 56px 40px; }
+  .intro { width: 1286px; display: flex; justify-content: space-between; align-items: baseline; }
+  .intro h1 { font-size: 28px; font-weight: 400; }
+  .intro p { font-size: 16px; color: #8f8b84; max-width: 620px; text-align: right; }
+  .row { display: flex; gap: 40px; margin-top: 36px; }
+  .col .k { font-size: 19px; }
+  .col .t { font-size: 14px; color: #5d5a55; margin-top: 2px; }
+  .col iframe { display: block; width: 402px; height: 560px; margin-top: 14px; border: 0; border-radius: 28px; background: #000; box-shadow: 0 0 0 1px #1f1e1c; }
+</style>
+</head>
+<body>
+<script>
+  const c = new URLSearchParams(location.search).get('count'), count = ['words', 'clock'].includes(c) ? c : 'line';
+  const WHY = {
+    line: 'The week as one line, Monday to Monday. Each mark is a frame, set where you took it. The line that’s left is the wait.',
+    words: 'No picture at all. Frames left, and when the roll develops, in words.',
+    clock: 'The Lab’s clock, carried into the library. It runs to the second, down to Monday at 8 am. When all 12 are taken, the section reads At the lab and keeps the Lab’s way to one more roll.',
+  };
+  const M = [
+    ['before', 'Before you shoot', 'Monday 30 November, 9:02 am'],
+    ['during', 'During the week', 'Thursday 3 December, 8:14 am'],
+    ['waiting', 'All taken, waiting for Monday', 'Saturday 5 December, 9:30 pm'],
+  ];
+  document.body.innerHTML = `<div class="intro"><h1>This week</h1><p>${WHY[count]}</p></div>
+    <div class="row">${M.map(([s, k, t]) => `<div class="col"><p class="k">${k}</p><p class="t">${t}</p>
+      <iframe src="library.html?s=${s}&count=${count}&week=none&settings=none&back=none" title="${k}" scrolling="no"></iframe></div>`).join('')}</div>`;
+  // week, settings and back set to none: the library as it was on Dec 3, now that the latest is its default
+</script>
+</body>
+</html>

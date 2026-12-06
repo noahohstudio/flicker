@@ -1,0 +1,168 @@
+/* Flicker · A · Gallery — a photo book.
+   Paper, ink, Libre Caslon in two optical cuts (Display for titles, Text for reading and captions).
+   Each roll is a small book of twelve plates. The camera is the one dark page. */
+
+:root {
+  /* desk tokens */
+  --photo-margin: 20px;
+  --type-scale: 1;
+  --ui: 0.85;
+  --corner: 0px;
+
+  /* paper and ink */
+  --paper: #f0efeb;      /* uncoated, near-neutral */
+  --paper-2: #e3e1db;    /* an empty plate, a sheet of tissue */
+  --ink: #1d1c1a;        /* printed black */
+  --ink-2: #6e6b65;      /* caption grey */
+  --rule: #cdcac3;
+  --night: #121211;      /* the camera */
+  --on-night: #ecebe6;
+
+  --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --text: "Libre Caslon Text", Georgia, serif;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+/* derived values live on body so they follow the tokens wherever the desk sets them */
+body {
+  --m: calc(var(--photo-margin) * 1.4);                 /* plate inset */
+  --g: max(24px, calc(var(--photo-margin) * 1.4));      /* text gutter */
+  --t-xs: calc(11px * var(--type-scale));
+  --t-cap: calc(12.5px * var(--type-scale));
+  --t-sm: calc(14px * var(--type-scale));
+  --t-body: calc(16px * var(--type-scale));
+  --t-lead: calc(18px * var(--type-scale));
+  --t-h3: calc(23px * var(--type-scale));
+  --t-h2: calc(29px * var(--type-scale));
+  --t-h1: calc(36px * var(--type-scale));
+  --t-xl: calc(58px * var(--type-scale));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); scrollbar-width: none; -webkit-text-size-adjust: 100%; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+body {
+  width: 402px;
+  min-height: 874px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; }
+:focus-visible { outline: 1.5px solid currentColor; outline-offset: 3px; }
+
+/* ── page frame ───────────────────────────────────────────── */
+.pg {
+  position: relative;
+  width: 402px;
+  height: 874px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 103px 0 34px;            /* status bar + running head / home indicator */
+}
+.pg > * { flex-shrink: 0; }
+.pg.bare { padding-top: 59px; }      /* no running head */
+.pg.scroll { height: auto; min-height: 874px; overflow: visible; padding-bottom: 64px; }
+.wrap { padding-inline: var(--g); }
+.grow { flex: 1 1 auto; }
+.center { text-align: center; }
+
+/* ── status bar (the phone's, not ours) ───────────────────── */
+.sb {
+  position: absolute; top: 0; left: 0; right: 0; height: 59px; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 3px 30px 0 50px;
+  font: 600 17px/1 var(--sys); letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink); opacity: var(--ui); pointer-events: none;
+}
+.sb .ic { display: flex; gap: 6px; align-items: center; }
+.sb svg { display: block; fill: currentColor; }
+.sb.light { color: #fff; opacity: 1; }
+
+/* ── running head ─────────────────────────────────────────── */
+.head {
+  position: absolute; top: 59px; left: 0; right: 0; height: 44px; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--g);
+  font-size: var(--t-sm); color: var(--ink);
+  opacity: var(--ui);
+}
+.head a, .head span { display: flex; align-items: center; gap: 7px; min-height: 44px; }
+.head .back { font-style: normal; margin-left: -2px; }
+.head .back svg { width: 7px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.3; }
+.head .r { color: var(--ink-2); }
+
+/* ── type ─────────────────────────────────────────────────── */
+.h1 { font-family: var(--display); font-weight: 400; font-size: var(--t-h1); line-height: 1.07; letter-spacing: -0.003em; text-wrap: balance; }
+.h2 { font-family: var(--display); font-weight: 400; font-size: var(--t-h2); line-height: 1.1; }
+.h3 { font-family: var(--display); font-weight: 400; font-size: var(--t-h3); line-height: 1.15; }
+.lede { font-size: var(--t-lead); line-height: 1.5; }
+.body { font-size: var(--t-body); line-height: 1.6; }
+.meta { font-size: var(--t-sm); line-height: 1.45; color: var(--ink-2); opacity: var(--ui); }
+.cap { font-size: var(--t-cap); line-height: 1.4; opacity: var(--ui); }
+.it { font-style: normal; }
+.lining { font-variant-numeric: lining-nums; }
+
+/* ── plates ───────────────────────────────────────────────── */
+.plate { margin: 0 var(--m); }
+.plate img { width: 100%; height: auto; border-radius: var(--corner); }
+.plate figcaption, figcaption.cap {
+  display: flex; gap: 0.95em; align-items: baseline;
+  margin-top: 10px;
+  font-size: var(--t-cap); line-height: 1.4; color: var(--ink);
+  opacity: var(--ui);
+}
+.no { min-width: 1.3em; }
+
+/* how the three stocks are mocked on reference frames */
+.mono { filter: grayscale(1) sepia(0.12) contrast(1.06) brightness(1.02); }
+.digi { filter: saturate(1.35) contrast(1.12); }
+.day  { filter: sepia(0.1) saturate(0.98) brightness(1.02); }
+
+/* ── actions ──────────────────────────────────────────────── */
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  height: 54px; margin: 0 var(--g);
+  border: 1px solid var(--ink); color: var(--ink);
+  font-size: var(--t-lead); letter-spacing: 0.005em;
+  opacity: var(--ui);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn:active { background: var(--ink); color: var(--paper); }
+.link {
+  font-style: normal; font-size: var(--t-body);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  text-decoration-color: rgba(29, 28, 26, 0.35);
+  opacity: var(--ui);
+}
+.links { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+.links a { display: flex; align-items: center; min-height: 48px; }
+
+.rule { height: 1px; background: var(--rule); border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; transition-duration: 0.001s !important; }
+}
+
+/* ── tissue: the glassine sheet that covers a plate until Monday ── */
+.tissue-paper {
+  background-color: rgba(229, 227, 221, 0.93);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.42' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 0.98 0 0 0 0.22 0'/%3E%3C/filter%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.29 0 0 0 0 0.27 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 45%, rgba(0,0,0,0.025));
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+}
+
+/* Never italics (Noah, Dec 2). This covers <i>, <em> and the like, which browsers set italic by default. */
+*, *::before, *::after { font-style: normal !important; }

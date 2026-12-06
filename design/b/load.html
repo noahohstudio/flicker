@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Load a roll – Flicker B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="screen load">
+<div class="sb"><span class="t">8:14</span><span class="i"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M8 11.6 10.4 9a3.4 3.4 0 0 0-4.8 0Z"/><path d="M8 5.6c1.6 0 3 .6 4.1 1.6l1.3-1.4A7.7 7.7 0 0 0 8 3.6c-2.1 0-4 .8-5.4 2.2l1.3 1.4C5 6.2 6.4 5.6 8 5.6Z"/><path d="M8 2c2.6 0 5 1 6.7 2.7L16 3.3A11.3 11.3 0 0 0 8 0C4.9 0 2.1 1.3 0 3.3l1.3 1.4A9.4 9.4 0 0 1 8 2Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="16" height="9" rx="2.1" fill="currentColor"/><path d="M25 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1Z" fill="currentColor" fill-opacity=".45"/></svg></span></div>
+<h1 class="h1 pad" style="margin-top:28px">Load a roll</h1>
+<p class="lead pad ui" style="margin-top:4px">One stock for all 12 frames.</p>
+<div class="stocks">
+  <button class="stock on" data-stock="Day" aria-pressed="true"><span class="print " style="--src:url(../photos/portrait__day.jpg)"><img src="../photos/portrait__day.jpg" alt="Day sample"></span><span class="txt"><span class="name">Day</span><span class="look">Everyday colour. Warm, gentle, glowing highlights.</span><span class="for">Walks, friends, dinners, golden hour</span></span></button>
+  <button class="stock" data-stock="Mono" aria-pressed="false"><span class="print " style="--src:url(../photos/portrait__mono.jpg)"><img src="../photos/portrait__mono.jpg" alt="Mono sample"></span><span class="txt"><span class="name">Mono</span><span class="look">Black and white. Soft, grainy, a warm print.</span><span class="for">People, moments, night, mood</span></span></button>
+  <button class="stock" data-stock="Digi" aria-pressed="false"><span class="print " style="--src:url(../photos/portrait__digi.jpg)"><img src="../photos/portrait__digi.jpg" alt="Digi sample"></span><span class="txt"><span class="name">Digi</span><span class="look">2000s digicam. Punchy, crisp, little grain.</span><span class="for">Nights out, colour</span></span></button>
+</div>
+<div class="foot pad ui"><a class="btn" id="go" href="camera.html">Load Day</a></div>
+</main>
+<script>
+  const go = document.getElementById('go');
+  document.querySelectorAll('.stock').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.stock').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+    go.textContent = 'Load ' + b.dataset.stock;
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Develop: from RAW to film</title>
+<style>
+  :root {
+    --paper: #1D1D1F;
+    --ink: #F5F5F7;
+    --ink-2: #A1A1A6;
+    --ink-3: #86868B;
+    --rule: #38383A;
+    --bar: rgba(29, 29, 31, 0.92);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; min-width: 1440px; background: var(--paper); color: var(--ink); font: 300 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, figure, ul, ol, table { margin: 0; }
+  h1, h2, h3, button, th, strong, b { font-weight: 300; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+  .num, table { font-variant-numeric: tabular-nums; }
+  .wrap { width: 1440px; margin: 0 auto; padding: 0 80px; }
+
+  /* Reading progress */
+  .progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 20; pointer-events: none; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--ink); }
+
+  /* Header */
+  header.wrap { padding-top: 112px; padding-bottom: 72px; }
+  h1 { font-size: 64px; line-height: 1.02; letter-spacing: -0.035em; }
+  .lede { margin-top: 28px; max-width: 760px; font-size: 21px; line-height: 1.5; color: var(--ink-2); }
+  .lede + .lede { margin-top: 14px; font-size: 17px; color: var(--ink-3); }
+
+  /* Controls */
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--bar); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .bar .wrap { height: 56px; display: flex; align-items: center; gap: 40px; }
+  .bar .here { margin-right: auto; font-size: 15px; color: var(--ink-2); }
+  .ctl { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-3); }
+  .seg { display: flex; border: 1px solid var(--rule); }
+  .seg button { background: none; border: 0; border-right: 1px solid var(--rule); padding: 5px 14px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .seg button:last-child { border-right: 0; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  /* Chain at a glance */
+  .chain { padding: 88px 0 96px; }
+  h2 { font-size: 36px; line-height: 1.08; letter-spacing: -0.025em; }
+  .chain > p { margin-top: 16px; max-width: 760px; color: var(--ink-2); }
+  .thumbs { margin-top: 40px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .thumbs a { text-decoration: none; display: block; }
+  .thumbs img { display: block; width: 100%; aspect-ratio: var(--ar); object-fit: cover; background: #111; }
+  .thumbs span { display: block; margin-top: 10px; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+  .thumbs a:hover span { color: var(--ink); }
+  .thumbs a:first-child span { color: var(--ink-3); }
+
+  .engine { margin-top: 56px; display: grid; grid-template-columns: 1.3fr 28px 1fr 28px 1.4fr 28px 1.2fr 28px 0.7fr; align-items: stretch; }
+  .engine .box { border: 1px solid var(--rule); padding: 18px 18px 20px; }
+  .engine .box h3 { font-size: 17px; line-height: 1.3; }
+  .engine .box p { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  .engine .box p.k { color: var(--ink-3); margin-top: 10px; }
+  .arrow { position: relative; }
+  .arrow::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 1px solid var(--ink-3); }
+  .arrow::after { content: ""; position: absolute; right: 6px; top: calc(50% - 4px); width: 8px; height: 8px; border-top: 1px solid var(--ink-3); border-right: 1px solid var(--ink-3); transform: translateX(1px) rotate(45deg); transform-origin: center; }
+  .engine-note { margin-top: 20px; max-width: 900px; font-size: 15px; color: var(--ink-3); }
+
+  /* Influence sections */
+  section.fx { border-top: 1px solid var(--rule); padding: 80px 0 88px; display: grid; grid-template-columns: 400px 800px; gap: 80px; align-items: start; }
+  .viz { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .portrait .viz { grid-template-columns: 480px 1fr; gap: 40px; }
+  .portrait .viz .aside > :first-child { margin-top: 0; }
+  .fx .text { position: sticky; top: 104px; }
+  .fx .text p { margin-top: 18px; }
+  .fx .text p.film { color: var(--ink); }
+  .fx .text p.ours { color: var(--ink-2); }
+  .fx .text p.small { font-size: 15px; color: var(--ink-3); }
+
+  .cmp .frame { position: relative; overflow: hidden; width: min(800px, calc(640px * var(--ar))); aspect-ratio: var(--ar); background: #111; cursor: ew-resize; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .cmp .layer { position: absolute; inset: 0; }
+  .cmp .layer img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; transform-origin: var(--ox, 50%) var(--oy, 45%); transition: transform 240ms ease; }
+  .cmp.zoomed .layer img { transform: scale(3); }
+  .cmp.zoomed .frame { cursor: crosshair; }
+  .cmp .before { clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+  .cmp .handle { position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 1px; margin-left: -0.5px; background: var(--ink); pointer-events: none; }
+  .cmp .knob { position: absolute; top: 50%; left: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: var(--paper); border: 1px solid var(--ink); display: grid; place-items: center; }
+  .cmp .knob svg { display: block; }
+  .cmp figcaption { margin-top: 14px; width: min(800px, calc(640px * var(--ar))); display: flex; align-items: baseline; gap: 16px; font-size: 13px; color: var(--ink-2); }
+  .cmp figcaption .r { margin-left: auto; text-align: right; }
+  .tools { margin-top: 18px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 16px; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+  .portrait .tools { margin-top: 22px; flex-direction: column; align-items: flex-start; }
+  .btn { background: none; border: 1px solid var(--rule); padding: 5px 14px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .btn:hover { color: var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .note { margin-top: 22px; max-width: 760px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .note[hidden] { display: none; }
+  .issue { margin-top: 14px; max-width: 760px; font-size: 15px; line-height: 1.5; color: var(--ink-2); border-left: 1px solid var(--ink-3); padding-left: 14px; }
+
+  table.nums { margin-top: 40px; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+  .nums th:nth-child(1) { width: 37%; }
+  .nums th:nth-child(n+2) { width: 21%; }
+  .nums th, .nums td { text-align: right; padding: 9px 0 9px 24px; border-top: 1px solid var(--rule); vertical-align: top; color: var(--ink-3); white-space: nowrap; }
+  .nums th:first-child, .nums td:first-child { text-align: left; padding-left: 0; white-space: normal; }
+  .nums thead th { border-top: 0; padding-top: 0; color: var(--ink-3); }
+  .nums tbody tr:last-child td { border-bottom: 1px solid var(--rule); }
+  .nums td:first-child { color: var(--ink-2); }
+  .nums .on { color: var(--ink); }
+  .nums td .u { color: var(--ink-3); }
+
+  .curve { margin-top: 32px; }
+  .curve svg { display: block; overflow: visible; }
+  .curve text { font: 300 12px var(--font); fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .curve .lbl { fill: var(--ink-2); }
+  .curve p { margin-top: 10px; font-size: 13px; color: var(--ink-3); }
+
+  /* Not built yet */
+  .later { border-top: 1px solid var(--rule); padding: 88px 0 120px; }
+  .later > p { margin-top: 16px; max-width: 760px; color: var(--ink-2); }
+  .cands { margin-top: 48px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 80px; }
+  .cand { border-top: 1px solid var(--rule); padding: 28px 0 36px; }
+  .cand h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; }
+  .cand p { margin-top: 10px; color: var(--ink-2); }
+  .cand p.why { font-size: 15px; color: var(--ink-3); }
+
+  footer { border-top: 1px solid var(--rule); padding: 32px 0 64px; font-size: 13px; color: var(--ink-3); }
+  footer a { margin-left: auto; }
+  footer .wrap { display: flex; gap: 32px; }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="wrap">
+  <h1>Develop: from RAW to film</h1>
+  <p class="lede">Nine influences turn a photo into a film photo. Each section below switches on one more, shows what it changes on a real photo, and lists the numbers each stock uses.</p>
+  <p class="lede">These two photos went in as Apple’s finished photos, the fallback path. Real RAW comes later from the phone, and some influences, halation above all, have much more to work with there.</p>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="here" id="here">The chain at a glance</span>
+    <div class="ctl">Photo
+      <div class="seg" role="group" aria-label="Photo">
+        <button type="button" data-photo="portrait" aria-pressed="true">Portrait</button>
+        <button type="button" data-photo="nest" aria-pressed="false">Nest</button>
+      </div>
+    </div>
+    <div class="ctl">Stock
+      <div class="seg" role="group" aria-label="Stock">
+        <button type="button" data-stock="day" aria-pressed="true">Blush</button>
+        <button type="button" data-stock="mono" aria-pressed="false">Mono</button>
+        <button type="button" data-stock="digi" aria-pressed="false">Color</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section class="chain" id="chain" data-title="The chain at a glance">
+  <h2>The chain at a glance</h2>
+  <p>Each step adds to everything before it. Select one to jump to it.</p>
+  <div class="thumbs" id="thumbs"></div>
+
+  <div class="engine" aria-label="Where each influence runs in the engine">
+    <div class="box">
+      <h3>Decode</h3>
+      <p>RAW: Apple’s processing off, scene-linear light, highlights above white kept.</p>
+      <p>Apple’s photo: its squeezed highlights are stretched back a little.</p>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">
+      <h3>Light in the emulsion</h3>
+      <p>Glow, then halation.</p>
+      <p class="k">Linear light, before the film responds.</p>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">
+      <h3>The film</h3>
+      <p>White balance and exposure, colour, tone curve, print toning.</p>
+      <p class="k">Baked into one lookup table per stock: one texture read per pixel on the phone.</p>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">
+      <h3>The print</h3>
+      <p>Softness or sharpness, grain, vignette.</p>
+      <p class="k">Image operations, sized to the frame, not the pixel.</p>
+    </div>
+    <div class="arrow"></div>
+    <div class="box">
+      <h3>Photo</h3>
+      <p>SDR, ready for the roll.</p>
+    </div>
+  </div>
+  <p class="engine-note">The sections follow the order that makes each change easiest to see. In the engine, glow and halation run first, in linear light, before the film curve. That is also where they happen on real film.</p>
+</section>
+
+<!-- 1 -->
+<section class="fx" id="balance" data-k="1" data-title="Film white balance and exposure">
+  <div class="text">
+    <h2>Film white balance and exposure</h2>
+    <p class="film">A roll of colour film is made for one kind of light, usually daylight at about 5,500 K, and it never adjusts. Lamps stay orange, shade stays blue, dusk stays dusk. Negative film also likes a little more light than the meter asks for.</p>
+    <p class="ours">Our engine nudges red against blue (warmth) and green against magenta (tint) by a fixed amount, and adds an exposure bias. On RAW it also decides how much of the iPhone’s own white balance to keep; the rest is pulled toward the film’s 5,500 K.</p>
+    <p class="small">Apple’s photos arrive already neutralised, so on these two only the fixed nudge and the exposure show.</p>
+    <p class="issue">New Dec 2: before this step the develop also undoes the capture’s own exposure, then applies the film’s exposure: the one chosen on the dial, and how far under the film would be in dim light. Most of the brightness is rescued, like a lab printing a thin negative. What shows is grain, milky blacks and flatter shadows when under, finer grain and paler colour when over. See <a href="exposure.html" style="color:inherit">Exposure and low light</a>.</p>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Blush adds about a third of a stop of light and warms the frame: red up 3%, blue down 3%.</p>
+        <p class="note" data-stock="mono">No change for Mono. Black and white film doesn’t record colour, and Mono has no exposure bias.</p>
+        <p class="note" data-stock="digi">Color runs slightly cool and a tenth of a stop under, like a small camera’s auto mode.</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Exposure bias</td><td data-col="day">+0.30 EV</td><td data-col="mono">0 EV</td><td data-col="digi">−0.10 EV</td></tr>
+        <tr><td>Warmth (−1 to 1)</td><td data-col="day">+0.22</td><td data-col="mono">0</td><td data-col="digi">−0.10</td></tr>
+        <tr><td>Tint, green to magenta (−1 to 1)</td><td data-col="day">+0.02</td><td data-col="mono">0</td><td data-col="digi">−0.02</td></tr>
+        <tr><td>Red, green, blue multiplied by</td><td data-col="day">1.031 · 0.999 · 0.970</td><td data-col="mono">1 · 1 · 1</td><td data-col="digi">0.985 · 1.001 · 1.013</td></tr>
+        <tr><td>The film’s own light (RAW only)</td><td data-col="day">5,500 K</td><td data-col="mono">5,500 K</td><td data-col="digi">5,500 K</td></tr>
+        <tr><td>iPhone white balance kept (RAW only)</td><td data-col="day">55%</td><td data-col="mono">80%</td><td data-col="digi">90%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="fx" id="colour" data-k="2" data-title="Colour crosstalk and saturation">
+  <div class="text">
+    <h2>Colour crosstalk and saturation</h2>
+    <p class="film">Colour film has three layers, for red, green and blue light. Each forms a dye, and the dyes aren’t pure: every layer bleeds a little into its neighbours. That gives each film its own colour, softer than a screen’s. Black and white film has one layer, and how sensitive it is to each colour decides which colours print light or dark.</p>
+    <p class="ours">Our engine mixes a little of each channel into the others with a 3 × 3 table, in linear light, then lowers or raises saturation. For Mono, the three channels are blended into one grey with fixed weights.</p>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Blush takes saturation down 12% and leans red a touch warmer.</p>
+        <p class="note" data-stock="mono">Mono weighs red and blue more than the eye does and green less, as panchromatic film does: skin and skies print lighter, leaves darker.</p>
+        <p class="note" data-stock="digi">Color adds 8% saturation and moves green slightly toward blue.</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Red made from R · G · B</td><td data-col="day">1.00 · 0.03 · −0.03</td><td data-col="mono">1 · 0 · 0</td><td data-col="digi">1.00 · 0 · 0</td></tr>
+        <tr><td>Green made from R · G · B</td><td data-col="day">0 · 1.00 · 0</td><td data-col="mono">0 · 1 · 0</td><td data-col="digi">−0.01 · 0.985 · 0.025</td></tr>
+        <tr><td>Blue made from R · G · B</td><td data-col="day">0.02 · 0 · 0.98</td><td data-col="mono">0 · 0 · 1</td><td data-col="digi">0 · 0.01 · 0.99</td></tr>
+        <tr><td>Saturation, linear light</td><td data-col="day">0.88</td><td data-col="mono">not used</td><td data-col="digi">1.08</td></tr>
+        <tr><td>Grey mix R · G · B <span class="u">(the eye: 0.21 · 0.72 · 0.07)</span></td><td data-col="day">not used</td><td data-col="mono">0.30 · 0.56 · 0.14</td><td data-col="digi">not used</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="fx" id="tone" data-k="3" data-title="Tone curve">
+  <div class="text">
+    <h2>Tone curve</h2>
+    <p class="film">Negative film records far more range than paper can show. Printing squeezes it into an S: a toe where shadows fade gently into black, a straight middle, and a long shoulder where highlights roll off instead of clipping. The black is never quite black, the white never quite paper.</p>
+    <p class="ours">Our engine runs each channel through an S-curve measured in stops around mid grey. Toe and shoulder set how steep it is below and above the pivot; black and white set where the print starts and ends. Because it works on each channel, it also adds some saturation in the midtones.</p>
+    <div class="curve">
+      <svg id="curve" width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="The three tone curves"></svg>
+      <p>Stops from mid grey across, printed brightness up. The dashed line is no curve at all: light shown straight, clipped at white.</p>
+    </div>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Blush has the gentlest shoulder and lifted blacks, so highlights keep their detail and nothing goes fully black.</p>
+        <p class="note" data-stock="mono">Mono has the firmest toe and the highest pivot, so mid grey prints a little darker and shadows have weight.</p>
+        <p class="note" data-stock="digi">Color’s curve is the steepest and runs to pure black, which is most of its punch. On the portrait it takes about a fifth of the frame to solid black, and it adds most of the heat in skin under warm light.</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Printed black (0 to 1)</td><td data-col="day">0.035</td><td data-col="mono">0.025</td><td data-col="digi">0</td></tr>
+        <tr><td>Printed white (0 to 1)</td><td data-col="day">0.965</td><td data-col="mono">0.95</td><td data-col="digi">1</td></tr>
+        <tr><td>Toe, contrast in the shadows</td><td data-col="day">0.80</td><td data-col="mono">1.10</td><td data-col="digi">1.00</td></tr>
+        <tr><td>Shoulder, contrast in the highlights</td><td data-col="day">0.62</td><td data-col="mono">0.70</td><td data-col="digi">0.95</td></tr>
+        <tr><td>Pivot, stops from mid grey</td><td data-col="day">+0.15</td><td data-col="mono">+0.30</td><td data-col="digi">+0.10</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="fx" id="print" data-k="4" data-title="Print toning">
+  <div class="text">
+    <h2>Print toning</h2>
+    <p class="film">Each dye layer has its own curve, and they never line up perfectly, so shadows can lean one colour and highlights another. Printers call this crossover. The paper and its chemistry add a tone of their own: a warm fibre paper, a cool shadow.</p>
+    <p class="ours">Our engine shifts each channel’s curve by a fraction of a stop (crossover) and changes its steepness (channel contrast). Then it adds a faint colour to the shadows and another to the highlights, and sets a last saturation.</p>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Blush’s blue channel sits a little later and flatter, so shadows lean cool and highlights lean warm.</p>
+        <p class="note" data-stock="mono">Mono gets only a warm highlight tint, like warm-tone paper.</p>
+        <p class="note" data-stock="digi">Color only adds 2% saturation.</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Crossover R · G · B, stops</td><td data-col="day">−0.04 · 0 · +0.06</td><td data-col="mono">0 · 0 · 0</td><td data-col="digi">0 · 0 · 0</td></tr>
+        <tr><td>Channel contrast R · G · B</td><td data-col="day">1.03 · 1.00 · 0.92</td><td data-col="mono">1 · 1 · 1</td><td data-col="digi">1 · 1 · 1</td></tr>
+        <tr><td>Shadow tint R · G · B</td><td data-col="day">−0.004 · +0.004 · +0.012</td><td data-col="mono">0 · 0 · 0</td><td data-col="digi">0 · 0 · 0</td></tr>
+        <tr><td>Highlight tint R · G · B</td><td data-col="day">+0.012 · +0.004 · −0.012</td><td data-col="mono">+0.010 · +0.004 · −0.008</td><td data-col="digi">0 · 0 · 0</td></tr>
+        <tr><td>Saturation, display</td><td data-col="day">1.00</td><td data-col="mono">not used</td><td data-col="digi">1.02</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="fx" id="halation" data-k="5" data-title="Halation">
+  <div class="text">
+    <h2>Halation</h2>
+    <p class="film">Very bright light passes through the emulsion, bounces off the back of the film and comes back through the red-sensitive layer first. That leaves a red-orange halo around lamps and bright edges. Most films have a backing that absorbs most of it; some cinema films have it removed, so the halo is strong.</p>
+    <p class="ours">Our engine takes only the light above a threshold, blurs it at two sizes, tints it red-orange and adds it back. It runs in linear light before the film curve.</p>
+    <p class="small">Apple’s photos stop at white, so very little light is above the threshold. On RAW a lamp can be several stops brighter than white, and that is where halation shows.</p>
+    <p class="issue">Fixed Dec 2: the RAW decode used to stop at white, so lights and bright walls never got past 1.0 and halation and glow barely showed on RAW. It now keeps up to about 2.3 stops above white. Small lights still glow less than they should, because the sensor itself clips them.</p>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Barely visible on these photos: only the brightest areas spill a little warm light. Use Closer to look.</p>
+        <p class="note" data-stock="mono">None. Mono uses glow instead.</p>
+        <p class="note" data-stock="digi">None. A digital sensor has no film base for light to bounce off.</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Threshold, linear light</td><td data-col="day">0.78</td><td data-col="mono">off</td><td data-col="digi">off</td></tr>
+        <tr><td>Strength</td><td data-col="day">0.30</td><td data-col="mono">0</td><td data-col="digi">0</td></tr>
+        <tr><td>Radius, share of frame width</td><td data-col="day">0.4% and 1.2% <span class="u">(16 and 48 px at 4032)</span></td><td data-col="mono">–</td><td data-col="digi">–</td></tr>
+        <tr><td>Colour R · G · B</td><td data-col="day">1.00 · 0.38 · 0.12</td><td data-col="mono">–</td><td data-col="digi">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="fx" id="glow" data-k="6" data-title="Glow">
+  <div class="text">
+    <h2>Glow</h2>
+    <p class="film">Light also scatters inside the emulsion and in the enlarger, so highlights bloom softly into what’s around them. It is the glow of a print, as opposed to the crispness of a screen.</p>
+    <p class="ours">Our engine uses the same spill as halation, but neutral in colour, wider, and starting from a lower threshold.</p>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Subtle on these photos, for the same reason as halation.</p>
+        <p class="note" data-stock="mono">Mono glows the most of the three; look at the brightest edges.</p>
+        <p class="note" data-stock="digi">None. Digicams were crisp.</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Threshold, linear light</td><td data-col="day">0.62</td><td data-col="mono">0.58</td><td data-col="digi">off</td></tr>
+        <tr><td>Strength</td><td data-col="day">0.10</td><td data-col="mono">0.17</td><td data-col="digi">0</td></tr>
+        <tr><td>Radius, share of frame width</td><td data-col="day">1.8% and 5.4%</td><td data-col="mono">2.0% and 6.0%</td><td data-col="digi">–</td></tr>
+        <tr><td>Colour</td><td data-col="day">neutral</td><td data-col="mono">neutral</td><td data-col="digi">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="fx" id="detail" data-k="7" data-title="Softness or sharpness">
+  <div class="text">
+    <h2>Softness or sharpness</h2>
+    <p class="film">Film and its lenses resolve less fine detail than a phone, which sharpens everything, so edges on film are soft. A 2000s compact did the opposite: strong sharpening in the camera, crisp edges with a thin bright rim.</p>
+    <p class="ours">Our engine gives Blush and Mono a very slight blur after the film curve, and Color an unsharp mask. Both are sized to the frame, so a 12 MP and a 48 MP photo look the same.</p>
+    <p class="small">At the size shown here the change is small. Use Closer to see it.</p>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Blush softens by 0.7 px on a 4032 px frame.</p>
+        <p class="note" data-stock="mono">Mono softens a little more, 0.9 px on a 4032 px frame.</p>
+        <p class="note" data-stock="digi">Color sharpens: look at fine edges like hair, leaves and fabric.</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Softening blur <span class="u">(px at 4032 wide)</span></td><td data-col="day">0.7</td><td data-col="mono">0.9</td><td data-col="digi">0</td></tr>
+        <tr><td>Sharpening strength</td><td data-col="day">0</td><td data-col="mono">0</td><td data-col="digi">0.55</td></tr>
+        <tr><td>Sharpening radius <span class="u">(px at 4032 wide)</span></td><td data-col="day">–</td><td data-col="mono">–</td><td data-col="digi">1.6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="fx" id="grain" data-k="8" data-title="Grain">
+  <div class="text">
+    <h2>Grain</h2>
+    <p class="film">A film image is built from tiny clumps of silver, later clouds of dye, scattered at random, so even a plain wall has texture. It shows most in the midtones and less in deep shadows and bright highlights. Its size is a share of the frame, not of the pixels.</p>
+    <p class="ours">Our engine enlarges random noise to a clump size measured against a 4032 px frame, softens it and adds it to the print. A mask keeps it strongest in the midtones. A mix sets how much is one grey grain and how much differs in each colour.</p>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Blush: fine, mostly grey grain.</p>
+        <p class="note" data-stock="mono">Mono: the most grain, and the largest.</p>
+        <p class="note" data-stock="digi">Color: the least grain and the most colour in it, closer to sensor noise.</p>
+        <p class="issue">Fixed Dec 1: grain used to brighten the photo, by about 10 levels out of 255 at mid grey on Blush, 16 on Mono and 5 on Color. It now leaves the average brightness alone (the self-test checks it), which also gives Mono deeper blacks.</p>
+        <p class="issue">Fixed Dec 2: small develops (the lab grid, previews) used to show several times the grain of the full photo, because clumps smaller than a pixel were drawn at full strength. Now grain at any size looks like the full photo scaled down, within about 10% (the self-test checks it at 1600 and 360 px).</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Amount in the midtones <span class="u">(levels of 255)</span></td><td data-col="day">0.022 <span class="u">(5.6)</span></td><td data-col="mono">0.036 <span class="u">(9.2)</span></td><td data-col="digi">0.010 <span class="u">(2.6)</span></td></tr>
+        <tr><td>Clump size <span class="u">(px at 4032 wide)</span></td><td data-col="day">1.5</td><td data-col="mono">1.9</td><td data-col="digi">1.0</td></tr>
+        <tr><td>Colour in the grain <span class="u">(0 grey, 1 per channel)</span></td><td data-col="day">0.30</td><td data-col="mono">0</td><td data-col="digi">0.70</td></tr>
+        <tr><td>Left in shadows and highlights</td><td data-col="day">25%</td><td data-col="mono">30%</td><td data-col="digi">60%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="fx" id="vignette" data-k="9" data-title="Vignette">
+  <div class="text">
+    <h2>Vignette</h2>
+    <p class="film">Lenses, simple ones most of all, send less light to the corners than to the centre. Printers often darkened the corners on purpose too, to hold the eye inside the frame.</p>
+    <p class="ours">Our engine darkens toward the corners by a set amount, using Core Image’s vignette.</p>
+  </div>
+  <div>
+    <div class="viz">
+      <figure class="cmp"></figure>
+      <div class="aside">
+        <p class="note" data-stock="day">Blush darkens the corners gently.</p>
+        <p class="note" data-stock="mono">Mono a little more.</p>
+        <p class="note" data-stock="digi">None for Color.</p>
+        <div class="tools"><button type="button" class="btn closer" aria-pressed="false">Closer</button><span class="hint">Drag across the photo to move the split.</span></div>
+      </div>
+    </div>
+    <table class="nums">
+      <thead><tr><th></th><th data-col="day">Blush</th><th data-col="mono">Mono</th><th data-col="digi">Color</th></tr></thead>
+      <tbody>
+        <tr><td>Strength</td><td data-col="day">0.25</td><td data-col="mono">0.30</td><td data-col="digi">0</td></tr>
+        <tr><td>Radius <span class="u">(Core Image units)</span></td><td data-col="day">1.6</td><td data-col="mono">1.6</td><td data-col="digi">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="later" id="later" data-title="Not built yet">
+  <h2>Not built yet</h2>
+  <p>Candidates, not decisions. Each one is worth judging on real RAW from the phone before anything is built.</p>
+  <div class="cands">
+    <div class="cand">
+      <h3>Capture a little under</h3>
+      <p>Shoot at −0.3 to −0.7 EV and add the light back in the develop. Highlights keep more headroom, so the film’s gentle shoulder has room to roll them off instead of clipping.</p>
+      <p class="why">The cost is a little more noise in the shadows, which the grain partly hides.</p>
+    </div>
+    <div class="cand">
+      <h3>Skin protection for Color under warm light</h3>
+      <p>Under lamps, Color pushes skin toward orange, mostly through its steep tone curve. Holding back saturation in skin tones only would keep the rest of the frame punchy.</p>
+      <p class="why">Already noted in the stock review: “runs skin too hot under warm light”.</p>
+    </div>
+    <div class="cand">
+      <h3>Color highlights that clip like a small sensor</h3>
+      <p>Color’s curve still rolls off gently near white. A 2000s compact clipped hard, often with a colour shift as one channel ran out before the others. A harder shoulder near white would get closer.</p>
+      <p class="why">Easier to judge on RAW, where highlights go past white.</p>
+    </div>
+    <div class="cand">
+      <h3>Deeper Mono blacks</h3>
+      <p>Mono’s printed black sits at 0.025. Lowering it, or firming the toe, would give deep blacks while the soft shoulder keeps highlights gentle.</p>
+      <p class="why">Matches the note from the references: lower contrast, but deep blacks.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Numbers from engine/Sources/FlickerDevelop/Stock.swift, stocks v2.</span>
+    <span>Images from flicker-develop --stages, 1400 px.</span>
+    <a href="capture.html">Capture: how the RAW camera works</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const STAGES = [
+    { slug: 'source', short: 'Apple’s photo' },
+    { slug: 'balance', title: 'Film white balance and exposure', short: 'White balance and exposure' },
+    { slug: 'colour', title: 'Colour crosstalk and saturation', short: 'Colour' },
+    { slug: 'tone', title: 'Tone curve', short: 'Tone curve' },
+    { slug: 'print', title: 'Print toning', short: 'Print toning' },
+    { slug: 'halation', title: 'Halation', short: 'Halation' },
+    { slug: 'glow', title: 'Glow', short: 'Glow' },
+    { slug: 'detail', title: 'Softness or sharpness', short: 'Softness' },
+    { slug: 'grain', title: 'Grain', short: 'Grain' },
+    { slug: 'vignette', title: 'Vignette', short: 'Vignette' },
+  ];
+  const PHOTOS = { portrait: { ar: 1050 / 1400, origin: [50, 42] }, nest: { ar: 1400 / 1050, origin: [50, 50] } };
+  const STOCKS = {
+    day:  { black: 0.035, white: 0.965, toe: 0.80, shoulder: 0.62, pivot: 0.15, name: 'Blush' },
+    mono: { black: 0.025, white: 0.95,  toe: 1.10, shoulder: 0.70, pivot: 0.30, name: 'Mono' },
+    digi: { black: 0.0,   white: 1.0,   toe: 1.00, shoulder: 0.95, pivot: 0.10, name: 'Color' },
+  };
+
+  const state = { photo: 'portrait', stock: 'day' };
+  try {
+    const saved = JSON.parse(localStorage.getItem('flicker-develop-view') || '{}');
+    if (PHOTOS[saved.photo]) state.photo = saved.photo;
+    if (STOCKS[saved.stock]) state.stock = saved.stock;
+  } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  if (PHOTOS[q.get('photo')]) state.photo = q.get('photo');
+  if (STOCKS[q.get('stock')]) state.stock = q.get('stock');
+
+  const src = (k) => `stages/${state.photo}__${state.stock}__${String(k).padStart(2, '0')}-${STAGES[k].slug}.jpg`;
+  const shortName = (k) => k === 7 ? (state.stock === 'digi' ? 'Sharpness' : 'Softness') : STAGES[k].short;
+
+  // Chain thumbnails
+  const thumbs = document.getElementById('thumbs');
+  STAGES.forEach((s, k) => {
+    const a = document.createElement('a');
+    a.href = k === 0 ? '#chain' : `#${s.slug}`;
+    a.innerHTML = `<img alt="" loading="eager"><span></span>`;
+    thumbs.appendChild(a);
+  });
+
+  // Before / after figures
+  const knob = '<svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M4.5 1 L1 5 L4.5 9 M9.5 1 L13 5 L9.5 9" fill="none" stroke="#F5F5F7" stroke-width="1"/></svg>';
+  const figures = [...document.querySelectorAll('section.fx')].map((sec) => {
+    const k = +sec.dataset.k;
+    const fig = sec.querySelector('.cmp');
+    fig.innerHTML = `
+      <div class="frame">
+        <div class="layer after"><img alt="" loading="lazy"></div>
+        <div class="layer before"><img alt="" loading="lazy"></div>
+        <div class="handle"><div class="knob">${knob}</div></div>
+      </div>
+      <figcaption><span class="l">Before</span><span class="r">After</span></figcaption>`;
+    const frame = fig.querySelector('.frame');
+    const before = fig.querySelector('.before img');
+    const after = fig.querySelector('.after img');
+    const closer = sec.querySelector('.closer');
+    const hint = sec.querySelector('.hint');
+    fig.querySelector('.frame').setAttribute('aria-label', `${STAGES[k].title}: before on the left, after on the right`);
+    let dragging = false;
+    const setSplit = (x) => {
+      const r = frame.getBoundingClientRect();
+      const p = Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100));
+      fig.style.setProperty('--split', p + '%');
+    };
+    const setOrigin = (x, y) => {
+      const r = frame.getBoundingClientRect();
+      fig.style.setProperty('--ox', Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100)) + '%');
+      fig.style.setProperty('--oy', Math.min(100, Math.max(0, ((y - r.top) / r.height) * 100)) + '%');
+    };
+    frame.addEventListener('pointerdown', (e) => { dragging = true; frame.setPointerCapture(e.pointerId); setSplit(e.clientX); });
+    frame.addEventListener('pointermove', (e) => {
+      if (dragging) setSplit(e.clientX);
+      else if (fig.classList.contains('zoomed')) setOrigin(e.clientX, e.clientY);
+    });
+    const stop = () => { dragging = false; };
+    frame.addEventListener('pointerup', stop);
+    frame.addEventListener('pointercancel', stop);
+    closer.addEventListener('click', () => {
+      const on = !fig.classList.contains('zoomed');
+      fig.classList.toggle('zoomed', on);
+      closer.setAttribute('aria-pressed', String(on));
+      hint.textContent = on ? 'Three times closer. Move over the photo to look around, drag to move the split.' : 'Drag across the photo to move the split.';
+    });
+    return { sec, k, fig, before, after };
+  });
+
+  // Tone curve chart
+  function drawCurve() {
+    const svg = document.getElementById('curve');
+    const W = 400, H = 260, L = 34, R = 44, T = 10, B = 30;
+    const x0 = -6, x1 = 4;
+    const sx = (v) => L + ((v - x0) / (x1 - x0)) * (W - L - R);
+    const sy = (v) => T + (1 - v) * (H - T - B);
+    const enc = (v) => v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+    let out = '';
+    for (let s = x0; s <= x1; s += 2) {
+      out += `<line x1="${sx(s)}" y1="${T}" x2="${sx(s)}" y2="${H - B}" stroke="#38383A" stroke-width="1"/>`;
+      out += `<text x="${sx(s)}" y="${H - B + 18}" text-anchor="middle">${s > 0 ? '+' + s : s === 0 ? '0' : '−' + (-s)}</text>`;
+    }
+    [0, 0.5, 1].forEach((v) => {
+      out += `<line x1="${L}" y1="${sy(v)}" x2="${W - R}" y2="${sy(v)}" stroke="#38383A" stroke-width="1"/>`;
+      out += `<text x="${L - 8}" y="${sy(v) + 4}" text-anchor="end">${v}</text>`;
+    });
+    // No curve
+    let d = '';
+    for (let i = 0; i <= 200; i++) {
+      const s = x0 + (i / 200) * (x1 - x0);
+      d += (i ? 'L' : 'M') + sx(s).toFixed(1) + ' ' + sy(Math.min(1, enc(0.18 * Math.pow(2, s)))).toFixed(1);
+    }
+    out += `<path d="${d}" fill="none" stroke="#86868B" stroke-width="1" stroke-dasharray="3 3"/>`;
+    const order = Object.keys(STOCKS).filter((k) => k !== state.stock).concat(state.stock);
+    const ends = Object.keys(STOCKS).map((id) => {
+      const c = STOCKS[id];
+      return { id, y: sy(c.black + (c.white - c.black) / (1 + Math.exp(-c.shoulder * (x1 - c.pivot)))) + 4 };
+    }).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+    const labelY = Object.fromEntries(ends.map((e) => [e.id, e.y]));
+    order.forEach((id) => {
+      const c = STOCKS[id];
+      let p = '';
+      for (let i = 0; i <= 200; i++) {
+        const s = x0 + (i / 200) * (x1 - x0);
+        const dd = s - c.pivot;
+        const k = dd < 0 ? c.toe : c.shoulder;
+        const y = c.black + (c.white - c.black) / (1 + Math.exp(-k * dd));
+        p += (i ? 'L' : 'M') + sx(s).toFixed(1) + ' ' + sy(y).toFixed(1);
+      }
+      const on = id === state.stock;
+      out += `<path d="${p}" fill="none" stroke="${on ? '#F5F5F7' : '#86868B'}" stroke-width="${on ? 1.5 : 1}"/>`;
+      out += `<text x="${W - R + 6}" y="${labelY[id]}" ${on ? 'style="fill:#F5F5F7"' : ''}>${c.name}</text>`;
+    });
+    svg.innerHTML = out;
+  }
+
+  function render() {
+    const ar = PHOTOS[state.photo].ar;
+    document.documentElement.style.setProperty('--ar', ar);
+    document.body.classList.toggle('portrait', ar < 1);
+    document.querySelectorAll('[data-photo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.photo === state.photo)));
+    document.querySelectorAll('[data-stock]').forEach((b) => {
+      if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.stock === state.stock));
+    });
+    [...thumbs.children].forEach((a, k) => {
+      a.querySelector('img').src = src(k);
+      a.querySelector('span').textContent = shortName(k);
+    });
+    const [ox, oy] = PHOTOS[state.photo].origin;
+    figures.forEach((f) => {
+      f.before.src = src(f.k - 1);
+      f.after.src = src(f.k);
+      f.fig.style.setProperty('--ox', ox + '%');
+      f.fig.style.setProperty('--oy', oy + '%');
+    });
+    document.querySelectorAll('p.note').forEach((p) => { p.hidden = p.dataset.stock !== state.stock; });
+    document.querySelectorAll('[data-col]').forEach((c) => c.classList.toggle('on', c.dataset.col === state.stock));
+    drawCurve();
+    try { localStorage.setItem('flicker-develop-view', JSON.stringify(state)); } catch (e) {}
+  }
+
+  document.querySelectorAll('button[data-photo]').forEach((b) => b.addEventListener('click', () => { state.photo = b.dataset.photo; render(); }));
+  document.querySelectorAll('button[data-stock]').forEach((b) => b.addEventListener('click', () => { state.stock = b.dataset.stock; render(); }));
+  render();
+
+  // Progress and the section name in the bar
+  const bar = document.querySelector('.progress i');
+  const here = document.getElementById('here');
+  const marks = [...document.querySelectorAll('[data-title]')];
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+    let current = marks[0];
+    for (const m of marks) if (m.getBoundingClientRect().top < 140) current = m;
+    here.textContent = current.dataset.title;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

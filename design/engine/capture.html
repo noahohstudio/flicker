@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Capture: how the RAW camera works</title>
+<style>
+  :root {
+    --paper: #1D1D1F;
+    --ink: #F5F5F7;
+    --ink-2: #A1A1A6;
+    --ink-3: #86868B;
+    --rule: #38383A;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; min-width: 1440px; background: var(--paper); color: var(--ink); font: 300 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  h1, h2, h3, p, ul, table { margin: 0; }
+  h1, h2, h3, th, strong, b { font-weight: 300; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+  .wrap { width: 1440px; margin: 0 auto; padding-left: 80px; padding-right: 80px; }
+
+  .progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 20; pointer-events: none; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--ink); }
+
+  header.wrap { padding-top: 112px; padding-bottom: 80px; }
+  h1 { font-size: 64px; line-height: 1.02; letter-spacing: -0.035em; }
+  .lede { margin-top: 28px; max-width: 780px; font-size: 21px; line-height: 1.5; color: var(--ink-2); }
+
+  h2 { font-size: 36px; line-height: 1.08; letter-spacing: -0.025em; }
+
+  /* Diagram */
+  .diagram { border-top: 1px solid var(--rule); padding: 80px 0 88px; }
+  .row + .row { margin-top: 64px; }
+  .row-head { display: flex; align-items: baseline; gap: 20px; }
+  .row-head h3 { font-size: 22px; letter-spacing: -0.015em; }
+  .row-head p { font-size: 15px; color: var(--ink-3); }
+  .flow { margin-top: 24px; display: grid; align-items: stretch; }
+  .flow.press { grid-template-columns: 0.75fr 28px 1fr 28px 1.05fr 28px 1.55fr 28px 1.05fr 28px 0.95fr; }
+  .flow.lab { grid-template-columns: 1.35fr 28px 1fr 28px 1.6fr 28px 0.85fr; }
+  .box { border: 1px solid var(--rule); padding: 18px 18px 20px; display: flex; flex-direction: column; }
+  .box h4 { margin: 0; font-size: 17px; font-weight: 300; line-height: 1.3; }
+  .box p { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  .box p.k { color: var(--ink-3); }
+  .box.solid { border-color: var(--ink-3); }
+  .files { margin-top: 12px; display: grid; gap: 8px; }
+  .file { border: 1px solid var(--rule); padding: 10px 12px; }
+  .file .n { font-size: 15px; }
+  .file .d { margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+  .file.raw { border-color: var(--ink-2); }
+  .slots { margin-top: auto; padding-top: 16px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+  .slots i { height: 14px; border: 1px solid var(--ink-3); }
+  .slots i.on { background: var(--ink-2); border-color: var(--ink-2); }
+  .slots i.now { background: var(--ink); border-color: var(--ink); }
+  .slots-key { margin-top: 6px; font-size: 12px; color: var(--ink-3); }
+  .arrow { position: relative; }
+  .arrow::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 1px solid var(--ink-3); }
+  .arrow::after { content: ""; position: absolute; right: 6px; top: calc(50% - 4px); width: 8px; height: 8px; border-top: 1px solid var(--ink-3); border-right: 1px solid var(--ink-3); transform: translateX(1px) rotate(45deg); }
+  .between { margin-top: 28px; display: grid; grid-template-columns: 1fr; }
+  .between p { font-size: 15px; color: var(--ink-3); max-width: 900px; }
+
+  /* Text sections */
+  section.part { border-top: 1px solid var(--rule); padding: 72px 0 80px; display: grid; grid-template-columns: 400px 1fr; gap: 80px; align-items: start; }
+  .part .body { max-width: 760px; }
+  .part .body p + p { margin-top: 16px; }
+  .part .body p.small { font-size: 15px; color: var(--ink-3); }
+  .part .body p.dim { color: var(--ink-2); }
+
+  table.controls { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  .controls th, .controls td { text-align: left; padding: 10px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+  .controls tbody tr:last-child th, .controls tbody tr:last-child td { border-bottom: 1px solid var(--rule); }
+  .controls th { color: var(--ink); }
+  .controls td { color: var(--ink-2); padding-left: 24px; }
+  .controls td.where { color: var(--ink-3); font-size: 13px; padding-top: 12px; text-align: right; }
+  .controls tr.group th { border-top: 0; padding: 32px 0 10px; font-size: 13px; color: var(--ink-3); }
+  .controls tr.group:first-child th { padding-top: 0; }
+
+  .compare { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .lane { border: 1px solid var(--rule); padding: 22px 22px 24px; }
+  .lane h3 { font-size: 20px; letter-spacing: -0.01em; }
+  .steps { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; font-size: 14px; color: var(--ink-2); }
+  .steps span { border: 1px solid var(--rule); padding: 4px 10px; }
+  .steps span.film { border-color: var(--ink); color: var(--ink); }
+  .steps i { font-style: normal; color: var(--ink-3); }
+  .lane p { margin-top: 16px; max-width: 680px; font-size: 15px; color: var(--ink-2); }
+
+  footer { border-top: 1px solid var(--rule); padding: 32px 0 64px; font-size: 13px; color: var(--ink-3); }
+  footer .wrap { display: flex; gap: 32px; }
+  footer a { margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="wrap">
+  <h1>Capture: how the RAW camera works</h1>
+  <p class="lede">What happens between pressing the shutter and a frame landing on the roll, as it is being built tonight in the iPhone prototype. Then how that frame becomes a film photo.</p>
+</header>
+
+<main class="wrap">
+
+<section class="diagram" aria-label="From shutter press to a developed photo">
+  <div class="row">
+    <div class="row-head"><h3>On the press</h3><p>Instant. The next press doesn’t wait for the last frame to finish saving.</p></div>
+    <div class="flow press">
+      <div class="box solid">
+        <h4>Press</h4>
+        <p>The shutter fires the moment you press.</p>
+      </div>
+      <div class="arrow"></div>
+      <div class="box">
+        <h4>One capture session</h4>
+        <p>Rear main (wide) camera only. Photo preset.</p>
+      </div>
+      <div class="arrow"></div>
+      <div class="box">
+        <h4>Photo output</h4>
+        <p>Responsive capture and zero shutter lag, where the phone supports them.</p>
+      </div>
+      <div class="arrow"></div>
+      <div class="box">
+        <h4>Two files, one press</h4>
+        <div class="files">
+          <div class="file raw"><div class="n">DNG, Bayer RAW</div><div class="d">The sensor’s own data. 12 MP on iPhone 17.</div></div>
+          <div class="file"><div class="n">HEIC, Apple’s photo</div><div class="d">Processed. Kept as a safety copy.</div></div>
+        </div>
+      </div>
+      <div class="arrow"></div>
+      <div class="box">
+        <h4>Saved whole</h4>
+        <p>Each file is written to a temporary file, then moved into the roll’s folder in one step.</p>
+      </div>
+      <div class="arrow"></div>
+      <div class="box">
+        <h4>On the roll</h4>
+        <p>12 frames per roll. The 13th press is refused.</p>
+        <div class="slots" aria-label="Frame 5 of 12 just taken">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="slots-key">Frame 5 of 12, just taken</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="row-head"><h3>Develop</h3><p>The roll develops at the next Monday, 8 am. Tonight’s prototype can also develop a frame straight away, to try the look live.</p></div>
+    <div class="flow lab">
+      <div class="box">
+        <h4>Decode the DNG</h4>
+        <p>Apple’s processing switched off: no boost, no local tone mapping, no sharpening.</p>
+        <p class="k">White balance pulled toward the film’s own.</p>
+      </div>
+      <div class="arrow"></div>
+      <div class="box">
+        <h4>Scene-linear light</h4>
+        <p>How bright each part of the scene really was, including highlights brighter than white.</p>
+      </div>
+      <div class="arrow"></div>
+      <div class="box">
+        <h4>The film chain</h4>
+        <p>White balance and exposure, colour, tone curve, print toning, halation, glow, softness or sharpness, grain, vignette.</p>
+        <p class="k"><a href="develop.html">Each one, step by step</a></p>
+      </div>
+      <div class="arrow"></div>
+      <div class="box solid">
+        <h4>The photo</h4>
+        <p>Hidden until Lab Day, then revealed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" data-title="One camera, ready at once">
+  <h2>One camera, ready at once</h2>
+  <div class="body">
+    <p>The app runs one capture session on the rear main camera, the wide one, with the photo preset. There is no lens choice and no front camera.</p>
+    <p class="dim">The photo output has responsive capture and zero shutter lag switched on where the phone supports them. Zero shutter lag keeps the last moments in memory, so the photo is the instant you pressed, not a beat later. Responsive capture lets the next press start while the last frame is still being saved.</p>
+  </div>
+</section>
+
+<section class="part" data-title="Two files per press">
+  <h2>Two files per press</h2>
+  <div class="body">
+    <p>Every press asks for two files at once. The first is the Bayer RAW, a DNG: the real sensor data, before Apple’s look. On the iPhone 17 it is 12 MP.</p>
+    <p class="dim">The second is Apple’s processed photo, a HEIC, kept as a safety copy. If a RAW develop ever fails, the frame still exists.</p>
+    <p class="small">ProRAW, Apple’s merged RAW format, only exists on Pro models. We don’t need it: plain Bayer RAW is the cleaner base for film.</p>
+  </div>
+</section>
+
+<section class="part" data-title="Nothing is ever half saved">
+  <h2>Nothing is ever half saved</h2>
+  <div class="body">
+    <p>Both files are written to a temporary file first, then moved into the roll’s folder in a single step. A crash at any moment leaves the whole frame or nothing, never half a frame.</p>
+    <p class="dim">Only then is the frame added to the roll. A roll holds 12. The 13th press is refused, and the roll develops at the next Monday, 8 am.</p>
+  </div>
+</section>
+
+<section class="part" data-title="Develop">
+  <h2>Develop</h2>
+  <div class="body">
+    <p>The DNG is decoded with Apple’s own processing switched off: no boost, no local tone mapping, no sharpening. Its white balance is pulled toward the film’s own, keeping only part of the iPhone’s correction.</p>
+    <p class="dim">What is left is scene-linear light: how bright each part of the scene really was, including highlights brighter than white. Then the film chain runs, exactly as on the <a href="develop.html">develop page</a>.</p>
+  </div>
+</section>
+
+<section class="part" data-title="What you can try tonight">
+  <h2>What you can try tonight</h2>
+  <div class="body" style="max-width: none;">
+    <table class="controls">
+      <colgroup><col style="width: 27%"><col><col style="width: 24%"></colgroup>
+      <tbody>
+        <tr class="group"><th colspan="3">Before the shot</th></tr>
+        <tr><th>Stock</th><td>Blush, Mono or Color.</td><td class="where"><a href="develop.html">All of it</a></td></tr>
+        <tr><th>Exposure compensation</th><td>How bright the RAW is recorded.</td><td class="where"></td></tr>
+
+        <tr class="group"><th colspan="3">Live develop sliders</th></tr>
+        <tr><th>Exposure</th><td>The stock’s exposure bias.</td><td class="where"><a href="develop.html#balance">White balance</a></td></tr>
+        <tr><th>Warmth</th><td>The film’s fixed nudge between red and blue.</td><td class="where"><a href="develop.html#balance">White balance</a></td></tr>
+        <tr><th>Tint</th><td>The same between green and magenta.</td><td class="where"><a href="develop.html#balance">White balance</a></td></tr>
+        <tr><th>iPhone white balance kept</th><td>None keeps the film’s 5,500 K. All of it neutralises the light like the iPhone.</td><td class="where"><a href="develop.html#balance">White balance</a></td></tr>
+        <tr><th>Saturation</th><td>How much colour, in linear light.</td><td class="where"><a href="develop.html#colour">Colour</a></td></tr>
+        <tr><th>Shadow contrast</th><td>The curve’s toe.</td><td class="where"><a href="develop.html#tone">Tone curve</a></td></tr>
+        <tr><th>Highlight contrast</th><td>The curve’s shoulder. Lower rolls highlights off more gently.</td><td class="where"><a href="develop.html#tone">Tone curve</a></td></tr>
+        <tr><th>Black point and white point</th><td>Where the print starts and ends.</td><td class="where"><a href="develop.html#tone">Tone curve</a></td></tr>
+        <tr><th>Halation</th><td>The red-orange spill around bright light.</td><td class="where"><a href="develop.html#halation">Halation</a></td></tr>
+        <tr><th>Glow</th><td>The neutral bloom around highlights.</td><td class="where"><a href="develop.html#glow">Glow</a></td></tr>
+        <tr><th>Grain amount and size</th><td>How strong the grain is, and how big its clumps are.</td><td class="where"><a href="develop.html#grain">Grain</a></td></tr>
+        <tr><th>Softness</th><td>A slight blur, like film.</td><td class="where"><a href="develop.html#detail">Softness or sharpness</a></td></tr>
+        <tr><th>Sharpness</th><td>Crisp edges, like a 2000s compact.</td><td class="where"><a href="develop.html#detail">Softness or sharpness</a></td></tr>
+        <tr><th>Vignette</th><td>Darker corners.</td><td class="where"><a href="develop.html#vignette">Vignette</a></td></tr>
+
+        <tr class="group"><th colspan="3">Compare</th></tr>
+        <tr><th>Apple’s own photo</th><td>The same frame as the iPhone renders it.</td><td class="where"></td></tr>
+        <tr><th>The processed safety copy</th><td>The HEIC saved with every press.</td><td class="where"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="part" data-title="Why RAW, not Apple’s photo">
+  <h2>Why RAW, not Apple’s photo</h2>
+  <div class="body" style="max-width: none;">
+    <div class="compare">
+      <div class="lane">
+        <h3>From Apple’s photo</h3>
+        <div class="steps"><span>Sensor</span><i>→</i><span>Tone mapped</span><i>→</i><span>Sharpened</span><i>→</i><span>Denoised</span><i>→</i><span class="film">Film</span></div>
+        <p>The photo already has a look, applied differently in different parts of the frame. Film on top of it looks pasted on.</p>
+      </div>
+      <div class="lane">
+        <h3>From RAW</h3>
+        <div class="steps"><span>Sensor</span><i>→</i><span class="film">Film</span></div>
+        <p>Nothing comes before the film, so it is the first and only look. RAW also keeps highlights brighter than white, which halation and the soft shoulder need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>As built tonight in the iPhone prototype, 1 December 2026.</span>
+    <a href="develop.html">Develop: from RAW to film</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const bar = document.querySelector('.progress i');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

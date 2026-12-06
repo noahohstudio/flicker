@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Contact sheet · Flicker A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .intro { padding-top: 10px; }
+  .intro .meta { margin-top: 6px; }
+
+  /* the index of plates: every frame at its own shape, sitting on a common line */
+  .plates { margin: 22px var(--m) 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 14px; }
+  .fr { display: block; }
+  .fr .box { display: flex; align-items: flex-end; aspect-ratio: 1 / 1; }
+  .fr img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: var(--corner); }
+  .fr .no { display: block; margin-top: 6px; font-size: var(--t-cap); line-height: 1; opacity: var(--ui); }
+
+  .acts { margin-top: auto; padding: 0 var(--g); display: flex; justify-content: space-between; align-items: center; min-height: 52px; margin-bottom: 8px; }
+  .acts a { min-height: 48px; display: flex; align-items: center; }
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="sb" aria-hidden="true"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.3 10.3 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.7.5 3.6 1.4L12.8 6A6.9 6.9 0 0 0 8 4c-1.9 0-3.6.8-4.8 2l1.2 1.1c.9-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.7 0-1.3.3-1.8.7L8 11.5l1.8-1.8c-.5-.4-1.1-.7-1.8-.7Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.4"/><path d="M25 4.4v4.2c.8-.3 1.4-1.1 1.4-2.1S25.8 4.7 25 4.4Z" opacity=".45"/></svg></span></div>
+  <nav class="head">
+    <a class="back" href="library.html"><svg viewBox="0 0 7 12"><path d="M6 1 1 6l5 5"/></svg>Library</a>
+  </nav>
+
+  <div class="wrap intro">
+    <h1 class="h1">Mono</h1>
+    <p class="meta">Twelve frames, developed Monday 30 November</p>
+  </div>
+
+  <div class="plates">
+    <a class="fr" href="photo.html"><span class="box"><img src="../photos/ref04.jpg" alt="Frame 1"></span><span class="no">1</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img src="../photos/ref06.jpg" alt="Frame 2"></span><span class="no">2</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img src="../photos/portrait__mono.jpg" alt="Frame 3"></span><span class="no">3</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img class="mono" src="../photos/ref01.jpg" alt="Frame 4"></span><span class="no">4</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img class="mono" src="../photos/ref03.jpg" alt="Frame 5"></span><span class="no">5</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img src="../photos/nest__mono.jpg" alt="Frame 6"></span><span class="no">6</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img src="../photos/ref09.jpg" alt="Frame 7"></span><span class="no">7</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img class="mono" src="../photos/ref05.jpg" alt="Frame 8"></span><span class="no">8</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img class="mono" src="../photos/ref08.jpg" alt="Frame 9"></span><span class="no">9</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img class="mono" src="../photos/ref10.jpg" alt="Frame 10"></span><span class="no">10</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img class="mono" src="../photos/ref02.jpg" alt="Frame 11"></span><span class="no">11</span></a>
+    <a class="fr" href="photo.html"><span class="box"><img class="mono" src="../photos/ref07.jpg" alt="Frame 12"></span><span class="no">12</span></a>
+  </div>
+
+  <div class="acts">
+    <a class="link" href="#" onclick="this.textContent='Saved to Photos';return false">Save all to Photos</a>
+    <a class="link" href="submit.html">Submit one</a>
+  </div>
+</main>
+</body>
+</html>

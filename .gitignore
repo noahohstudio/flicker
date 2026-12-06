@@ -1,0 +1,44 @@
+# This repo is public. Everything below stays on Noah's machine and is never pushed:
+# the working notes for Claude sessions, the desk (local only), private notes, the raw lab rolls,
+# builds, other people's photos, and frames where friends' faces show.
+.DS_Store
+.claude/
+CLAUDE.md
+HANDOFF.md
+/desk/
+marketing/.private/
+/lab/
+/developed/
+
+# Builds
+app/build/
+app/build-*/
+engine/.build/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+node_modules/
+
+# Other people's placeholder photos, and the engine's renders made from them
+design/photos/ref*
+design/photos/portrait__*
+design/photos/nest__*
+design/engine/stages/
+design/explore/camera/img/
+
+# The Dec 2 library roll, with people at the tables
+design/engine/raw/
+design/engine/exposure/
+
+# Lab frames where friends' faces show, and a classmate's handwritten crit notes
+design/photos/lab/lab0[1-4]__*
+design/photos/lab/lab1[7-9]__*
+design/photos/lab/lab2[2-6]__*
+design/photos/lab/lab3[4-6]__*
+design/photos/lab/lab4[6-8]__*
+design/photos/apple/lab0[1-4]__*
+design/photos/apple/lab1[7-9]__*
+design/photos/apple/lab2[2-6]__*
+design/photos/apple/lab3[4-6]__*
+design/photos/apple/lab4[6-8]__*

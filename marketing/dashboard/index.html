@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marketing · Flecker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* The marketing dashboard, apart from the desk (Noah, Dec 4: "I want a separate dashboard visualizing every step,
+     and where i can see all the final products"). Local only, served by the desk server at
+     /files/marketing/dashboard/. It reads marketing/days/index.json and each day's day.json, which the agents keep
+     with marketing/tools/day.py. Read only. Never italics. Sizes 28, 18 and 15. */
+  :root { --bg: #0b0b0b; --line: #222; --dim: #77756f; --mid: #a6a49d; --text: #ecebe6; --gold: #d9c58a; --red: #c9705f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font: 15px/1.45 'EB Garamond', Georgia, serif; font-feature-settings: 'lnum' 1; -webkit-font-smoothing: antialiased; font-synthesis: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: #555; }
+
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; padding: 14px 32px; background: rgba(11,11,11,.95); border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 18px; font-weight: 500; }
+  .bar .state { color: var(--dim); margin-right: auto; }
+  .bar .state b { color: var(--gold); font-weight: 400; }
+  .days { display: flex; gap: 4px; align-items: center; color: var(--dim); }
+  .days button { padding: 2px 8px; border-radius: 3px; }
+  .days button:hover { color: var(--text); }
+  .days .date { color: var(--text); min-width: 150px; text-align: center; }
+
+  main { padding: 0 32px 80px; }
+  h2 { font-size: 28px; font-weight: 400; margin: 40px 0 6px; }
+  .sub { color: var(--dim); }
+
+  /* the chain */
+  .chain { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); margin-top: 20px; position: relative; }
+  .chain::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line); }
+  .step { position: relative; text-align: left; padding: 0 8px 0 0; min-width: 0; }
+  .dot { width: 15px; height: 15px; border-radius: 50%; border: 1px solid #444; background: var(--bg); position: relative; }
+  .step[data-s=done] .dot { background: var(--text); border-color: var(--text); }
+  .step[data-s=running] .dot { border-color: var(--gold); box-shadow: inset 0 0 0 3px var(--bg); background: var(--gold); }
+  .step[data-s=waiting] .dot { border-color: var(--gold); }
+  .step[data-s=failed] .dot { border-color: var(--red); background: var(--red); }
+  .step[data-s=next] .dot { border-color: var(--mid); }
+  .step .nm { margin-top: 10px; color: var(--mid); line-height: 1.2; overflow-wrap: anywhere; }
+  .step[data-s=done] .nm, .step[data-s=running] .nm, .step[data-s=waiting] .nm { color: var(--text); }
+  .step .st { color: var(--dim); margin-top: 3px; line-height: 1.2; }
+  .step[data-s=running] .st, .step[data-s=waiting] .st { color: var(--gold); }
+  .step[data-s=failed] .st { color: var(--red); }
+  .step.has { cursor: pointer; }
+  .step.sel .nm { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold); }
+  .groups { display: grid; grid-template-columns: 9fr 2fr 3fr; margin-top: 18px; color: var(--dim); }
+  .groups div { border-top: 1px solid var(--line); padding-top: 6px; margin-right: 12px; }
+
+  .reader { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; max-width: 760px; display: none; }
+  .reader.on { display: block; }
+  .reader .line { color: var(--mid); }
+  .reader .doc { margin-top: 14px; max-height: 70vh; overflow: auto; padding-right: 12px; }
+  .doc h1 { font-size: 28px; font-weight: 400; }
+  .doc h2 { font-size: 18px; font-weight: 500; margin: 26px 0 0; }
+  .doc h3 { font-size: 15px; font-weight: 500; margin-top: 18px; }
+  .doc p, .doc ul, .doc ol, .doc table { margin-top: 8px; }
+  .doc ul, .doc ol { padding-left: 20px; }
+  .doc table { border-collapse: collapse; width: 100%; }
+  .doc td, .doc th { border-bottom: 1px solid var(--line); padding: 5px 10px 5px 0; text-align: left; vertical-align: top; }
+  .doc th { color: var(--dim); font-weight: 400; }
+  .doc strong { font-weight: 500; }
+  .doc code { font: inherit; color: var(--dim); }
+  .doc hr { border: 0; border-top: 1px solid var(--line); margin-top: 22px; }
+
+  /* finished pieces */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 20px; margin-top: 20px; }
+  .piece video, .piece .empty { width: 100%; aspect-ratio: 9 / 16; background: #111; border-radius: 4px; display: block; object-fit: cover; }
+  .piece .empty { display: grid; place-items: center; color: var(--dim); text-align: center; padding: 20px; border: 1px solid var(--line); }
+  .piece .fmt { margin-top: 10px; }
+  .piece .meta { color: var(--dim); }
+  .piece .ln { color: var(--mid); margin-top: 4px; }
+  .pill { display: inline-block; margin-top: 8px; padding: 1px 8px; border-radius: 10px; border: 1px solid #333; color: var(--mid); }
+  .pill[data-s='Waiting on you'] { border-color: var(--gold); color: var(--gold); }
+  .pill[data-s='Yes'], .pill[data-s='Posted'] { border-color: var(--text); color: var(--text); }
+  .pill[data-s='Revise'] { border-color: var(--red); color: var(--red); }
+  .none { margin-top: 16px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Marketing</h1>
+  <div class="state" id="state"></div>
+  <div class="days"><button id="prev" title="Earlier day">Earlier</button><span class="date" id="date"></span><button id="next" title="Later day">Later</button></div>
+</div>
+
+<main>
+  <h2>The chain</h2>
+  <div class="sub" id="note"></div>
+  <div class="chain" id="chain"></div>
+  <div class="groups"><div>Made on its own, each morning</div><div>You, during the day</div><div>Afterwards</div></div>
+  <div class="reader" id="reader"><div class="line" id="rline"></div><div class="doc" id="rdoc"></div></div>
+
+  <h2>Today's batch</h2>
+  <div class="sub">Each finished video, with the line on how it differs from the others. Answer yes or revise.</div>
+  <div class="grid" id="today"></div>
+
+  <h2>Everything made</h2>
+  <div class="sub">Every finished piece, newest first.</div>
+  <div class="grid" id="all"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+  const NAMES = { research: 'Research', hooks: 'Hooks', strategy: 'Strategy', script: 'Script', factcheck: 'Fact check',
+    video: 'Video', framecheck: 'Frame check', caption: 'Caption', replies: 'Replies', send: 'Sent to you',
+    approval: 'Yes or revise', post: 'Posted', analytics: 'Numbers', lessons: 'Lessons' };
+  const STATE = { off: 'Standby', next: 'Next', running: 'Running', done: 'Done', waiting: 'Waiting on you', failed: 'Failed' };
+  const ORDER = Object.keys(NAMES);
+  const DAYS = '../days/';
+  let days = [], at = 0, sel = null;
+
+  const time = (iso) => iso ? new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(' AM', ' am').replace(' PM', ' pm') : '';
+  const long = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const get = (p) => fetch(p, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function piece(p, date) {
+    const src = p.file ? DAYS + date + '/' + p.file : '';
+    const media = src && /\.(mp4|mov|webm)$/.test(src)
+      ? `<video src="${esc(src)}" ${p.poster ? `poster="${esc(DAYS + date + '/' + p.poster)}"` : ''} controls playsinline preload="metadata"></video>`
+      : `<div class="empty">${p.status === 'Making' ? 'Being made' : 'No video yet'}</div>`;
+    return `<div class="piece">${media}
+      <div class="fmt">${esc(p.format || p.id)}</div>
+      <div class="meta">${esc((p.platforms || []).join(' and '))}${p.platforms ? ' · ' : ''}${esc(long(date))}</div>
+      ${p.line ? `<div class="ln">${esc(p.line)}</div>` : ''}
+      <span class="pill" data-s="${esc(p.status)}">${esc(p.status)}</span>
+      ${p.note ? `<div class="ln">${esc(p.note)}</div>` : ''}</div>`;
+  }
+
+  async function show() {
+    const date = days[at];
+    document.getElementById('date').textContent = date ? long(date) : 'No days yet';
+    document.getElementById('prev').disabled = at >= days.length - 1;
+    document.getElementById('next').disabled = at <= 0;
+    const day = date ? await get(DAYS + date + '/day.json') : null;
+    document.getElementById('note').textContent = day?.note || '';
+    const steps = day?.steps || {};
+    document.getElementById('chain').innerHTML = ORDER.map((k) => {
+      const s = steps[k] || { state: 'off' };
+      return `<div class="step ${s.file ? 'has' : ''} ${sel === k ? 'sel' : ''}" data-k="${k}" data-s="${s.state}">
+        <div class="dot"></div><div class="nm">${NAMES[k]}</div>
+        <div class="st">${STATE[s.state] || s.state}</div>${s.at && s.state !== 'off' ? `<div class="st">${time(s.at)}</div>` : ''}</div>`;
+    }).join('');
+    document.querySelectorAll('.step.has').forEach((el) => el.onclick = () => { sel = sel === el.dataset.k ? null : el.dataset.k; show(); });
+    const reader = document.getElementById('reader');
+    const s = sel && steps[sel];
+    reader.classList.toggle('on', !!(s && s.file));
+    if (s && s.file) {
+      document.getElementById('rline').textContent = s.line || '';
+      const md = await fetch(DAYS + date + '/' + s.file, { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').catch(() => '');
+      document.getElementById('rdoc').innerHTML = /\.md$/.test(s.file) ? marked.parse(md) : `<pre>${esc(md)}</pre>`;
+    }
+    const prods = day?.products || [];
+    document.getElementById('today').innerHTML = prods.length ? prods.map((p) => piece(p, date)).join('')
+      : '<div class="none">Nothing made this day.</div>';
+  }
+
+  async function everything() {
+    const all = [];
+    for (const d of days) { const day = await get(DAYS + d + '/day.json'); (day?.products || []).forEach((p) => p.file && all.push([p, d])); }
+    document.getElementById('all').innerHTML = all.length ? all.map(([p, d]) => piece(p, d)).join('')
+      : '<div class="none">No finished pieces yet. The first batch comes the day the pre-order is live.</div>';
+  }
+
+  async function start() {
+    days = (await get(DAYS + 'index.json'))?.days || [];
+    const live = await fetch('../facts.md', { cache: 'no-store' }).then((r) => r.text()).catch(() => '');
+    const preorder = /apps\.apple\.com\/[^\s)]*/.test(live.split('## The pre-order')[1] || '');
+    document.getElementById('state').innerHTML = preorder
+      ? '<b>Running</b> · the pre-order is live'
+      : '<b>Standby</b> · starts when the pre-order is live';
+    show(); everything();
+  }
+  document.getElementById('prev').onclick = () => { at = Math.min(at + 1, days.length - 1); sel = null; show(); };
+  document.getElementById('next').onclick = () => { at = Math.max(at - 1, 0); sel = null; show(); };
+  start();
+  setInterval(() => show(), 30000);
+</script>
+</body>
+</html>

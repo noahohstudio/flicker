@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Photo v4 · Flicker round 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* Flicker · UI round 3: one photo, v4 (Dec 3). From Noah's notes on v3 · B: "this is better" (saved automatically);
+     "being able to swipe out and left to right to get to other photos would be helpful"; "less buffer space maybe?"
+     The photo runs 8 pixels from the glass, as the library does; it follows your finger when you swipe.
+     Earlier, on v2:
+     "should be nested until needed/called via swipe/icon, similar to apple camera app"; share, rotate, delete and save
+     "could be its own icon"; save "could be an icon of its own - or automatically saved to camera roll".
+     ?save=icon  Save is an icon in the bar
+     ?save=auto  every photo goes to the camera roll when it develops; no Save */
+  .page { padding-top: 54px; height: 874px; position: relative; overflow: hidden; }
+  .stage { position: absolute; top: 98px; left: 0; right: 0; height: 690px; display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .stage .ph { transition: transform var(--move) var(--ease-move); }
+  .info { position: absolute; left: 0; right: 0; top: 420px; opacity: 0; transform: translateY(28px); pointer-events: none; transition: opacity var(--move) var(--ease-fade), transform var(--move) var(--ease-move); }
+  .open .info { opacity: 1; transform: none; pointer-events: auto; }
+  .name { display: block; width: calc(100% - 2 * var(--edge)); margin: 0 var(--edge); padding: 0 0 var(--s-2); font-size: var(--t-body); color: var(--ink-1); box-shadow: inset 0 -1px 0 var(--rule); outline: none; }
+  .name::placeholder { color: var(--ink-3); opacity: 1; }
+  .facts { margin-top: var(--s-3); }
+  .facts li { display: flex; gap: 12px; font-size: var(--t-small); line-height: 1.75; }
+  .facts .k { width: 84px; flex: none; color: var(--ink-3); }
+  .facts .v { color: var(--ink-1); }
+  .facts .v.off { color: var(--ink-3); }
+  .tools { position: absolute; left: 0; right: 0; bottom: 34px; height: 52px; display: flex; justify-content: space-around; align-items: center; padding: 0 14px; }
+  .tools button { width: 52px; height: 48px; display: grid; place-items: center; color: var(--ink-2); transition: color var(--quick) var(--ease-fade); }
+  .tools button svg { display: block; }
+  .tools button.on { color: var(--ink-1); }
+  .toast { position: absolute; left: 0; right: 0; bottom: 96px; text-align: center; font-size: var(--t-small); color: var(--ink-1); opacity: 0; transition: opacity var(--move) var(--ease-fade); pointer-events: none; }
+  .toast.on { opacity: 1; }
+  .scrim { position: absolute; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.6); display: flex; align-items: flex-end; }
+  .scrim[hidden] { display: none; }
+  .sheet { width: 100%; padding: 26px var(--edge) 48px; background: #0c0c0b; border-top: 1px solid var(--rule); }
+  .sheet .q { font-size: var(--t-body); }
+  .sheet .why { margin-top: 4px; font-size: var(--t-small); color: var(--ink-2); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 10px; border-radius: 26px; background: var(--wash); font-size: var(--t-body); }
+  .sheet .btn:first-of-type { margin-top: 22px; }
+  .btn.del { color: #e0a39a; }
+</style>
+</head>
+<body class="fixed">
+<script src="data.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const rk = q.get('r') || '0', i = Math.max(0, Math.min(11, +(q.get('i') || 6)));
+  const grid = q.get('grid') === 'squares' ? 'squares' : 'sizes';
+  const SAVE = q.get('save') === 'icon' ? 'icon' : 'auto';
+  const roll = rk === 'w' ? { dev: THIS_WEEK.dev, stock: THIS_WEEK.stock, frames: THIS_WEEK.frames } : ROLLS[+rk] || ROLLS[0];
+  const [f, day, time, place] = roll.frames[i];
+  const key = rk + ':' + i, back = 'library.html';
+  const go = (n, from) => location.replace(`photo-v4.html?r=${rk}&i=${n}${SAVE === 'icon' ? '&save=icon' : ''}${open ? '&info' : ''}&in=${from}`);
+
+  const I = (d, label, id) => `<button id="${id}" aria-label="${label}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></button>`;
+  const ICONS = {
+    share: I('<path d="M12 3.5v11M8.2 7.2 12 3.5l3.8 3.7"/><path d="M8.8 10H7a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17 10h-1.8"/>', 'Share', 'share'),
+    turn: I('<rect x="4" y="9.5" width="10.5" height="10.5" rx="1.2"/><path d="M8.5 5.5H14a4.5 4.5 0 0 1 4.5 4.5v2.5"/><path d="m16.3 10.6 2.2 2.2 2.2-2.2"/>', 'Rotate 90 degrees', 'turn'),
+    info: I('<circle cx="12" cy="12" r="8.8"/><path d="M12 10.8v5.7"/><circle cx="12" cy="7.9" r=".55" fill="currentColor"/>', 'Details', 'info'),
+    save: I('<path d="M12 3.5v11M8.2 10.8 12 14.5l3.8-3.7"/><path d="M5.5 16.5v3A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5v-3"/>', 'Save to Photos', 'save'),
+    del: I('<path d="M4.5 6.5h15M9.5 6.5V4.8c0-.7.5-1.3 1.2-1.3h2.6c.7 0 1.2.6 1.2 1.3v1.7"/><path d="m6.5 6.5.9 12.6c.1.8.7 1.4 1.5 1.4h6.2c.8 0 1.4-.6 1.5-1.4l.9-12.6"/><path d="M10 10.5v6M14 10.5v6"/>', 'Delete', 'delete'),
+  };
+  // the details sit in the middle of the bar, as the info button does in the Camera app's photo view
+  const bar = SAVE === 'icon' ? [ICONS.share, ICONS.turn, ICONS.info, ICONS.save, ICONS.del] : [ICONS.share, ICONS.turn, ICONS.info, ICONS.del];
+
+  document.body.insertAdjacentHTML('afterbegin', `<div class="sb"><span class="t">8:14</span><span class="i"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M8 11.6 10.4 9a3.4 3.4 0 0 0-4.8 0Z"/><path d="M8 5.6c1.6 0 3 .6 4.1 1.6l1.3-1.4A7.7 7.7 0 0 0 8 3.6c-2.1 0-4 .8-5.4 2.2l1.3 1.4C5 6.2 6.4 5.6 8 5.6Z"/><path d="M8 2c2.6 0 5 1 6.7 2.7L16 3.3A11.3 11.3 0 0 0 8 0C4.9 0 2.1 1.3 0 3.3l1.3 1.4A9.4 9.4 0 0 1 8 2Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="16" height="9" rx="2.1" fill="currentColor"/><path d="M25 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1Z" fill="currentColor" fill-opacity=".45"/></svg></span></div>
+  <div class="page" id="page">
+    <nav class="bar"><a class="back" href="${back}" aria-label="Back to the library"></a></nav>
+    <div class="stage" id="stage"></div>
+    <div class="info" id="info">
+      <input class="name" id="name" type="text" placeholder="Name this photo" maxlength="60" autocomplete="off" spellcheck="false">
+      <ul class="facts pad">
+        <li><span class="k">Taken</span><span class="v">${day}, ${time}</span></li>
+        <li><span class="k">Place</span>${place ? `<span class="v">${place}</span>` : '<span class="v off">Location was off</span>'}</li>
+        <li><span class="k">Film</span><span class="v">${roll.stock}</span></li>
+        <li><span class="k">Frame</span><span class="v">${i + 1} of 12</span></li>
+        <li><span class="k">Developed</span><span class="v">${roll.dev}, 8 am</span></li>
+        ${SAVE === 'auto' ? '<li><span class="k">Photos</span><span class="v">Saved to your camera roll</span></li>' : ''}
+      </ul>
+    </div>
+    <p class="toast" id="toast"></p>
+    <div class="tools">${bar.join('')}</div>
+    <div class="scrim" id="scrim" hidden>
+      <div class="sheet" role="dialog" aria-label="Delete this photo">
+        <p class="q">Delete frame ${i + 1}?</p>
+        <p class="why">It leaves your ${roll.stock} roll for good${SAVE === 'auto' ? ', and from your camera roll too' : ''}. It can’t be brought back.</p>
+        <button class="btn del" id="yes">Delete</button>
+        <button class="btn" id="no">Keep it</button>
+      </div>
+    </div>
+  </div>`);
+
+  // the photo fills the screen; the details come up under it on the info button or a swipe up
+  const page = document.getElementById('page'), stage = document.getElementById('stage');
+  let turn = getTurn(key), open = q.has('info'), box = null;
+  const W = 402 - 16;   // the photo runs 8 pixels from the glass, as the library does
+  function base() {
+    if (!open || !box) return '';
+    const k = Math.min(1, W / box.offsetWidth, 290 / box.offsetHeight);
+    const dy = (98 + 12 + 145) - (98 + 345);   // from the middle of the stage to the middle of the space above the details
+    return `translateY(${dy}px) scale(${k.toFixed(3)})`;
+  }
+  function fit() { if (box) box.style.transform = base(); }
+  function draw() {
+    const a = aspectOf(f, turn), maxW = W, maxH = 660;
+    let w = maxW, h = w / a;
+    if (h > maxH) { h = maxH; w = h * a; }
+    stage.innerHTML = photoBox(f, roll.stock, Math.round(w), Math.round(h), turn, false);
+    box = stage.firstElementChild;
+    box.style.transition = 'none'; fit(); void box.offsetWidth; box.style.transition = '';
+  }
+  function setOpen(v) { open = v; page.classList.toggle('open', open); document.getElementById('info').setAttribute('aria-hidden', !open); document.getElementById('info-btn')?.classList.toggle('on', open); fit(); }
+  draw();
+  document.querySelector('[aria-label="Details"]').id = 'info-btn';
+  setOpen(open);
+
+  const name = document.getElementById('name');
+  name.value = getName(key);
+  name.addEventListener('input', () => setName(key, name.value));
+  name.addEventListener('keydown', (e) => { if (e.key === 'Enter') name.blur(); });
+
+  const toast = document.getElementById('toast');
+  const say = (t) => { toast.textContent = t; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 1600); };
+  document.getElementById('info-btn').addEventListener('click', () => setOpen(!open));
+  document.getElementById('turn').addEventListener('click', () => { turn = (turn + 90) % 360; setTurn(key, turn); draw(); });
+  document.getElementById('save')?.addEventListener('click', () => say('Saved to Photos'));
+  document.getElementById('share').addEventListener('click', () => { if (navigator.share) navigator.share({ title: name.value || 'Frame ' + (i + 1) }).catch(() => {}); });
+  const scrim = document.getElementById('scrim');
+  document.getElementById('delete').addEventListener('click', () => { scrim.hidden = false; });
+  document.getElementById('no').addEventListener('click', () => { scrim.hidden = true; });
+  document.getElementById('yes').addEventListener('click', () => { location.href = back; });
+
+  // swipe: the photo follows your finger. Left and right for the next frame; up for the details; down to put them
+  // away, or with them away, back to the library
+  let sx = 0, sy = 0, down = false, axis = null;
+  const slide = (t) => { box.style.transition = `transform var(--move) var(--ease-move)`; box.style.transform = t; };
+  stage.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; down = true; axis = null; });
+  addEventListener('pointermove', (e) => {
+    if (!down || !box) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (!axis) return;
+    box.style.transition = 'none';
+    if (axis === 'x') box.style.transform = `${base()} translateX(${(i === 0 && dx > 0) || (i === 11 && dx < 0) ? dx * 0.3 : dx}px)`;
+    else if (dy > 0 && !open) box.style.transform = `translateY(${dy * 0.7}px) scale(${(1 - Math.min(dy, 400) / 1600).toFixed(3)})`;
+  });
+  addEventListener('pointerup', (e) => {
+    if (!down) return; down = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (axis === 'x' && dx < -60 && i < 11) { slide(`${base()} translateX(-440px)`); setTimeout(() => go(i + 1, 'r'), 260); }
+    else if (axis === 'x' && dx > 60 && i > 0) { slide(`${base()} translateX(440px)`); setTimeout(() => go(i - 1, 'l'), 260); }
+    else if (axis === 'y' && dy < -60) setOpen(true);
+    else if (axis === 'y' && dy > 60 && open) setOpen(false);
+    else if (axis === 'y' && dy > 90) { slide('translateY(874px) scale(0.8)'); setTimeout(() => { location.href = back; }, 260); }
+    else if (axis) slide(base());
+  });
+  // the next frame slides in from the side it came from
+  if (q.get('in') === 'r' || q.get('in') === 'l') {
+    box.style.transition = 'none';
+    box.style.transform = `${base()} translateX(${q.get('in') === 'r' ? 440 : -440}px)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => slide(base())));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brand workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Brand workshop: the icon, the brand and the marketing guidelines in one place to work on. Dec 4 2026.
+     Noah, Dec 4: "lets open a tab with basic icon, branding, and marketing guidelines to work on."
+     Part 3 reads marketing/brand.md, the same file every marketing agent reads, so the two never drift.
+     ?v=a|b|c|d marks an icon rendition. Never italics (Noah, Dec 2). */
+  :root { --bg: #0b0b0b; --line: #222; --dim: #77756f; --mid: #a6a49d; --text: #ecebe6; --gold: #d9c58a;
+          --ink-1: #d6d2cb; --ink-2: #8f8b84; --ink-3: #5d5a55; --rule: #1f1e1c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font: 12px/1.45 -apple-system, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: antialiased; font-synthesis: none; }
+  input { font: inherit; color: inherit; }
+  a { color: inherit; text-decoration-color: #555; text-underline-offset: 3px; }
+  b, strong { font-weight: 500; color: var(--text); }
+  em, i { font-weight: inherit; }
+  .serif { font-family: 'EB Garamond', Georgia, serif; font-feature-settings: 'lnum' 1; }
+  .q { color: var(--text); background: #1f1e1c; border-radius: 3px; padding: 0 3px; }
+
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px; background: rgba(11,11,11,.94); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .bar h1 { font-size: 12px; font-weight: 500; margin-right: auto; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .bar nav { display: flex; gap: 16px; }
+  .bar nav a { color: var(--dim); text-decoration: none; }
+  .bar nav a:hover { color: var(--text); }
+  .bar label { color: var(--dim); display: inline-flex; gap: 8px; align-items: center; }
+  .bar input { width: 150px; background: #151515; border: 1px solid #333; border-radius: 3px; padding: 4px 8px; }
+
+  .intro { padding: 26px 24px 30px; max-width: 800px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+
+  .part { border-top: 1px solid var(--line); scroll-margin-top: 48px; }
+  .head { padding: 34px 24px 22px; max-width: 800px; }
+  .head .no { color: var(--dim); font-size: 11px; letter-spacing: .02em; }
+  .head h2 { font: 400 28px/1.15 'EB Garamond', Georgia, serif; margin-top: 4px; }
+  .head p { color: var(--mid); font-size: 13px; line-height: 1.55; margin-top: 8px; }
+
+  /* 1 · icon renditions */
+  .icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+  .col { background: var(--bg); padding: 26px 20px 30px; min-width: 0; }
+  .col.on { background: #0f0e0c; box-shadow: inset 0 2px 0 var(--gold); }
+  .tag { color: var(--dim); font-size: 11px; letter-spacing: .02em; }
+  .col.on .tag { color: var(--gold); }
+  .big { width: 100%; max-width: 220px; aspect-ratio: 1; margin-top: 14px; border-radius: 22.4%; overflow: hidden; box-shadow: 0 0 0 1px #2a2a2a; }
+  .big svg, .ic svg { display: block; width: 100%; height: 100%; }
+  .word { font-size: 36px; line-height: 1; margin-top: 18px; }
+  .means { margin-top: 10px; color: var(--mid); font-size: 13px; line-height: 1.5; min-height: 96px; }
+  .label { color: var(--dim); margin: 22px 0 7px; font-size: 11px; letter-spacing: .02em; }
+
+  .home { background: #1b1a18 center / cover; border-radius: 4px; padding: 18px 8px 14px; display: flex; justify-content: center; gap: 14px; overflow: hidden; }
+  .app { width: 54px; text-align: center; flex: none; }
+  .ic { width: 54px; height: 54px; border-radius: 12px; overflow: hidden; background: #3a3a3c; }
+  .app .under { margin-top: 5px; font-size: 11px; color: #f2f0eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app.ghost { opacity: .6; }
+
+  .store { background: #000; border-radius: 4px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+  .store .ic { width: 60px; height: 60px; border-radius: 13.5px; flex: none; box-shadow: 0 0 0 1px #2a2a2a; }
+  .store .t { flex: 1; min-width: 0; }
+  .store .n { font-size: 15px; font-weight: 600; color: #f2f0eb; }
+  .store .s { font-size: 12px; color: #8d8b85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .store .get { background: #2a2a2c; color: #3d8bff; font-weight: 700; font-size: 13px; border-radius: 14px; padding: 5px 16px; }
+
+  .settings { background: #1c1c1e; border-radius: 10px; padding: 9px 12px; display: flex; gap: 12px; align-items: center; color: #f2f0eb; font-size: 15px; }
+  .settings .ic { width: 29px; height: 29px; border-radius: 6.5px; flex: none; box-shadow: 0 0 0 1px #2a2a2a; }
+  .settings .n { flex: 1; }
+  .settings .chev { color: #5b5b5f; font-size: 17px; }
+
+  .checks { margin-top: 6px; color: var(--mid); line-height: 1.55; }
+  .checks li { list-style: none; padding: 6px 0; border-top: 1px solid var(--line); }
+
+  .cams { padding: 0 24px 26px; max-width: 800px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .cams h3 { color: var(--text); font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+  .cams li { margin: 4px 0 0 18px; }
+  .cams .say { color: var(--dim); margin-bottom: 10px; }
+  .with { background: #000; border-radius: 4px; padding: 16px 14px; display: flex; gap: 14px; align-items: center; }
+  .with .ic { width: 44px; height: 44px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px #2a2a2a; }
+  .with .n { font: 400 28px/1 'EB Garamond', Georgia, serif; color: #f2f0eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .apple { padding: 22px 24px 34px; max-width: 800px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .apple h3 { color: var(--text); font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+  .apple li { margin: 4px 0 0 18px; }
+
+  /* 2 and 3 · cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+  .card { background: var(--bg); padding: 24px 22px 28px; min-width: 0; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .card.proposed { background: #0f0e0c; box-shadow: inset 0 2px 0 var(--gold); }
+  .card h3 { color: var(--dim); font-size: 11px; font-weight: 400; letter-spacing: .02em; margin-bottom: 14px; }
+  .card.proposed h3 { color: var(--gold); }
+  .card p + p, .card p + ul, .card ul + p { margin-top: 10px; }
+  .card ul { padding-left: 16px; }
+  .card li { margin-top: 5px; }
+  .card code { font: 12px/1 ui-monospace, Menlo, monospace; color: var(--ink-2); }
+  .card .say { color: var(--dim); margin-top: 12px; }
+
+  .wordmark { font-size: 56px; line-height: 1; color: var(--ink-1); }
+  .spec { color: var(--ink-1); }
+  .spec div { border-top: 1px solid var(--rule); padding: 8px 0 10px; display: flex; gap: 14px; align-items: baseline; }
+  .spec span { font: 11px/1 -apple-system, sans-serif; color: var(--dim); width: 22px; flex: none; }
+  .sw { display: grid; grid-template-columns: 44px 1fr; gap: 10px 12px; align-items: center; }
+  .sw i { display: block; width: 44px; height: 44px; border-radius: 4px; box-shadow: 0 0 0 1px #2c2c2c; }
+  .films { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .films figure { min-width: 0; }
+  .films img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+  .films figcaption { margin-top: 6px; color: var(--ink-1); font-size: 15px; }
+  .films small { display: block; color: var(--dim); font: 11px/1.4 -apple-system, sans-serif; margin-top: 2px; }
+  .words { width: 100%; border-collapse: collapse; }
+  .words th { text-align: left; font-weight: 400; color: var(--dim); font-size: 11px; padding: 0 0 6px; }
+  .words td { border-top: 1px solid var(--rule); padding: 6px 12px 6px 0; vertical-align: top; }
+  .words td:first-child { color: var(--ink-1); font-family: 'EB Garamond', Georgia, serif; font-size: 15px; }
+  .words td:last-child { color: var(--ink-3); text-decoration: line-through; text-decoration-color: #4a4844; }
+
+  .reel { width: 216px; aspect-ratio: 9 / 16; border-radius: 6px; background: #111 center / cover; position: relative; overflow: hidden; }
+  .reel p { position: absolute; left: 14px; right: 14px; bottom: 26%; text-align: center; color: #f2f0eb; font-size: 13px; line-height: 1.3; text-shadow: 0 1px 8px rgba(0,0,0,.55); margin: 0; }
+  .foot { padding: 20px 24px 48px; color: var(--dim); max-width: 800px; line-height: 1.55; }
+
+  @media (max-width: 1100px) { .icons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .icons { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } .bar nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Brand workshop <span>· icon, brand and marketing · December 4</span></h1>
+  <nav><a href="#icon">1 Icon</a><a href="#brand">2 Brand</a><a href="#marketing">3 Marketing</a></nav>
+  <label>Name <input id="name" value="Flecker" autocomplete="off" spellcheck="false"></label>
+</div>
+
+<p class="intro" id="intro">Noah, December 4: "lets open a tab with basic icon, branding, and marketing guidelines to work on." This page has three parts. The icon comes first, as four renditions to choose from, one atom at a time. The brand and the marketing guidelines are what you've already decided, gathered in one place with your words, so you can pin a note on anything you'd change. The name is Flecker, the working name since December 4; type another in the bar to see it in every place on the page.</p>
+
+<section class="part" id="icon">
+  <div class="head">
+    <div class="no">Part 1 · the first atom</div>
+    <h2>The icon</h2>
+    <p id="iconHead">Four ways to go, each shown at the App Store's size, on a home screen and in Settings. Three of them work with any name, so the icon doesn't have to wait for it. Which one, or none of these?</p>
+  </div>
+  <div class="cams" id="cams" hidden></div>
+  <div class="icons" id="icons"></div>
+  <div class="apple">
+    <h3>What Apple asks for, whichever we choose</h3>
+    <ul>
+      <li>One square artwork at 1024 by 1024. iOS rounds the corners itself.</li>
+      <li id="layers">It's made in Apple's Icon Composer as a background and a layer or two, so iOS can show it in its default, dark, clear and tinted looks. A black background with one light shape (Light, Twelve, Letter) suits that well. Print's photograph would sit in it as one flat picture.</li>
+      <li>No words in the icon: the name sits under it on the home screen. Apple advises keeping text out unless it's part of the brand.</li>
+      <li>The same icon everywhere: the App Store, the home screen, Settings, notifications and Spotlight.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part" id="brand">
+  <div class="head">
+    <div class="no">Part 2 · as it stands</div>
+    <h2>The brand</h2>
+    <p>Everything here is already decided, with your words and the date. The app and every page follow it; so will the icon, the App Store page and the reels.</p>
+  </div>
+  <div class="cards">
+    <section class="card">
+      <h3>Name</h3>
+      <div class="wordmark serif nm">Flecker</div>
+      <p style="margin-top:14px">Flecker, the working name since December 4. On the App Store it's Flecker: Analog Film Camera, with the subtitle "12 frames a week, ready Monday" (December 4). Under the icon it's just Flecker. The name lives in <code>marketing/brand.md</code>, and everything reads it from there.</p>
+      <p class="say">Noah, December 4: "I'm honestly fine with staying with Flecker then", then "yes, lets do it".</p>
+    </section>
+
+    <section class="card">
+      <h3>Icon</h3>
+      <img src="../../icon/flecker-icon-180.png" alt="The app icon: a black and white photograph of a tree trunk on a street, small, on near black" style="display:block;width:96px;height:96px;border-radius:21px;box-shadow:0 0 0 1px #2a2a2a">
+      <p style="margin-top:14px">The tree, from round 18, rendition C: your own frame from Flicker Lab, developed in Mono, whole at its own 3 by 4 with no border, small on near black (December 5). It's your photograph, so it's ours outright. The file for the store app is <code>design/icon/flecker-icon-1024.png</code>.</p>
+      <p class="say">Noah, December 5: "Small looks good. Let's ship that as our actual app photo."</p>
+    </section>
+
+    <section class="card">
+      <h3>Wordmark</h3>
+      <p>No logo yet beyond the name itself: set in EB Garamond, regular, with a capital first letter, in the ink on black. It's the same as the app's own words, so the brand and the app read as one.</p>
+      <p style="margin-top:16px;color:var(--ink-1);font-size:28px;line-height:1.1" class="serif"><span class="nm">Flecker</span></p>
+      <p style="color:var(--ink-2);font-size:15px;margin-top:6px" class="serif">Shot on <span class="nm">Flecker</span>, Blush</p>
+      <p class="say">The second line is how a shared photo is credited.</p>
+    </section>
+
+    <section class="card">
+      <h3>Type</h3>
+      <div class="spec serif">
+        <div><span>28</span><b style="font-weight:400;font-size:28px;line-height:1.1;color:var(--ink-1)">December 7th</b></div>
+        <div><span>18</span><span style="font:400 18px/1.3 'EB Garamond',serif;color:var(--ink-1);width:auto">Your roll develops on Monday at 8 am.</span></div>
+        <div><span>15</span><span style="font:400 15px/1.3 'EB Garamond',serif;color:var(--ink-2);width:auto">7 of 12 frames left · Blush</span></div>
+      </div>
+      <p style="margin-top:12px">EB Garamond, upright, regular and medium only, never italics. Three sizes: 28, 18 and 15.</p>
+      <p class="say">Noah, December 2: "Never italics for this project". December 3: "15, 18 and 28".</p>
+    </section>
+
+    <section class="card">
+      <h3>Colour</h3>
+      <div class="sw">
+        <i style="background:#000"></i><div><b>Black</b> · #000<br>The ground, so the photos are the only light.</div>
+        <i style="background:#d6d2cb"></i><div><b>Ink</b> · #d6d2cb<br>Fibre-paper grey, never white, so the photos stay brightest.</div>
+        <i style="background:#8f8b84"></i><div><b>Ink 2</b> · #8f8b84<br>Labels and dates.</div>
+        <i style="background:#5d5a55"></i><div><b>Ink 3</b> · #5d5a55<br>What's quiet or waiting.</div>
+        <i style="background:#1f1e1c"></i><div><b>Rule</b> · #1f1e1c<br>Lines between things.</div>
+      </div>
+      <p class="say">From <code>design/ui/ui.css</code>. Paper and ink was parked (Noah, December 4: "Park it"), since the design system already sets the ink on black.</p>
+    </section>
+
+    <section class="card">
+      <h3>The films</h3>
+      <div class="films">
+        <figure><img src="../../photos/lab/lab10__day.jpg" alt=""><figcaption class="serif">Blush</figcaption><small>Warm, glowing highlights</small></figure>
+        <figure><img src="../../photos/lab/lab10__mono.jpg" alt=""><figcaption class="serif">Mono</figcaption><small>Black and white</small></figure>
+        <figure><img src="../../photos/lab/lab10__digi.jpg" alt=""><figcaption class="serif">Color</figcaption><small>Punchy and crisp</small></figure>
+      </div>
+      <p style="margin-top:12px">Always in that order. Keep "digicam" out of the words.</p>
+      <p class="say">Noah, December 3: "Blush", and "can we rename digicam to something more in the realm of film?"</p>
+    </section>
+
+    <section class="card">
+      <h3>Photographs</h3>
+      <p>Only our own: your Flicker Lab frames and what's developed from them. Never other people's photos (the Are.na ones stay on the desk), never AI images, never stock passed off as ours.</p>
+      <p>Anyone recognisable in a photo needs to say yes before it's posted.</p>
+      <p class="say">Noah, December 3: "take all the new photos on my flicker lab and start using them as the placeholders for the app".</p>
+    </section>
+
+    <section class="card">
+      <h3>Words</h3>
+      <table class="words">
+        <tr><th>Write</th><th>Not</th></tr>
+        <tr><td>Tuesday</td><td>Tue</td></tr>
+        <tr><td>frames</td><td>fr</td></tr>
+        <tr><td>December 7th</td><td>Monday, December 7th</td></tr>
+        <tr><td>8 am · 1/60 · 7 of 12</td><td>eight in the morning</td></tr>
+        <tr><td>Your photos arrive Monday.</td><td>Your photos arrive Monday!</td></tr>
+      </table>
+      <p style="margin-top:12px">Plain words, short sentences, sentence case. No hype, no exclamation marks. Write words out; numbers stay numbers. Rolls are named by the day they develop.</p>
+      <p class="say">Noah, December 3: "make sure that there aren't many abbreviations", and "Is monday necessary? Its always going to be monday. Just December 7th?"</p>
+    </section>
+  </div>
+</section>
+
+<section class="part" id="marketing">
+  <div class="head">
+    <div class="no">Part 3 · as it stands, read from marketing/brand.md</div>
+    <h2>Marketing</h2>
+    <p>This part shows <code>marketing/brand.md</code> as it is, the same file every marketing agent reads first, so what you change here changes what they make. The name and the words are in part 2. The card with the gold line is new today, from the reel you sent, and waits on your yes.</p>
+  </div>
+  <div class="cards" id="mk">
+    <section class="card">
+      <h3>How a reel looks</h3>
+      <div class="reel" style="background-image:url(../../photos/lab/lab27__day.jpg)"><p class="serif">Twelve frames. One film. The photographs arrive on Monday.</p></div>
+      <p style="margin-top:12px">1080 by 1920, your photographs only, the words set in EB Garamond in a light grey with a soft shadow, never italics. Made by <code>marketing/tools/render.py</code>.</p>
+      <p class="say">The line is from "What it is, in one breath", as a sample, not a script.</p>
+    </section>
+    <section class="card">
+      <h3>Still open before we post</h3>
+      <ul>
+        <li>The App Store record, so there's a pre-order link <span class="q">[?]</span>.</li>
+        <li>The Instagram account, as a professional account. You do the sign-ins <span class="q">[?]</span>.</li>
+        <li>The narrator's voice <span class="q">[?]</span>. Until then a Mac voice stands in.</li>
+        <li>Music from a licensed source <span class="q">[?]</span>.</li>
+        <li>When the evening review reaches you, and how <span class="q">[?]</span>.</li>
+      </ul>
+      <p class="say">From <code>marketing/README.md</code>, Before going live.</p>
+    </section>
+  </div>
+</section>
+
+<p class="foot">Sources: Apple's Human Interface Guidelines on <a href="https://developer.apple.com/design/human-interface-guidelines/app-icons">app icons</a>. The growth card comes from the reel Noah sent on December 4, <a href="https://www.instagram.com/reel/Df1BiOECKlC/">contentbyaiden on Instagram</a>, watched frame by frame.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+const on = new URLSearchParams(location.search).get('v');
+const WALL = '../../photos/lab/lab12__day.jpg';
+const PRINT_PHOTO = '../../photos/lab/lab15__day.jpg';
+let uid = 0;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nameNow = () => (document.getElementById('name').value.trim() || 'Flecker');
+
+// each icon is drawn at 1024 by 1024, the size Apple asks for, so the chosen one can go straight to Icon Composer
+const ART = {
+  light() {
+    const id = 'glow' + uid++;
+    return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><radialGradient id="${id}"><stop offset="0" stop-color="#fff6e6"/><stop offset=".06" stop-color="#ffe4bd"/><stop offset=".15" stop-color="#ff9c5e" stop-opacity=".78"/><stop offset=".36" stop-color="#d2432a" stop-opacity=".3"/><stop offset=".68" stop-color="#701a12" stop-opacity=".09"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="1024" height="1024" fill="#000"/><circle cx="560" cy="452" r="440" fill="url(#${id})"/></svg>`;
+  },
+  twelve() {
+    return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#000"/><text x="512" y="694" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="560" letter-spacing="-12" fill="#d6d2cb" style="font-feature-settings:'lnum' 1">12</text></svg>`;
+  },
+  print() {
+    const id = 'clip' + uid++;
+    return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><clipPath id="${id}"><rect x="290" y="206" width="444" height="592"/></clipPath></defs><rect width="1024" height="1024" fill="#000"/><rect x="262" y="178" width="500" height="648" fill="#e6e1d7"/><image href="${PRINT_PHOTO}" x="290" y="206" width="444" height="592" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/></svg>`;
+  },
+  letter() {
+    return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#000"/><text x="512" y="722" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="640" fill="#d6d2cb">${esc(nameNow().slice(0, 1).toUpperCase())}</text></svg>`;
+  },
+};
+
+const ICONS = [
+  { key: 'a', word: 'Light', art: 'light',
+    means: 'One warm point of light on black, with the glow film gives a bright light (halation). In the app the photos are the only light; this is that light. It needs no name, so it can be made now.',
+    checks: ['<b>Small:</b> at home screen size it reads as a warm dot.', '<b>Name:</b> fits every name in round 1: a mote in a beam of light, a fleck, silver catching the light.', '<b>Risk:</b> abstract. It says film only once you know the app.'] },
+  { key: 'b', word: 'Twelve', art: 'twelve',
+    means: 'The number 12 in EB Garamond, the ink on black. The roll in one number: twelve frames a week, the one thing only we have. It doesn’t wait for the name.',
+    checks: ['<b>Small:</b> two figures hold up at every size.', '<b>Name:</b> works with any.', '<b>Risk:</b> a number on its own can read as a date or a calendar.'] },
+  { key: 'c', word: 'Print', art: 'print',
+    means: 'A small print on black: one of your own frames, developed in Blush, with an even paper border. The photograph is the product, so the icon is one.',
+    checks: ['<b>Small:</b> a light square with colour in it. The photo itself is lost at home screen size.', '<b>Name:</b> works with any.', '<b>Risk:</b> busier than the others, and it can’t change with iOS’s dark and tinted looks.'] },
+  { key: 'd', word: 'Letter', art: 'letter',
+    means: 'The name’s first letter in EB Garamond, the ink on black, the way the app sets its words. Quiet and classic, and it can only be made once the name is chosen.',
+    checks: ['<b>Small:</b> one serif letter holds up well.', '<b>Name:</b> waits for it. Type a name in the bar to see it.', '<b>Risk:</b> a single serif letter is a common kind of icon.'] },
+];
+
+// round 2, December 4 (?r=2): the letter, from Noah's notes on round 1
+const RQ = new URLSearchParams(location.search).get('r'), R = RQ === '18' ? 18 : RQ === '17' ? 17 : RQ === '16' ? 16 : RQ === '15' ? 15 : RQ === '14' ? 14 : RQ === '13' ? 13 : RQ === '12' ? 12 : RQ === '11' ? 11 : RQ === '10' ? 10 : RQ === '9' ? 9 : RQ === '8' ? 8 : RQ === '7' ? 7 : RQ === '6' ? 6 : RQ === '5' ? 5 : RQ === '4' ? 4 : RQ === '3' ? 3 : RQ === '2' ? 2 : 1;
+const PAINT = '#e08a3c';   // the one setting a camera paints a different colour
+const L = () => esc(nameNow().slice(0, 1).toUpperCase());
+const INITIALS = () => esc(nameNow().split(/\s+/).filter(Boolean).map((w) => w[0].toUpperCase()).join('').slice(0, 2));
+const glyph = (inner, size, y, x = 512, extra = '') => `<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#000"/>${extra}<text x="${x}" y="${y}" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="${size}" fill="#d6d2cb">${inner}</text></svg>`;
+ART.period = () => glyph(`${L()}.`, 600, 706, 548);
+ART.painted = () => glyph(`${L()}<tspan fill="${PAINT}">.</tspan>`, 600, 706, 548);
+ART.dial = () => {
+  let t = '';
+  for (let i = 0; i < 72; i++) {
+    const a = (i * 5 * Math.PI) / 180, r1 = 408, r2 = 446;
+    t += `<line x1="${(512 + r1 * Math.sin(a)).toFixed(1)}" y1="${(512 - r1 * Math.cos(a)).toFixed(1)}" x2="${(512 + r2 * Math.sin(a)).toFixed(1)}" y2="${(512 - r2 * Math.cos(a)).toFixed(1)}"/>`;
+  }
+  return glyph(L(), 470, 665, 512, `<g stroke="#5d5a55" stroke-width="7" stroke-linecap="round">${t}</g><path d="M490 120 L534 120 L512 158 Z" fill="${PAINT}"/>`);
+};
+ART.lig = () => glyph('fl', 640, 742, 512);
+ART.mono = () => glyph(`<tspan letter-spacing="-34">${INITIALS()}</tspan>`, 480, 668, 500);
+// round 4: the dial with twelve dots, one for each frame; the top one is the orange index mark
+ART.dots = ({ dot = 30, ring = 398, ink = '#8f8b84', size = 470, y = 665 } = {}) => {
+  let t = '';
+  for (let i = 0; i < 12; i++) {
+    const a = (i * 30 * Math.PI) / 180;
+    t += `<circle cx="${(512 + ring * Math.sin(a)).toFixed(1)}" cy="${(512 - ring * Math.cos(a)).toFixed(1)}" r="${dot}" fill="${i === 0 ? PAINT : ink}"/>`;
+  }
+  return glyph(L(), size, y, 512, t);
+};
+ART.dotsA = () => ART.dots();
+ART.dotsB = () => ART.dots({ dot: 44, ring: 386, size: 430, y: 652 });
+ART.dotsC = () => ART.dots({ ink: '#d6d2cb' });
+// round 5: no colored mark, only lines in the ink; a line runs from r1 to r2 and is wIn wide at r1, wOut wide at r2
+const mark = (deg, r1, r2, wIn, wOut) => {
+  const a = (deg * Math.PI) / 180, ux = Math.sin(a), uy = -Math.cos(a), px = Math.cos(a), py = Math.sin(a);
+  const pt = (r, w) => [(512 + ux * r + px * w).toFixed(1) + ',' + (512 + uy * r + py * w).toFixed(1), (512 + ux * r - px * w).toFixed(1) + ',' + (512 + uy * r - py * w).toFixed(1)];
+  const [a1, a2] = pt(r1, wIn / 2), [b1, b2] = pt(r2, wOut / 2);
+  return `<polygon points="${a1} ${b1} ${b2} ${a2}"/>`;
+};
+const INK = '#d6d2cb';
+const dial = (marks) => glyph(L(), 470, 665, 512, `<g fill="${INK}">${marks}</g>`);
+ART.lines = () => { let t = ''; for (let k = 1; k <= 12; k++) t += mark(k * 30, 352, 440, 20, 20); return dial(t); };
+ART.growing = () => { let t = ''; for (let k = 1; k <= 12; k++) { const w = 5 + ((k - 1) * (36 - 5)) / 11; t += mark(k * 30, 352, 440, w, w); } return dial(t); };
+ART.ridges12 = () => { let t = ''; for (let i = 0; i < 60; i++) t += i % 5 ? mark(i * 6, 404, 440, 6, 6) : mark(i * 6, 352, 440, 18, 18); return dial(t); };
+ART.tapered = () => { let t = ''; for (let k = 1; k <= 12; k++) t += mark(k * 30, 340, 440, 3, 36); return dial(t); };
+// round 6: round 5's twelve lines at a lower opacity; top sets the top line's own opacity
+const ring = ({ op = 0.5, w = 20, r1 = 352, r2 = 440, top = null } = {}) => {
+  let t = '', tp = '';
+  for (let k = 1; k <= 12; k++) {
+    if (k === 12 && top !== null) tp = mark(360, r1, r2, w, w);
+    else t += mark(k * 30, r1, r2, w, w);
+  }
+  return glyph(L(), 470, 665, 512, `<g fill="${INK}" fill-opacity="${op}">${t}</g>${tp ? `<g fill="${INK}" fill-opacity="${top}">${tp}</g>` : ''}`);
+};
+ART.half = () => ring();
+ART.third = () => ring({ op: 0.3 });
+ART.hair = () => ring({ w: 10, r1: 330, r2: 444 });
+ART.topFull = () => ring({ op: 0.3, top: 1 });
+// round 7: half and a third with shorter lines; the outer end stays at the rim (440), the inner end moves out
+ART.halfShort = () => ring({ r1: 376 });
+ART.thirdShort = () => ring({ op: 0.3, r1: 376 });
+ART.halfShorter = () => ring({ r1: 408 });
+ART.thirdShorter = () => ring({ op: 0.3, r1: 408 });
+// round 8: the analog camera, from the Are.na references. Soft shapes, lit from above, a soft shadow under each
+const soft = (inner) => {
+  const u = 's' + uid++;
+  return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs>
+  <linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262421"/><stop offset="1" stop-color="#080808"/></linearGradient>
+  <radialGradient id="${u}glow" cx=".28" cy=".1" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="${u}sh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity=".6"/></filter>
+  <filter id="${u}sm" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter>
+  <linearGradient id="${u}ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2eee7"/><stop offset="1" stop-color="#b5b0a7"/></linearGradient>
+  <linearGradient id="${u}cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9f9a91"/><stop offset=".3" stop-color="#f3efe8"/><stop offset=".68" stop-color="#d2cdc4"/><stop offset="1" stop-color="#97928a"/></linearGradient>
+  <linearGradient id="${u}dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c4945"/><stop offset="1" stop-color="#181716"/></linearGradient>
+  <linearGradient id="${u}cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1918"/><stop offset=".32" stop-color="#55524d"/><stop offset=".7" stop-color="#2d2b29"/><stop offset="1" stop-color="#121211"/></linearGradient>
+  <linearGradient id="${u}film" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77716a"/><stop offset="1" stop-color="#3a3632"/></linearGradient>
+  <radialGradient id="${u}glass" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#2e333b"/><stop offset=".7" stop-color="#0e1013"/><stop offset="1" stop-color="#050506"/></radialGradient>
+  <radialGradient id="${u}hi"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${u}knob" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#6a665f"/><stop offset="1" stop-color="#1d1c1a"/></radialGradient>
+  </defs><rect width="1024" height="1024" fill="url(#${u}bg)"/><rect width="1024" height="1024" fill="url(#${u}glow)"/>${inner(u)}</svg>`;
+};
+const span = (a, b, step) => { const r = []; for (let x = a; x < b; x += step) r.push(x); return r; };
+const holes = (xs, y, w = 26, h = 22) => xs.map((x) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#0b0b0b"/>`).join('');
+ART.can = () => soft((u) => `<g filter="url(#${u}sh)">
+  <rect x="474" y="216" width="76" height="64" rx="22" fill="url(#${u}dark)"/>
+  <rect x="352" y="300" width="320" height="452" rx="46" fill="url(#${u}cyl)"/>
+  <rect x="334" y="254" width="356" height="84" rx="36" fill="url(#${u}cap)"/>
+  <rect x="334" y="714" width="356" height="84" rx="36" fill="url(#${u}cap)"/>
+  <text x="512" y="612" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="230" fill="#3a3632">F</text></g>`);
+ART.canLeader = () => soft((u) => `<g filter="url(#${u}sh)">
+  <path d="M420,380 H770 Q810,380 810,420 V474 Q810,514 770,514 H702 Q680,514 671,534 L646,642 Q640,664 616,664 H420 Z" fill="url(#${u}film)"/>
+  ${holes(span(452, 780, 50), 396)}${holes(span(452, 610, 50), 626)}
+  <rect x="290" y="262" width="64" height="52" rx="18" fill="url(#${u}dark)"/>
+  <rect x="200" y="330" width="244" height="388" rx="38" fill="url(#${u}cyl)"/>
+  <rect x="186" y="294" width="272" height="70" rx="30" fill="url(#${u}cap)"/>
+  <rect x="186" y="686" width="272" height="70" rx="30" fill="url(#${u}cap)"/></g>`);
+ART.leader = () => soft((u) => `<g filter="url(#${u}sh)"><g transform="rotate(-10 512 512)">
+  <path d="M214,382 H822 Q862,382 862,422 V472 Q862,512 822,512 H664 Q640,512 630,534 L602,620 Q594,642 570,642 H214 Q174,642 174,602 V422 Q174,382 214,382 Z" fill="url(#${u}film)"/>
+  ${holes(span(206, 830, 52), 398)}${holes(span(206, 560, 52), 604)}</g></g>`);
+ART.sheet = () => soft((u) => {
+  let f = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) f += `<rect x="${312 + c * 140}" y="${270 + r * 112}" width="120" height="90" rx="12" fill="url(#${u}film)"/>`;
+  return `<g filter="url(#${u}sh)"><g transform="rotate(-4 512 512)"><rect x="262" y="222" width="500" height="580" rx="40" fill="url(#${u}ink)"/>${f}<rect x="312" y="728" width="240" height="16" rx="8" fill="#8f8b84" opacity=".55"/></g></g>`;
+});
+ART.frame = () => soft((u) => `<defs><radialGradient id="${u}pic" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#efe9de"/><stop offset=".6" stop-color="#a39d93"/><stop offset="1" stop-color="#5f5a53"/></radialGradient></defs>
+  <g filter="url(#${u}sh)"><rect x="182" y="300" width="660" height="424" rx="44" fill="url(#${u}film)"/>
+  ${holes(span(222, 800, 60), 322, 30, 24)}${holes(span(222, 800, 60), 678, 30, 24)}
+  <rect x="232" y="374" width="560" height="276" rx="26" fill="url(#${u}pic)"/></g>`);
+ART.lens = () => soft((u) => `<g filter="url(#${u}sh)">
+  <circle cx="512" cy="512" r="300" fill="url(#${u}ink)"/>
+  <circle cx="512" cy="512" r="262" fill="#121110"/>
+  <circle cx="512" cy="512" r="240" fill="url(#${u}cap)"/>
+  <circle cx="512" cy="512" r="198" fill="url(#${u}glass)"/>
+  <ellipse cx="440" cy="430" rx="96" ry="58" transform="rotate(-30 440 430)" fill="url(#${u}hi)" opacity=".55"/>
+  <circle cx="592" cy="602" r="18" fill="url(#${u}hi)" opacity=".5"/></g>`);
+ART.disposable = () => soft((u) => `<g filter="url(#${u}sh)">
+  <rect x="282" y="300" width="84" height="40" rx="14" fill="url(#${u}dark)"/>
+  <rect x="172" y="320" width="680" height="392" rx="76" fill="url(#${u}ink)"/>
+  <rect x="252" y="388" width="112" height="70" rx="20" fill="url(#${u}glass)"/>
+  <rect x="692" y="384" width="104" height="74" rx="18" fill="#f7f4ef" stroke="#c9c4bb" stroke-width="4"/>
+  <circle cx="560" cy="540" r="124" fill="url(#${u}dark)"/>
+  <circle cx="560" cy="540" r="84" fill="url(#${u}glass)"/>
+  <ellipse cx="532" cy="508" rx="34" ry="22" fill="url(#${u}hi)" opacity=".6"/></g>`);
+ART.pebble = () => soft((u) => `<g filter="url(#${u}sh)">
+  <rect x="212" y="332" width="600" height="360" rx="180" fill="url(#${u}ink)"/>
+  <ellipse cx="430" cy="384" rx="170" ry="34" fill="url(#${u}hi)" opacity=".5"/>
+  <circle cx="512" cy="512" r="118" fill="url(#${u}dark)"/>
+  <circle cx="512" cy="512" r="82" fill="url(#${u}glass)"/>
+  <ellipse cx="486" cy="482" rx="32" ry="20" fill="url(#${u}hi)" opacity=".6"/></g>`);
+ART.knob = () => soft((u) => {
+  let b = '';
+  for (let k = 0; k < 12; k++) { const a = (k * Math.PI) / 6; b += `<circle cx="${(512 + 250 * Math.sin(a)).toFixed(1)}" cy="${(512 - 250 * Math.cos(a)).toFixed(1)}" r="70"/>`; }
+  return `<defs><linearGradient id="${u}kn" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="830"><stop offset="0" stop-color="#58544f"/><stop offset="1" stop-color="#191817"/></linearGradient><radialGradient id="${u}top" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#e9e5de"/><stop offset="1" stop-color="#9c978e"/></radialGradient></defs>
+  <g filter="url(#${u}sh)"><g fill="url(#${u}kn)"><circle cx="512" cy="512" r="270"/>${b}</g>
+  <circle cx="512" cy="512" r="178" fill="url(#${u}top)" filter="url(#${u}sm)"/>
+  <circle cx="512" cy="512" r="34" fill="url(#${u}dark)"/></g>`;
+});
+ART.counter = () => soft((u) => `<g filter="url(#${u}sh)">
+  <rect x="172" y="352" width="680" height="320" rx="160" fill="url(#${u}ink)"/>
+  <circle cx="512" cy="512" r="124" fill="url(#${u}glass)"/>
+  <text x="512" y="566" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="150" fill="#d6d2cb" style="font-feature-settings:'lnum' 1">12</text>
+  <circle cx="300" cy="512" r="22" fill="#8f8b84" opacity=".55"/><circle cx="724" cy="512" r="22" fill="#8f8b84" opacity=".55"/></g>`);
+ART.finder = () => soft((u) => `<g filter="url(#${u}sh)">
+  <rect x="192" y="332" width="640" height="360" rx="100" fill="url(#${u}ink)"/>
+  <rect x="252" y="388" width="520" height="248" rx="56" fill="url(#${u}glass)"/>
+  <g fill="none" stroke="#d6d2cb" stroke-opacity=".55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 448 V430 H360"/><path d="M664 430 H694 V448"/><path d="M330 576 V594 H360"/><path d="M664 594 H694 V576"/></g>
+  <rect x="482" y="488" width="60" height="48" rx="14" fill="#d6d2cb" opacity=".22"/>
+  <ellipse cx="400" cy="440" rx="120" ry="40" fill="url(#${u}hi)" opacity=".18"/></g>`);
+ART.topPlate = () => soft((u) => `<g filter="url(#${u}sh)">
+  <rect x="142" y="352" width="740" height="300" rx="150" fill="url(#${u}ink)"/>
+  <g filter="url(#${u}sm)"><circle cx="340" cy="502" r="104" fill="url(#${u}knob)"/><circle cx="702" cy="502" r="80" fill="url(#${u}knob)"/><circle cx="540" cy="450" r="34" fill="url(#${u}knob)"/></g></g>`);
+// round 9 (batch 1): the leader as an F. One color, the ink on black, with a slight light from above.
+// The shapes are drawn hard and then rounded by a blur-and-threshold filter inside a mask, so no corner is sharp.
+const leaderF = (shapes, cut = '') => {
+  const u = 'l' + uid++;
+  return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs>
+  <linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1d1b"/><stop offset="1" stop-color="#070707"/></linearGradient>
+  <radialGradient id="${u}glow" cx=".3" cy=".08" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${u}ink" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="830"><stop offset="0" stop-color="#efebe4"/><stop offset="1" stop-color="#b3aea5"/></linearGradient>
+  <filter id="${u}goo" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -14"/></filter>
+  <filter id="${u}sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".55"/></filter>
+  <mask id="${u}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><g transform="translate(-40 0)"><g fill="#fff" stroke="#fff" filter="url(#${u}goo)">${shapes}</g>${cut}</g></mask>
+  </defs><rect width="1024" height="1024" fill="url(#${u}bg)"/><rect width="1024" height="1024" fill="url(#${u}glow)"/>
+  <g filter="url(#${u}sh)"><rect width="1024" height="1024" fill="url(#${u}ink)" mask="url(#${u}m)"/></g></svg>`;
+};
+const F_TOP = '<rect x="344" y="232" width="300" height="150"/><polygon points="600,232 780,232 780,312 684,312 644,382 600,382"/><rect x="700" y="232" width="100" height="80" rx="40"/>';
+const F_STEM = '<rect x="344" y="232" width="150" height="560"/>';
+const F_MID = '<rect x="344" y="470" width="262" height="122"/>';
+ART.leaderF = () => leaderF(F_STEM + F_TOP + F_MID);
+ART.leaderHoles = () => leaderF(F_STEM + F_TOP + F_MID, `<g fill="#000">${span(262, 790, 66).map((y) => `<rect x="370" y="${y}" width="30" height="38" rx="11"/>`).join('')}</g>`);
+ART.leaderBent = () => leaderF('<path d="M419 792 V420 Q419 307 532 307 H640" fill="none" stroke-width="150"/><polygon points="600,232 780,232 780,312 684,312 644,382 600,382"/><rect x="700" y="232" width="100" height="80" rx="40"/>' + F_MID);
+ART.leaderDown = () => leaderF('<rect x="344" y="232" width="150" height="440"/><polygon points="344,660 494,660 494,672 450,742 344,742"/><rect x="344" y="660" width="76" height="172" rx="38"/><rect x="344" y="232" width="330" height="150"/>' + F_MID);
+
+// round 10 (batch 2): the screws and knobs that hold a film camera together. One found on Are.na, three drawn.
+const SCREW_PHOTO = 'https://d2w9rnfcy7mm78.cloudfront.net/20007288/original_75346b7c39e132b40454ba13b3c6e849.jpg';
+const real = (inner) => {
+  const u = 'r' + uid++;
+  return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs>
+  <filter id="${u}leather" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="2.4" lighting-color="#fff"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feComponentTransfer><feFuncR type="linear" slope=".2" intercept=".015"/><feFuncG type="linear" slope=".2" intercept=".015"/><feFuncB type="linear" slope=".2" intercept=".015"/></feComponentTransfer></filter>
+  <filter id="${u}brush" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".0015 .55" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept=".2"/></feComponentTransfer></filter>
+  <filter id="${u}grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="11"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept=".07"/></feComponentTransfer></filter>
+  <filter id="${u}blur12"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="${u}blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <linearGradient id="${u}chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafaf8"/><stop offset=".22" stop-color="#b9b9b5"/><stop offset=".42" stop-color="#eeeeea"/><stop offset=".56" stop-color="#6e6e6a"/><stop offset=".74" stop-color="#cfcfcb"/><stop offset="1" stop-color="#4a4a47"/></linearGradient>
+  <linearGradient id="${u}chrome2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f1"/><stop offset=".3" stop-color="#8e8e8a"/><stop offset=".5" stop-color="#e2e2de"/><stop offset=".7" stop-color="#5a5a57"/><stop offset="1" stop-color="#bdbdb9"/></linearGradient>
+  <radialGradient id="${u}dome" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+  <radialGradient id="${u}sink"><stop offset=".82" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${u}slot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".7" stop-color="#1c1c1b"/><stop offset="1" stop-color="#5a5a57"/></linearGradient>
+  <radialGradient id="${u}vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+  </defs>${inner(u)}<rect width="1024" height="1024" filter="url(#${u}grain)"/></svg>`;
+};
+const head = (u, r, grad, recess) => `<circle cx="512" cy="512" r="${r + 30}" fill="url(#${u}sink)"/>
+  <circle cx="512" cy="530" r="${r}" fill="#000" opacity=".7" filter="url(#${u}blur12)"/>
+  <circle cx="512" cy="512" r="${r}" fill="url(#${u}${grad})"/><circle cx="512" cy="512" r="${r}" fill="url(#${u}dome)"/>
+  ${recess}
+  <ellipse cx="${512 - r * 0.38}" cy="${512 - r * 0.44}" rx="${r * 0.32}" ry="${r * 0.12}" transform="rotate(-35 ${512 - r * 0.38} ${512 - r * 0.44})" fill="#fff" opacity=".7" filter="url(#${u}blur12)"/>`;
+const slotted = (u, r, deg) => `<g transform="rotate(${deg} 512 512)"><rect x="${512 - r * 0.86}" y="${512 - r * 0.13}" width="${r * 1.72}" height="${r * 0.26}" rx="${r * 0.07}" fill="url(#${u}slot)"/></g>`;
+const cross = (u, r, deg) => `<g transform="rotate(${deg} 512 512)" fill="url(#${u}slot)"><rect x="${512 - r * 0.58}" y="${512 - r * 0.12}" width="${r * 1.16}" height="${r * 0.24}" rx="${r * 0.08}"/><rect x="${512 - r * 0.12}" y="${512 - r * 0.58}" width="${r * 0.24}" height="${r * 1.16}" rx="${r * 0.08}"/></g><circle cx="512" cy="512" r="${r * 0.14}" fill="#000" opacity=".7" filter="url(#${u}blur6)"/>`;
+ART.screwPhoto = () => real((u) => `<rect width="1024" height="1024" fill="#0b0b0b"/><image href="${SCREW_PHOTO}" x="-170" y="-170" width="1364" height="1364" preserveAspectRatio="xMidYMid slice"/><rect width="1024" height="1024" fill="url(#${u}vig)"/>`);
+ART.screwSlot = () => real((u) => `<rect width="1024" height="1024" fill="#000" filter="url(#${u}leather)"/>${head(u, 220, 'chrome', slotted(u, 220, -28))}<rect width="1024" height="1024" fill="url(#${u}vig)"/>`);
+ART.screwCross = () => real((u) => `<linearGradient id="${u}plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7d7d3"/><stop offset=".5" stop-color="#a9a9a5"/><stop offset="1" stop-color="#7c7c78"/></linearGradient>
+  <rect width="1024" height="1024" fill="url(#${u}plate)"/><rect width="1024" height="1024" filter="url(#${u}brush)"/>${head(u, 210, 'chrome2', cross(u, 210, 14))}<rect width="1024" height="1024" fill="url(#${u}vig)"/>`);
+ART.knurl = () => real((u) => {
+  let t = '', rings = '';
+  for (let i = 0; i < 90; i++) {
+    const a1 = (i * 4 * Math.PI) / 180, a2 = ((i * 4 + 2) * Math.PI) / 180, r1 = 252, r2 = 300;
+    const pt = (a, r) => `${(512 + r * Math.sin(a)).toFixed(1)},${(512 - r * Math.cos(a)).toFixed(1)}`;
+    t += `<polygon points="${pt(a1, r1)} ${pt(a1, r2)} ${pt(a2, r2)} ${pt(a2, r1)}"/>`;
+  }
+  for (let r = 40; r < 240; r += 7) rings += `<circle cx="512" cy="512" r="${r}" fill="none" stroke="${r % 14 ? '#fff' : '#000'}" stroke-opacity=".06" stroke-width="3"/>`;
+  return `<rect width="1024" height="1024" fill="#000" filter="url(#${u}leather)"/>
+  <circle cx="512" cy="536" r="300" fill="#000" opacity=".75" filter="url(#${u}blur12)"/>
+  <circle cx="512" cy="512" r="300" fill="url(#${u}chrome2)"/><g fill="#1a1a19" opacity=".55">${t}</g><circle cx="512" cy="512" r="300" fill="url(#${u}dome)"/>
+  <circle cx="512" cy="512" r="250" fill="#000" opacity=".5" filter="url(#${u}blur6)"/>
+  <circle cx="512" cy="512" r="240" fill="url(#${u}chrome)"/>${rings}<circle cx="512" cy="512" r="240" fill="url(#${u}dome)"/>
+  ${head(u, 62, 'chrome2', slotted(u, 62, 40))}<rect width="1024" height="1024" fill="url(#${u}vig)"/>`;
+});
+
+// round 11: a camera piece on a pale ground, after Noah's reference (December 4). Black anodized metal and bead-blasted silver.
+const studio = (inner) => {
+  const u = 's' + uid++;
+  return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs>
+  <linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f0"/><stop offset="1" stop-color="#dbdbd8"/></linearGradient>
+  <radialGradient id="${u}light" cx=".3" cy=".12" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="${u}drop" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b1"/><feOffset in="b1" dy="5" result="o1"/><feComponentTransfer in="o1" result="s1"><feFuncA type="linear" slope=".34"/></feComponentTransfer>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="30" result="b2"/><feOffset in="b2" dx="8" dy="30" result="o2"/><feComponentTransfer in="o2" result="s2"><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+    <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="${u}alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfdfdc"/><stop offset=".55" stop-color="#c1c1be"/><stop offset="1" stop-color="#a3a3a0"/></linearGradient>
+  <linearGradient id="${u}rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+  <linearGradient id="${u}rimIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".5" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="${u}black" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#272727"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient>
+  <radialGradient id="${u}stud" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f5f5f3"/><stop offset=".5" stop-color="#c3c3c0"/><stop offset="1" stop-color="#83837f"/></radialGradient>
+  <filter id="${u}bead" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 .22"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  </defs><rect width="1024" height="1024" fill="url(#${u}bg)"/><rect width="1024" height="1024" fill="url(#${u}light)"/>${inner(u)}</svg>`;
+};
+const alu = (u, shape) => `${shape(`fill="url(#${u}alu)"`)}${shape(`fill="#000" filter="url(#${u}bead)"`)}${shape(`fill="none" stroke="url(#${u}rim)" stroke-width="6"`)}`;
+const stud = (u, x, y, r, slot = null) => `<circle cx="${x}" cy="${y}" r="${r + 5}" fill="#000" opacity=".45"/>
+  <circle cx="${x}" cy="${y}" r="${r}" fill="url(#${u}stud)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#000" filter="url(#${u}bead)"/>
+  ${slot === null ? '' : `<g transform="rotate(${slot} ${x} ${y})"><rect x="${x - r * 0.78}" y="${y - r * 0.11}" width="${r * 1.56}" height="${r * 0.22}" rx="${r * 0.06}" fill="#2a2a29"/><rect x="${x - r * 0.78}" y="${y + r * 0.08}" width="${r * 1.56}" height="${r * 0.05}" fill="#fff" opacity=".4"/></g>`}`;
+ART.plate = () => studio((u) => {
+  const s = (a) => `<rect x="192" y="312" width="640" height="400" rx="200" ${a}/>`;
+  const ridges = Array.from({ length: 10 }, (_, i) => `<circle cx="470" cy="512" r="${106 + i * 4}" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1.6"/>`).join('');
+  return `<mask id="${u}hole" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><circle cx="470" cy="512" r="98" fill="#000"/></mask>
+  <g filter="url(#${u}drop)"><g mask="url(#${u}hole)">
+    ${alu(u, s)}
+    <rect x="222" y="342" width="580" height="340" rx="170" fill="url(#${u}black)"/><rect x="222" y="342" width="580" height="340" rx="170" fill="none" stroke="url(#${u}rimIn)" stroke-width="4"/>
+    <circle cx="470" cy="512" r="148" fill="#141414"/><circle cx="470" cy="512" r="148" fill="none" stroke="url(#${u}rim)" stroke-opacity=".35" stroke-width="3"/>${ridges}
+    <circle cx="470" cy="512" r="100" fill="none" stroke="url(#${u}rimIn)" stroke-width="6"/>
+    ${[[312, 402], [712, 402], [312, 622], [712, 622]].map(([x, y]) => stud(u, x, y, 30)).join('')}
+    <text x="702" y="547" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="104" fill="#d8d8d4" style="font-feature-settings:'lnum' 1">12</text>
+  </g></g>`;
+});
+ART.dialReal = () => studio((u) => {
+  const s = (a) => `<circle cx="512" cy="512" r="300" ${a}/>`;
+  const marks = Array.from({ length: 12 }, (_, i) => `<line x1="512" y1="276" x2="512" y2="318" transform="rotate(${i * 30} 512 512)"/>`).join('');
+  return `<g filter="url(#${u}drop)">${alu(u, s)}
+    <circle cx="512" cy="512" r="262" fill="url(#${u}black)"/><circle cx="512" cy="512" r="262" fill="none" stroke="url(#${u}rimIn)" stroke-width="6"/>
+    <g stroke="#d8d8d4" stroke-width="13" stroke-linecap="round" opacity=".9">${marks}</g>
+    ${stud(u, 512, 512, 80, 35)}</g>`;
+});
+ART.lever = () => studio((u) => {
+  const ring = (a) => `<circle cx="406" cy="590" r="100" ${a}/>`;
+  return `<g filter="url(#${u}drop)">
+    <circle cx="406" cy="590" r="150" fill="url(#${u}black)"/><circle cx="406" cy="590" r="150" fill="none" stroke="url(#${u}rim)" stroke-opacity=".4" stroke-width="5"/>
+    <line x1="406" y1="590" x2="690" y2="358" stroke="url(#${u}alu)" stroke-width="92" stroke-linecap="round"/>
+    <line x1="406" y1="590" x2="690" y2="358" stroke="#000" stroke-width="92" stroke-linecap="round" filter="url(#${u}bead)"/>
+    <line x1="382" y1="561" x2="666" y2="329" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+    ${alu(u, ring)}
+    <line x1="636" y1="402" x2="716" y2="337" stroke="url(#${u}black)" stroke-width="108" stroke-linecap="round"/>
+    <line x1="618" y1="384" x2="698" y2="319" stroke="#fff" stroke-opacity=".12" stroke-width="22" stroke-linecap="round"/>
+    ${stud(u, 406, 590, 46, 20)}</g>`;
+});
+ART.shutter = () => studio((u) => {
+  const ring = (a) => `<circle cx="512" cy="512" r="226" ${a}/>`;
+  const thread = Array.from({ length: 4 }, (_, i) => `<circle cx="512" cy="512" r="${16 + i * 7}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>`).join('');
+  return `<g filter="url(#${u}drop)">
+    <circle cx="512" cy="512" r="292" fill="url(#${u}black)"/><circle cx="512" cy="512" r="292" fill="none" stroke="url(#${u}rim)" stroke-opacity=".45" stroke-width="5"/>
+    ${alu(u, ring)}
+    <circle cx="512" cy="512" r="178" fill="#000" opacity=".35"/>
+    <circle cx="512" cy="512" r="168" fill="url(#${u}stud)"/><circle cx="512" cy="512" r="168" fill="#000" filter="url(#${u}bead)"/>
+    <circle cx="512" cy="512" r="46" fill="#121212"/><circle cx="512" cy="512" r="46" fill="none" stroke="url(#${u}rimIn)" stroke-width="5"/>${thread}
+  </g>`;
+});
+
+// round 12: the Print's photograph in Mono, full bleed, December 4
+const MONO_PHOTO = '../../photos/lab/lab15__mono.jpg';
+const photoIcon = ({ x, y, w, push = false }) => {
+  const u = 'p' + uid++;
+  return `<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs>
+  <filter id="${u}push" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.3" intercept="-.15"/><feFuncG type="linear" slope="1.3" intercept="-.15"/><feFuncB type="linear" slope="1.3" intercept="-.15"/></feComponentTransfer></filter>
+  <filter id="${u}grain" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="1.4 0 0 0 -.2  1.4 0 0 0 -.2  1.4 0 0 0 -.2  0 0 0 0 .32"/></filter>
+  </defs><rect width="1024" height="1024" fill="#000"/><image href="${MONO_PHOTO}" x="${x}" y="${y}" width="${w}" height="${(w * 4) / 3}" preserveAspectRatio="none"${push ? ` filter="url(#${u}push)"` : ''}/>${push ? `<rect width="1024" height="1024" filter="url(#${u}grain)" style="mix-blend-mode:overlay"/>` : ''}</svg>`;
+};
+ART.monoFull = () => photoIcon({ x: 0, y: -171, w: 1024 });
+ART.monoClose = () => photoIcon({ x: -341, y: -512, w: 1536 });
+ART.monoPushed = () => photoIcon({ x: 0, y: -171, w: 1024, push: true });
+
+// round 13: the v11 pieces as photoreal renders from Figma's image generator (gpt-image-2.5-flare), December 5. Originals in renders/*.png.
+const rendered = (file, cx, cy, sc, ground = '#d9d9d7') => `<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="${ground}"/><image href="renders/${file}.jpg" x="${512 - cx * sc}" y="${512 - cy * sc}" width="${1024 * sc}" height="${1024 * sc}" preserveAspectRatio="none"/></svg>`;
+ART.rPlate = () => rendered('plate', 513, 494, 1.4);
+ART.rDial = () => rendered('dial', 512, 480, 1.5);
+ART.rLever = () => rendered('lever', 544, 480, 1.3);
+ART.rShutter = () => rendered('shutter', 512, 484, 1.75);
+// round 14: the plate render on darker grounds, made by renders/make-dark.py
+ART.dPlateA = () => rendered('plate-dark-a', 513, 494, 1.4, '#424242');
+ART.dPlateB = () => rendered('plate-dark-b', 513, 494, 1.4, '#1b1b1b');
+ART.dPlateC = () => rendered('plate-dark-c', 513, 494, 1.4, '#050505');
+ART.dPlateD = () => rendered('plate-dark-d', 513, 494, 1.4, '#1b1b1b');
+// round 15: the dial render with an F cut into it, made by renders/make-dial-f.py
+ART.fDialA = () => rendered('dial-f-a', 512, 470, 1.5);
+ART.fDialB = () => rendered('dial-f-b', 512, 470, 1.5);
+ART.fDialC = () => rendered('dial-f-c', 512, 470, 1.5);
+// round 16: dial A from round 15 on darker grounds, made by renders/make-dial-dark.py
+ART.kDialA = () => rendered('dial-dark-a', 512, 470, 1.5, '#424242');
+ART.kDialB = () => rendered('dial-dark-b', 512, 470, 1.5, '#1b1b1b');
+ART.kDialC = () => rendered('dial-dark-c', 512, 470, 1.5, '#050505');
+// round 17: more camera parts, from Figma's image generator on near black, and the dial with no F
+ART.pSprocket = () => rendered('part-sprocket', 510, 493, 1.42, '#161616');
+ART.pCrank = () => rendered('part-crank', 551, 478, 1.5, '#161616');
+ART.pCounter = () => rendered('part-counter', 511.5, 473, 1.36, '#161616');
+ART.pSpool = () => rendered('part-spool', 521, 489.5, 1.28, '#161616');
+ART.pLug = () => rendered('part-lug', 509.5, 495.5, 1.55, '#161616');
+ART.pShoe = () => rendered('part-shoe', 510, 480.5, 2.0, '#161616');
+ART.pDial = () => rendered('dial-dark-plain', 512, 470, 1.5, '#181818');
+// round 18: the tree, round 12's photograph whole, on near black at three sizes, made by renders/make-tree.py
+ART.treeA = () => rendered('tree-a', 512, 512, 1, '#161616');
+ART.treeB = () => rendered('tree-b', 512, 512, 1, '#161616');
+ART.treeC = () => rendered('tree-c', 512, 512, 1, '#161616');
+
+const ICONS2 = [
+  { key: 'a', word: 'Letter and a period', art: 'period', mark: (nm) => `${nm}.`,
+    means: 'Your idea: the letter and a full stop in EB Garamond, the ink on black. Old-fashioned and a little playful, like initials at the end of a note. The period can follow the name too.',
+    checks: ['<b>Small:</b> one letter and a dot hold up at every size.', '<b>Name:</b> works with any Grain name.', '<b>Risk:</b> a full stop can feel final. Here it reads as settled.'] },
+  { key: 'b', word: 'The painted dot', art: 'painted', mark: (nm) => `${nm}<span style="color:${PAINT}">.</span>`,
+    means: 'The same, with the period painted orange, the way a camera paints one setting a different colour among the white ones. The fun is in the dot, and it doubles as an index mark.',
+    checks: ['<b>Small:</b> the orange dot still shows at home screen size.', '<b>Name:</b> works with any Grain name.', '<b>Note:</b> a red dot on its own is a camera maker’s badge, so ours stays orange and belongs to the letter.'] },
+  { key: 'c', word: 'On the dial', art: 'dial', mark: (nm) => nm,
+    means: 'The letter at the centre of a dial, ringed by the fine ridges cameras put on their edges, with an orange index mark at the top, where a setting is read.',
+    checks: ['<b>Small:</b> the ridges blur into a grey ring at home screen size; the letter and the mark still read.', '<b>Name:</b> works with any Grain name.', '<b>Risk:</b> the busiest of the four.'] },
+  { key: 'd', word: 'Monogram', art: 'mono', mark: (nm) => nm,
+    means: 'The two initials set tight together, the way a monogram is stamped: GL for Grain Lens. It changes with the second word.',
+    checks: ['<b>Small:</b> two letters hold up, though one reads faster.', '<b>Name:</b> needs the second word chosen.', '<b>Risk:</b> two letters can look like a law firm or a hotel if they’re too formal.'] },
+];
+if (R >= 2) {
+  document.getElementById('name').value = 'Grain Lens';
+  document.getElementById('intro').innerHTML = 'Round 2 of the icon, from your notes in chat on December 4. The name is narrowing to Grain and a second word (round 2 on the desk), so Grain Lens is in the bar; type another to see it everywhere on the page. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Round 2, from your note on round 1 (Noah, December 4): <b>"I’m more so just leaning to like the letter or even like a monogram. A very, very simple logo design and branding. Something that just venerates kind of like the old-fashioned but also fun nature of just having a letter. Maybe a letter and a period??"</b> Every name in round 2 starts with G, so these work whichever Grain name you choose. Grain Lens is in the bar; type another to see it change.';
+  document.getElementById('layers').textContent = 'It’s made in Apple’s Icon Composer as a background and a layer or two, so iOS can show it in its default, dark, clear and tinted looks. The black background and the letter suit that well; the orange dot or the index mark would be a second layer.';
+  const cams = document.getElementById('cams');
+  cams.hidden = false;
+  cams.innerHTML = `<p class="say">Noah, December 4: "What do analog cameras all have in common on their, like, dials and their interfacing on the actual hardware? Maybe we can just steal something like that in a minimalistic way and put it together with a letter."</p>
+    <h3>What camera dials share</h3>
+    <ul>
+      <li>Numbers engraved and filled with white paint, on black or silver.</li>
+      <li>One setting painted a different colour, often the flash speed, so it’s found at a glance.</li>
+      <li>An index mark, a small line, triangle or dot that the dial turns to.</li>
+      <li>Fine ridges around the edge of every dial, for grip.</li>
+      <li>Single letters for modes: A for automatic, B for bulb, the long exposure.</li>
+      <li>A frame counter in a small window, counting up the roll.</li>
+    </ul>
+    <p style="margin-top:10px">B and C borrow from these: the painted setting, and the dial with its index mark. In A and B, the period is the index dot.</p>`;
+}
+// round 3, December 4 (?r=3): the same four ideas for Flecker, the working name
+if (R >= 3) {
+  document.getElementById('name').value = 'Flecker';
+  document.getElementById('intro').innerHTML = 'Round 3 of the icon. Flecker is the working name (Noah, December 4: "yes, lets do it"), so every letter is now F. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'The four ideas from round 2, now for Flecker. From your note (Noah, December 4): <b>"I’m more so just leaning to like the letter or even like a monogram. A very, very simple logo design and branding. Something that just venerates kind of like the old-fashioned but also fun nature of just having a letter. Maybe a letter and a period??"</b> Flecker is one word, so the monogram becomes the f and l joined, the way old type set them.';
+  ICONS2.forEach((n) => { n.checks = n.checks.map((c) => c.replace('works with any Grain name.', 'F for Flecker.')); });
+  ICONS2[3] = { key: 'd', word: 'Monogram', art: 'lig', mark: (nm) => nm,
+    means: 'Flecker is one word, so its monogram is its first two letters as old type set them: the f and the l joined into one letter, a ligature. Old-fashioned, and a little unexpected.',
+    checks: ['<b>Small:</b> one joined shape holds up well.', '<b>Name:</b> fl for Flecker.', '<b>Risk:</b> lowercase, so it reads less like a name than a capital F does.'] };
+}
+// round 4, December 4 (?r=4): on the dial, with twelve bigger dots in place of the ridges
+const ICONS4 = [
+  { key: 'a', word: 'Twelve dots', art: 'dotsA', mark: (nm) => nm,
+    means: 'The F on the dial, ringed by twelve dots in place of the fine ridges: one for each frame of the roll, like the frame counter on a film camera. The top one is painted orange, the index mark where a setting is read, and the first frame.',
+    checks: ['<b>Small:</b> the twelve dots stay separate at home screen size, where the ridges blurred into a ring.', '<b>Meaning:</b> the roll, without writing a number.', '<b>Risk:</b> twelve dots in a ring can read as a clock face.'] },
+  { key: 'b', word: 'Bigger dots', art: 'dotsB', mark: (nm) => nm,
+    means: 'The same, with the dots half as big again and the F a little smaller, so the ring carries more of the icon.',
+    checks: ['<b>Small:</b> the dots read first at home screen size, then the letter.', '<b>Meaning:</b> the same as A, said louder.', '<b>Risk:</b> the closer the dots sit, the more the ring looks like a clock or a loading spinner.'] },
+  { key: 'c', word: 'In ink', art: 'dotsC', mark: (nm) => nm,
+    means: 'The same as A, with the eleven dots in the letter’s ink instead of grey, so the ring is as bright as the F and the orange dot is the only color.',
+    checks: ['<b>Small:</b> the brightest of the three.', '<b>Meaning:</b> the same as A.', '<b>Risk:</b> the ring competes with the letter for the eye.'] },
+];
+// round 5, December 4 (?r=5): no colored mark; the dial in lines, varying in thickness
+const ICONS5 = [
+  { key: 'a', word: 'Twelve lines', art: 'lines', mark: (nm) => nm,
+    means: 'The F on the dial, ringed by twelve plain lines, one for each frame of the week’s roll. No color, only the ink, the way numbers are engraved on a dial.',
+    checks: ['<b>Small:</b> twelve lines hold up at home screen size.', '<b>Meaning:</b> the roll, without writing a number.', '<b>Risk:</b> twelve even lines read as a clock.'] },
+  { key: 'b', word: 'Growing', art: 'growing', mark: (nm) => nm,
+    means: 'The same twelve lines, each a little heavier than the one before, going round from one o’clock to the top: the roll filling as the week goes on. The twelfth, at the top, is the heaviest, so it marks the top the way the index mark did, without a color.',
+    checks: ['<b>Small:</b> the thinnest lines fade at home screen size; the heavy half still reads.', '<b>Meaning:</b> the week and the roll, the most of the four.', '<b>Risk:</b> lopsided on purpose; it can read as a volume or signal meter.'] },
+  { key: 'c', word: 'Ridges and twelve', art: 'ridges12', mark: (nm) => nm,
+    means: 'The fine ridges from round 3 come back, sixty of them, with twelve heavier lines among them, the way a watch marks its minutes and its hours.',
+    checks: ['<b>Small:</b> the ridges blur into a grey ring; the twelve lines still read.', '<b>Meaning:</b> the closest to a real camera dial.', '<b>Risk:</b> the busiest of the four, and the most like a watch.'] },
+  { key: 'd', word: 'Tapered', art: 'tapered', mark: (nm) => nm,
+    means: 'Twelve lines that each thin toward the letter, wide at the rim and fine at the tip, like marks cut into a metal dial.',
+    checks: ['<b>Small:</b> the wide ends read as twelve marks.', '<b>Meaning:</b> the roll, with the feel of engraving.', '<b>Risk:</b> twelve wedges can read as a sun.'] },
+];
+// round 6, December 4 (?r=6): round 5 · A at a lower opacity, and three more from it
+const ICONS6 = [
+  { key: 'a', word: 'Half', art: 'half', mark: (nm) => nm,
+    means: 'Round 5’s twelve lines at half opacity. The F comes forward and the dial steps back behind it.',
+    checks: ['<b>Small:</b> the lines still read at home screen size, as a soft ring.', '<b>Meaning:</b> the roll, kept quiet.', '<b>Risk:</b> a faint ring can look unfinished next to a strong letter.'] },
+  { key: 'b', word: 'A third', art: 'third', mark: (nm) => nm,
+    means: 'The same at 30%: the dial is barely there, a hint around the letter.',
+    checks: ['<b>Small:</b> the ring nearly disappears at home screen size; it’s an F with something around it.', '<b>Meaning:</b> the letter first, the dial only up close.', '<b>Risk:</b> too quiet to say dial or twelve.'] },
+  { key: 'c', word: 'Hairlines', art: 'hair', mark: (nm) => nm,
+    means: 'At half opacity, with the lines half as thick and a little longer, like fine engraving.',
+    checks: ['<b>Small:</b> the lightest of the four; it reads as texture more than as twelve marks.', '<b>Meaning:</b> the closest to engraving on metal.', '<b>Risk:</b> lost at the smallest sizes, in Settings and Spotlight.'] },
+  { key: 'd', word: 'The top at full', art: 'topFull', mark: (nm) => nm,
+    means: 'At 30%, with the top line at full: the one bright mark, where a setting is read. An index mark made with light, not color.',
+    checks: ['<b>Small:</b> the top line reads first, then the F.', '<b>Meaning:</b> the index mark back, without paint.', '<b>Risk:</b> it brings back a mark, which you may not want.'] },
+];
+// round 7, December 4 (?r=7): half and a third, with the lines a little shorter and much shorter
+const ICONS7 = [
+  { key: 'a', word: 'Half, shorter', art: 'halfShort', mark: (nm) => nm,
+    means: 'Half opacity, with the lines a quarter shorter. They keep their place at the rim and leave more black around the F.',
+    checks: ['<b>Small:</b> still twelve lines at home screen size.', '<b>Meaning:</b> the roll, kept quiet.', '<b>Risk:</b> close to round 6 · A; compare the two.'] },
+  { key: 'b', word: 'A third, shorter', art: 'thirdShort', mark: (nm) => nm,
+    means: 'The same shorter lines at 30%.',
+    checks: ['<b>Small:</b> faint, with the letter clear of them.', '<b>Meaning:</b> the letter first, the dial up close.', '<b>Risk:</b> at the smallest sizes the ring fades out.'] },
+  { key: 'c', word: 'Half, much shorter', art: 'halfShorter', mark: (nm) => nm,
+    means: 'Half opacity, with the lines cut to about a third of their length: short marks at the rim, like the ticks of a frame counter.',
+    checks: ['<b>Small:</b> the marks read as twelve short dashes.', '<b>Meaning:</b> the closest to a frame counter’s ticks.', '<b>Risk:</b> short, wide marks can start to read as dots.'] },
+  { key: 'd', word: 'A third, much shorter', art: 'thirdShorter', mark: (nm) => nm,
+    means: 'The same short marks at 30%.',
+    checks: ['<b>Small:</b> at home screen size the marks nearly vanish.', '<b>Meaning:</b> the most of the letter and the least of the dial.', '<b>Risk:</b> it can read as just an F.'] },
+];
+// round 8, December 4 (?r=8): a dozen ideas from the analog camera and the roll, after gathering references on Are.na
+const ICONS8 = [
+  { key: 'a', word: 'Canister', art: 'can', mark: (nm) => nm,
+    means: 'A film canister standing up, with F on its label: the roll you choose for the week.',
+    checks: ['<b>Small:</b> the canister shape reads at home screen size; the F gets small.', '<b>Meaning:</b> the roll, the one thing the app is about.', '<b>Risk:</b> the label is the only place the name can go, so it’s tiny.'] },
+  { key: 'b', word: 'Canister and leader', art: 'canLeader', mark: (nm) => nm,
+    means: 'The canister with its leader, the tongue of film, pulled out: a roll about to be loaded.',
+    checks: ['<b>Small:</b> the shape reads; the holes blur.', '<b>Meaning:</b> the start of a roll, the first frame.', '<b>Risk:</b> wider than it is tall, so it sits small in the square.'] },
+  { key: 'c', word: 'Leader', art: 'leader', mark: (nm) => nm,
+    means: 'Only the tongue of film, tilted: its cut end and the holes along its edges are what everyone knows as film.',
+    checks: ['<b>Small:</b> the cut shape reads.', '<b>Meaning:</b> film, and nothing else.', '<b>Risk:</b> without the canister it can read as a ticket or a tag.'] },
+  { key: 'd', word: 'Contact sheet', art: 'sheet', mark: (nm) => nm,
+    means: 'A contact sheet with twelve frames, three across and four down: the week’s roll as it arrives on Monday.',
+    checks: ['<b>Small:</b> a light card with a dark grid.', '<b>Meaning:</b> twelve frames and Lab Day in one picture.', '<b>Risk:</b> the frames are too small to hold a picture, so it reads as a pattern.'] },
+  { key: 'e', word: 'Frame', art: 'frame', mark: (nm) => nm,
+    means: 'One frame of film between its holes, with soft light in it: a photograph as it sits on the negative.',
+    checks: ['<b>Small:</b> reads as film at every size.', '<b>Meaning:</b> one photograph.', '<b>Risk:</b> close to the usual photo-app icon.'] },
+  { key: 'f', word: 'Lens', art: 'lens', mark: (nm) => nm,
+    means: 'A lens seen head on: a silver barrel and dark glass with a soft reflection, like the camera icons in the references.',
+    checks: ['<b>Small:</b> strong at every size.', '<b>Meaning:</b> camera.', '<b>Risk:</b> it says camera more than film, and it’s the closest to Apple’s own Camera icon.'] },
+  { key: 'g', word: 'Disposable', art: 'disposable', mark: (nm) => nm,
+    means: 'A disposable camera down to its parts: the plastic body, a small viewfinder, the flash and the lens.',
+    checks: ['<b>Small:</b> the lens and the flash read.', '<b>Meaning:</b> the cheap, carefree film camera, a roll at a party.', '<b>Risk:</b> the most detailed of the twelve.'] },
+  { key: 'h', word: 'Pebble', art: 'pebble', mark: (nm) => nm,
+    means: 'A camera worn down to a soft pebble with one lens, after Naoto Fukasawa’s soft objects in the references.',
+    checks: ['<b>Small:</b> the simplest shape here.', '<b>Meaning:</b> a camera, and a friendly one.', '<b>Risk:</b> so soft it can read as a toy or a webcam.'] },
+  { key: 'i', word: 'Advance knob', art: 'knob', mark: (nm) => nm,
+    means: 'The film advance knob from above, with twelve soft bumps around its edge, one for each frame.',
+    checks: ['<b>Small:</b> a scalloped circle reads.', '<b>Meaning:</b> winding on, twelve times.', '<b>Risk:</b> it can read as a bottle cap or a gear.'] },
+  { key: 'j', word: 'Counter', art: 'counter', mark: (nm) => nm,
+    means: 'The little window on a camera’s top plate that counts the frames, showing 12.',
+    checks: ['<b>Small:</b> the 12 reads.', '<b>Meaning:</b> twelve frames, said as a number.', '<b>Risk:</b> a number in a window can read as a date or a timer.'] },
+  { key: 'k', word: 'Viewfinder', art: 'finder', mark: (nm) => nm,
+    means: 'A rangefinder’s window with its frame lines: what you see just before you take the shot.',
+    checks: ['<b>Small:</b> the frame lines fade; a dark window in a light body is left.', '<b>Meaning:</b> looking, and framing.', '<b>Risk:</b> quiet; it needs a second look.'] },
+  { key: 'l', word: 'Top plate', art: 'topPlate', mark: (nm) => nm,
+    means: 'A camera seen from above: a soft body with two dials and the shutter button, after the grey camera in the references.',
+    checks: ['<b>Small:</b> a soft shape with circles on it.', '<b>Meaning:</b> a camera you hold.', '<b>Risk:</b> cameras are less familiar from above than from the front.'] },
+];
+// round 9 (batch 1) and round 10 (batch 2), December 4
+const ICONS9 = [
+  { key: 'a', word: 'Leader F', art: 'leaderF', mark: (nm) => nm,
+    means: 'The F drawn as a film leader: the stem is the strip, and the top arm ends in the leader’s cut tongue. One color, the ink on black, with a slight light from above.',
+    checks: ['<b>Small:</b> reads as an F first.', '<b>Meaning:</b> film, and our initial.', '<b>Risk:</b> the step in the top arm can look like a slip of the pen.'] },
+  { key: 'b', word: 'With holes', art: 'leaderHoles', mark: (nm) => nm,
+    means: 'The same, with the sprocket holes punched down the stem, so the black shows through.',
+    checks: ['<b>Small:</b> the holes blur into a dark line.', '<b>Meaning:</b> more plainly film.', '<b>Risk:</b> busier, and less left to the imagination.'] },
+  { key: 'c', word: 'Bent', art: 'leaderBent', mark: (nm) => nm,
+    means: 'The stem bends into the top arm the way film bends over a roller, and the arm ends in the tongue.',
+    checks: ['<b>Small:</b> soft and round.', '<b>Meaning:</b> film moving through a camera.', '<b>Risk:</b> the bend can read as a lowercase f, or an r.'] },
+  { key: 'd', word: 'Tongue down', art: 'leaderDown', mark: (nm) => nm,
+    means: 'The leader’s cut moves to the foot of the stem, as if the F were a strip just pulled from the canister.',
+    checks: ['<b>Small:</b> reads as an F.', '<b>Meaning:</b> film coming out of its canister.', '<b>Risk:</b> the step at the foot is the quietest of the four.'] },
+];
+const ICONS10 = [
+  { key: 'a', word: 'Found: a worn screw', art: 'screwPhoto', mark: (nm) => nm,
+    means: 'A worn cross-head screw, photographed close up. Found on Are.na and now in the flicker channel. It’s someone else’s photograph, so it can only stand in on the desk, never be the real icon.',
+    checks: ['<b>Small:</b> the cross reads; the wear turns to texture.', '<b>Meaning:</b> a camera built by hand and held together by small screws.', '<b>Risk:</b> not ours. The real icon would need our own photograph or a render.'] },
+  { key: 'b', word: 'Slotted screw', art: 'screwSlot', mark: (nm) => nm,
+    means: 'A slotted screw set into black leatherette, the covering on a film camera’s body. Drawn here, so it’s ours.',
+    checks: ['<b>Small:</b> a silver disc with a line through it.', '<b>Meaning:</b> built by hand, made to last.', '<b>Risk:</b> drawn rather than photographed, so it’s less real than a render would be.'] },
+  { key: 'c', word: 'Cross screw on chrome', art: 'screwCross', mark: (nm) => nm,
+    means: 'A cross-head screw in a brushed chrome plate, like the screws in a camera’s top cover.',
+    checks: ['<b>Small:</b> the cross reads.', '<b>Meaning:</b> the same.', '<b>Risk:</b> a cross can read as a plus sign.'] },
+  { key: 'd', word: 'Rewind knob', art: 'knurl', mark: (nm) => nm,
+    means: 'The knurled rewind knob from above, with a small slotted screw at its center, set in black leatherette.',
+    checks: ['<b>Small:</b> a ridged silver circle.', '<b>Meaning:</b> winding the roll back at the end.', '<b>Risk:</b> busier than the screws.'] },
+];
+const ICONS11 = [
+  { key: 'a', word: 'Plate, 12', art: 'plate', mark: (nm) => nm,
+    means: 'After your reference: an oval plate, black with a bead-blasted silver rim, held by four rivets, with a round window through it and 12 engraved beside it, for the twelve frames.',
+    checks: ['<b>Small:</b> a dark oval with a hole and four dots.', '<b>Meaning:</b> a part of a camera, and the twelve frames.', '<b>Risk:</b> the closest to your reference, so it should change enough to be ours.'] },
+  { key: 'b', word: 'Twelve marks', art: 'dialReal', mark: (nm) => nm,
+    means: 'A dial from the top of a camera: a silver bezel, a black face with twelve engraved marks, one for each frame, and the screw that holds it at the center. The twelve lines of rounds 5 to 7, made real.',
+    checks: ['<b>Small:</b> a black circle in a silver ring; the marks blur into a ring of dots.', '<b>Meaning:</b> twelve frames a week.', '<b>Risk:</b> a dial with marks can read as a clock.'] },
+  { key: 'c', word: 'Advance lever', art: 'lever', mark: (nm) => nm,
+    means: 'The lever you swing to wind on to the next frame, seen from above: a silver arm with a black tip, on a black hub, turning on one screw.',
+    checks: ['<b>Small:</b> the most distinct outline of the four.', '<b>Meaning:</b> the next frame, one at a time.', '<b>Risk:</b> only people who have used a film camera will know it.'] },
+  { key: 'd', word: 'Shutter button', art: 'shutter', mark: (nm) => nm,
+    means: 'The shutter button from above: silver and slightly domed, in a black collar, with the threaded hole at its center where a cable release screws in.',
+    checks: ['<b>Small:</b> a silver circle in a black one.', '<b>Meaning:</b> taking the picture.', '<b>Risk:</b> close to a plain button, so it could be any app.'] },
+];
+const ICONS12 = [
+  { key: 'a', word: 'Mono, full bleed', art: 'monoFull', mark: (nm) => nm,
+    means: 'The Print’s photograph, the tree on the street, developed in Mono with its grain, and the border gone, so the photograph is the whole icon.',
+    checks: ['<b>Small:</b> the pale trunk across the dark street still reads at home screen size.', '<b>Meaning:</b> the photographs are the product.', '<b>Risk:</b> a photograph can’t change with iOS’s dark and tinted looks, and one picture stands for every roll.'] },
+  { key: 'b', word: 'Closer', art: 'monoClose', mark: (nm) => nm,
+    means: 'The same frame cropped in on the trunk, so the bark fills most of the icon and the street is a sliver at the side.',
+    checks: ['<b>Small:</b> the bark turns into soft light and dark.', '<b>Meaning:</b> grain, close up.', '<b>Risk:</b> more pattern than photograph; it may not read as a tree.'] },
+  { key: 'c', word: 'Pushed', art: 'monoPushed', mark: (nm) => nm,
+    means: 'Full bleed and printed harder: more contrast and heavier grain, the way a pushed roll comes back from the lab.',
+    checks: ['<b>Small:</b> the trunk stands out more against the street.', '<b>Meaning:</b> plainly film.', '<b>Risk:</b> the extra grain is lost at small sizes; only the contrast shows.'] },
+];
+const ICONS13 = [
+  { key: 'a', word: 'Plate, 12', art: 'rPlate', mark: (nm) => nm,
+    means: 'The riveted plate, rendered: black anodized metal with a bead-blasted silver rim, four rivets, a ridged ring around the window and 12 engraved beside it.',
+    checks: ['<b>Small:</b> a dark oval with a hole; the 12 is lost.', '<b>Meaning:</b> a part of a camera, and the twelve frames.', '<b>Risk:</b> still close to your reference.'] },
+  { key: 'b', word: 'Twelve marks', art: 'rDial', mark: (nm) => nm,
+    means: 'The dial, rendered: a knurled silver bezel, a black face with twelve marks and a slotted screw at the center.',
+    checks: ['<b>Small:</b> a black circle in a silver ring.', '<b>Meaning:</b> twelve frames a week.', '<b>Risk:</b> can read as a watch.'] },
+  { key: 'c', word: 'Advance lever', art: 'rLever', mark: (nm) => nm,
+    means: 'The advance lever, rendered: a silver arm with a round black tip on a black hub and one screw.',
+    checks: ['<b>Small:</b> the clearest outline of the four.', '<b>Meaning:</b> on to the next frame.', '<b>Risk:</b> only film camera users will know it; others may see a tool.'] },
+  { key: 'd', word: 'Shutter button', art: 'rShutter', mark: (nm) => nm,
+    means: 'The shutter button, rendered: domed silver in a black collar, with the threaded socket for a cable release at its center.',
+    checks: ['<b>Small:</b> a silver dome in a black ring.', '<b>Meaning:</b> taking the picture.', '<b>Risk:</b> close to a plain button.'] },
+];
+const ICONS14 = [
+  { key: 'a', word: 'Slate', art: 'dPlateA', mark: (nm) => nm,
+    means: 'The plate from round 13 on a slate grey ground, about a third as light as before. The plate is the same photograph; only the ground changes.',
+    checks: ['<b>Small:</b> the silver rim draws the outline against the grey.', '<b>Meaning:</b> a part of a camera, and the twelve frames.', '<b>Risk:</b> grey can look flat next to other icons.'] },
+  { key: 'b', word: 'Near black', art: 'dPlateB', mark: (nm) => nm,
+    means: 'The same plate on a ground that is almost black. The silver rim and the rivets carry it.',
+    checks: ['<b>Small:</b> a silver ring with four dots; the plate’s black meets the ground.', '<b>Meaning:</b> the same as A, quieter.', '<b>Risk:</b> the plate’s shape rests on its thin rim.'] },
+  { key: 'c', word: 'Pool of light', art: 'dPlateC', mark: (nm) => nm,
+    means: 'Black, with a pool of light behind the plate that falls off toward the corners, like one lamp in a dark room.',
+    checks: ['<b>Small:</b> the light lifts the plate off the ground.', '<b>Meaning:</b> the same, with more mood.', '<b>Risk:</b> the falloff can read as an effect.'] },
+  { key: 'd', word: 'Near black, a quieter 12', art: 'dPlateD', mark: (nm) => nm,
+    means: 'B, with the 12 faint: still on the plate, but found rather than read.',
+    checks: ['<b>Small:</b> the same as B; the 12 is lost at this size in all four.', '<b>Meaning:</b> twelve frames, for whoever looks.', '<b>Risk:</b> it may be too faint to notice on the App Store page.'] },
+];
+const ICONS15 = [
+  { key: 'a', word: 'F at the center, to the silver', art: 'fDialA', mark: (nm) => nm,
+    means: 'The dial from round 13, with the screw gone and an F cut through the black face to the silver underneath, the same way its twelve marks are cut.',
+    checks: ['<b>Small:</b> an F in a silver ring; it reads at home screen size.', '<b>Meaning:</b> Flecker and the twelve frames, on one part.', '<b>Risk:</b> the F is the loudest thing again.'] },
+  { key: 'b', word: 'F at the center, cut deep', art: 'fDialB', mark: (nm) => nm,
+    means: 'The same F, cut deep into the black and left black: you see it by its walls, the lower ones catching the light.',
+    checks: ['<b>Small:</b> the F nearly goes away; the ring and the marks carry it.', '<b>Meaning:</b> the F belongs to the metal, found up close.', '<b>Risk:</b> lost at small sizes.'] },
+  { key: 'c', word: 'F as the first stop', art: 'fDialC', mark: (nm) => nm,
+    means: 'The F takes the place of the mark at 12 o’clock, so the twelve stops begin with it. The screw stays.',
+    checks: ['<b>Small:</b> a dial with marks; the F reads only large.', '<b>Meaning:</b> the roll starts at F, then eleven more.', '<b>Risk:</b> at home screen size it’s a plain dial.'] },
+];
+const ICONS16 = [
+  { key: 'a', word: 'Slate', art: 'kDialA', mark: (nm) => nm,
+    means: 'Round 15’s dial A, the F cut to the silver, on a slate grey ground, about a third as light as before.',
+    checks: ['<b>Small:</b> the silver ring stands clear of the grey.', '<b>Meaning:</b> Flecker and the twelve frames, on one part.', '<b>Risk:</b> grey can look flat next to other icons.'] },
+  { key: 'b', word: 'Near black', art: 'kDialB', mark: (nm) => nm,
+    means: 'The same dial on a ground that is almost black. The ring, the marks and the F are the only light things.',
+    checks: ['<b>Small:</b> a silver ring with an F; the clearest of the three.', '<b>Meaning:</b> the same, quieter.', '<b>Risk:</b> the face’s black and the ground are close, so the ring does all the outlining.'] },
+  { key: 'c', word: 'Pool of light', art: 'kDialC', mark: (nm) => nm,
+    means: 'Black, with a pool of light behind the dial that falls off toward the corners, like one lamp in a dark room.',
+    checks: ['<b>Small:</b> the light lifts the dial off the ground.', '<b>Meaning:</b> the same, with more mood.', '<b>Risk:</b> the falloff can read as an effect.'] },
+];
+const ICONS17 = [
+  { key: 'a', word: 'Sprocket', art: 'pSprocket', mark: (nm) => nm,
+    means: 'The sprocket, the small toothed drum inside the camera that pulls the film along by its holes.',
+    checks: ['<b>Small:</b> a dark drum with two toothed rims; can read as a bobbin.', '<b>Meaning:</b> the film moving on, frame by frame.', '<b>Risk:</b> few people have seen one.'] },
+  { key: 'b', word: 'Rewind crank', art: 'pCrank', mark: (nm) => nm,
+    means: 'The folding crank on the rewind knob, turned at the end of a roll to wind the film back.',
+    checks: ['<b>Small:</b> a circle with a bar across it, the clearest outline of the seven.', '<b>Meaning:</b> the end of the roll.', '<b>Risk:</b> can look like a key or a can opener.'] },
+  { key: 'c', word: 'Frame counter', art: 'pCounter', mark: (nm) => nm,
+    means: 'The little window on top of the camera that shows which frame you’re on.',
+    checks: ['<b>Small:</b> an oval with a silver ring.', '<b>Meaning:</b> counting frames.', '<b>Risk:</b> the generator numbered it like a 36-frame roll, 24 to 27; ours would stop at 12.'] },
+  { key: 'd', word: 'Take-up spool', art: 'pSpool', mark: (nm) => nm,
+    means: 'The slotted spool the film winds onto as you shoot.',
+    checks: ['<b>Small:</b> a silver cylinder with dark slots.', '<b>Meaning:</b> the roll filling up.', '<b>Risk:</b> can read as a battery or a filter.'] },
+  { key: 'e', word: 'Strap lug', art: 'pLug', mark: (nm) => nm,
+    means: 'The small post a camera strap hooks onto, with its split ring.',
+    checks: ['<b>Small:</b> a ring under a post; thin.', '<b>Meaning:</b> carrying the camera with you.', '<b>Risk:</b> reads as a key ring.'] },
+  { key: 'f', word: 'Accessory shoe', art: 'pShoe', mark: (nm) => nm,
+    means: 'The shoe on top of the camera that a flash slides into, held by two screws.',
+    checks: ['<b>Small:</b> a near square inside the square icon; strong.', '<b>Meaning:</b> the top of a camera.', '<b>Risk:</b> means little to anyone who doesn’t know cameras.'] },
+  { key: 'g', word: 'Dial, twelve stops', art: 'pDial', mark: (nm) => nm,
+    means: 'Round 13’s dial with no F, its screw back at the center, on the same near black.',
+    checks: ['<b>Small:</b> a silver ring with twelve marks.', '<b>Meaning:</b> twelve frames a week.', '<b>Risk:</b> can read as a watch.'] },
+];
+const ICONS18 = [
+  { key: 'a', word: 'Large', art: 'treeA', mark: (nm) => nm,
+    means: 'The whole frame, 3 by 4, nearly the height of the icon, with a band of black at the sides.',
+    checks: ['<b>Small:</b> the trunk reads, a pale diagonal through the frame.', '<b>Meaning:</b> a photograph, plainly; our film, our own.', '<b>Risk:</b> the most like a photo app’s thumbnail.'] },
+  { key: 'b', word: 'Medium', art: 'treeB', mark: (nm) => nm,
+    means: 'The same frame a step smaller, with black all around it, like a print laid on a dark table.',
+    checks: ['<b>Small:</b> still a trunk, and now clearly a print.', '<b>Meaning:</b> a photograph you hold.', '<b>Risk:</b> the middle way; neither as bold as A nor as quiet as C.'] },
+  { key: 'c', word: 'Small', art: 'treeC', mark: (nm) => nm,
+    means: 'Smaller again: a little print in a lot of black.',
+    checks: ['<b>Small:</b> a small light rectangle; the tree is hard to make out.', '<b>Meaning:</b> one frame, taken with care.', '<b>Risk:</b> lost on the home screen.'] },
+];
+if (R === 9 || R === 10) {
+  document.getElementById('intro').innerHTML = `Round ${R} of the icon, batch ${R - 8} of two. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.`;
+}
+if (R === 9) {
+  document.getElementById('iconHead').innerHTML = 'Your note on round 8 (Noah, December 4): <b>"don’t like how these look - especially because they show too many colors and leave less to the imagination - loving the shape of the leader - how can we play with that shape? Into something that resembles an F? Lets slightly move away from very common ways of thinking of photo app icons, such as lens or cameras"</b> Batch 1: the leader as an F, in one color with a slight light. Batch 2, the screws, is the next version on the desk.';
+  document.getElementById('layers').textContent = 'In Icon Composer the F is one layer on the black background, so iOS can show it in its default, dark, clear and tinted looks.';
+  document.getElementById('cams').innerHTML = '<p>The leader is the cut tongue of film at the start of a roll. These keep its two marks, the step and the rounded tip, and set them in an F.</p>';
+}
+if (R === 10) {
+  document.getElementById('iconHead').innerHTML = 'Your note on round 8 (Noah, December 4): <b>"honestly, do you know how many film cameras have knobs/screws that hold the contraption together? Maybe we find an image, or generate something hyper-realistic and simply make that the placeholder for now"</b> Batch 2: one screw found on Are.na and three drawn here. An image generator would get closer to a photograph. Figma has one, but each image uses your Figma AI credits, so it waits on your yes.';
+  document.getElementById('layers').textContent = 'A photograph or a render goes into Icon Composer as a single image layer, so it may not change for the dark and tinted looks the way a drawn shape does [?].';
+  document.getElementById('cams').innerHTML = '<p>Film cameras are held together by small screws, in the top cover, the base plate and often under the leatherette, and the rewind and advance knobs sit on top. These take one of them as the whole icon.</p>';
+}
+if (R === 11) {
+  document.getElementById('intro').innerHTML = 'Round 11 of the icon: batch 2 again, after your reference. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note (Noah, December 4): <b>"stuff like this is great, realism of a key analog camera piece on a minimal background"</b> Four camera pieces, each drawn like a studio shot: black anodized metal and bead-blasted silver on a pale grey ground, lit from above, with a soft shadow. Drawn here, so they’re ours. A render or a photograph of a real part would get closer still.';
+  document.getElementById('layers').textContent = 'In Icon Composer the pale ground is the background and the piece is one layer, so the dark and tinted looks could change the ground and keep the piece [?].';
+  document.getElementById('cams').innerHTML = '<p>Your reference: a black plate with a bead-blasted silver rim, held by four rivets, with a round window and a number engraved beside it, shot from above on pale grey. Only black and silver, so no color competes, and the ground is left empty. Rendition A follows it, with 12 for the number.</p>';
+}
+if (R === 12) {
+  document.getElementById('intro').innerHTML = 'Round 12 of the icon: the Print, again. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note on Print, rendition C of round 1 (Noah, December 4): <b>"honestly, also not hating this photo - can we dig up the b/w grainy of this, and remove the frame? Very chic"</b> The same frame in Mono, our black and white film, with no border: straight, closer, and printed harder.';
+  document.getElementById('layers').textContent = 'A photograph goes into Icon Composer as one image layer, so it stays the same in the dark and tinted looks [?].';
+  document.getElementById('cams').innerHTML = '<p>The frame is one of yours from Flicker Lab, December 3, developed by our engine in Mono. Its grain is the film’s own; only C adds more.</p>';
+}
+if (R === 13) {
+  document.getElementById('intro').innerHTML = 'Round 13 of the icon: round 11’s pieces as photographic renders. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your yes to trying Figma’s image generator (Noah, December 5): <b>"Yes, try it"</b> The four pieces from round 11, each made in one try by Figma’s generator from a written description, then cropped in. They’re also on a page of their own, Icon renders, in the Figma file.';
+  document.getElementById('layers').textContent = 'A render goes into Icon Composer as one image layer, so it stays the same in the dark and tinted looks [?]. Whether Apple accepts a generated image as an icon, and who owns it, is a question for Technicals [?].';
+  document.getElementById('cams').innerHTML = '<p>Each was asked for the same way: shot from directly above, black and silver only, on a seamless pale grey ground, softly lit from above with a soft shadow, and no logos or brand names. The 12 on the plate was asked for in a serif; the model drew its own.</p>';
+}
+if (R === 14) {
+  document.getElementById('intro').innerHTML = 'Round 14 of the icon: the plate on darker grounds. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note on round 13 (Noah, December 5): <b>"Nothing really catches my eye yet. I like the plate because it has 12 on it, but again, a little on the nose. Maybe try it with a darker background."</b> The plate on three darker grounds, slate, near black and black with a pool of light, and D, near black with the 12 quieter, for the on the nose part.';
+  document.getElementById('layers').textContent = 'In Icon Composer the dark ground could be the background and the plate one image layer [?]. Whether Apple accepts a generated image as an icon, and who owns it, is still a question for Technicals [?].';
+  document.getElementById('cams').innerHTML = '<p>These are round 13’s photograph, not new renders, so no Figma credits were used. The plate is cut out along its own outline and left as it was. The ground, the window included, is darkened as if the paper under it were darker, so the photograph’s own shadow carries over. The script is renders/make-dark.py.</p>';
+}
+if (R === 15) {
+  document.getElementById('intro').innerHTML = 'Round 15 of the icon: the dial, with an F cut into it. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note (Noah, December 5): <b>"Can we try more renditions of the actual dial itself with the 12 kind of stops and maybe like an engraved F or something that’s like less just on top or plastered on but a little bit more built in? Just try that a couple times. Let’s see how that looks."</b> Round 13’s dial, with the F cut the way its twelve marks are cut, so it belongs to the metal: at the center through to the silver, at the center cut deep and left black, and as the first of the twelve stops. On the render’s own pale ground; a darker one can follow.';
+  document.getElementById('layers').textContent = 'A render goes into Icon Composer as one image layer, so it stays the same in the dark and tinted looks [?]. Whether Apple accepts a generated image as an icon, and who owns it, is still a question for Technicals [?].';
+  document.getElementById('cams').innerHTML = '<p>These are round 13’s photograph, not new renders, so no Figma credits were used. The screw, or in C the top mark, is covered with the face beside it, and the F, in EB Garamond, is cut in under the photograph’s own light from above: a shadowed upper wall and a lit lower one. The script is renders/make-dial-f.py.</p>';
+}
+if (R === 16) {
+  document.getElementById('intro').innerHTML = 'Round 16 of the icon: the dial with the F, on darker grounds. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note on round 15 (Noah, December 5): <b>"Darker background, and then we can just go with the first one."</b> So the icon is the dial with the F cut to the silver at its center. Here it is on the three darker grounds from round 14: slate, near black, and black with a pool of light. Which one is the last choice.';
+  document.getElementById('layers').textContent = 'A render goes into Icon Composer as one image layer, so it stays the same in the dark and tinted looks [?]. Whether Apple accepts a generated image as an icon, and who owns it, is now a task for Technicals [?].';
+  document.getElementById('cams').innerHTML = '<p>The face, the F and the silver ring are round 15’s. The generator drew the teeth around the ring unevenly, with outlines too faint in places to cut along, so that thin band is drawn again here: 78 even teeth, each taking its metal and light from the ring beside it. The ground is darkened as for the plate, so the shadow carries over. The script is renders/make-dial-dark.py.</p>';
+}
+if (R === 17) {
+  document.getElementById('intro').innerHTML = 'Round 17 of the icon: more camera parts, on near black. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note on round 16 (Noah, December 5): <b>"Honestly, let’s lose the F. I don’t like it. Just keep drafting up more mechanical parts of a film camera. It’s a good direction to go into. For now, I like the near black look for the app. Let’s just keep that as the background for everything."</b> Six more parts from Figma’s image generator, one try each, on near black from the start, and round 13’s dial with no F.';
+  document.getElementById('layers').textContent = 'A render goes into Icon Composer as one image layer, so it stays the same in the dark and tinted looks [?]. Whether Apple accepts a generated image as an icon, and who owns it, is a task for Technicals [?].';
+  document.getElementById('cams').innerHTML = '<p>Each was asked for the same way as round 13: shot from directly above, black and silver only, no color and no words, on a seamless near-black ground, softly lit from above. They’re also on the Icon renders page in Figma. The frame counter’s numbers are the generator’s own.</p>';
+}
+if (R === 18) {
+  document.getElementById('intro').innerHTML = 'Round 18 of the icon: the tree. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note (Noah, December 5): <b>"Oh, honestly, if that’s a question, in that case, let’s just use a tree photo. You know, the black and white one with the bark and the tree stem? Let’s just put that on the icon. Like, let’s just make that the icon itself, as its dimension sizes within a dark background"</b> Round 12’s frame, whole and uncropped at its own 3 by 4, with no border, centered on near black, at three sizes.';
+  document.getElementById('layers').textContent = 'A photograph goes into Icon Composer as one image layer on the black background, so it stays the same in the dark and tinted looks [?].';
+  document.getElementById('cams').innerHTML = '<p>The photograph is yours, taken on Flicker Lab on December 3 and developed by our engine in Mono, so the generated-image question doesn’t apply. The script is renders/make-tree.py.</p>';
+}
+if (R === 8) {
+  document.getElementById('intro').innerHTML = 'Round 8 of the icon, a new direction. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note on round 7 (Noah, December 4): <b>"maybe we should have more of an analog camera approach - a minimal roll of film?"</b> and <b>"Nothing with hard edges. Maybe a slight shadow/light to the icon, relating to what other app icons look like"</b>. Twelve ideas, as you asked, instead of the usual two to four. Each is lit from above with a soft shadow under it, and every corner is round.';
+  document.getElementById('layers').textContent = 'In Icon Composer each becomes a background and one or two layers. Icon Composer can add its own light and shadow to layers, so the light drawn here may end up as its settings instead [?].';
+  document.getElementById('cams').innerHTML = `<h3>What came up on Are.na</h3>
+    <ul>
+      <li>The canister: a soft cylinder with dark caps and the leader sticking out, the one object that means film.</li>
+      <li>The leader and its holes: the cut tongue of film and the rows of sprocket holes.</li>
+      <li>The count: film boxes that lead with their number of frames, and the frame counter.</li>
+      <li>Soft objects: Naoto Fukasawa’s juice pack that looks like a banana, a pillowy camera icon, a grey camera with round dials. Rounded, matte, lit from above.</li>
+      <li>Disposable cameras: a plastic body with a lens, a viewfinder and a flash, nothing more.</li>
+      <li>Icon light: Apple’s Camera icon from 2007 to iOS 26, and the new glass icons. Light from the top, a soft shadow under the object, nothing sharp.</li>
+    </ul>
+    <p style="margin-top:10px">Nineteen references are in the <a href="https://www.are.na/noah-oh-lzrmzfw11lq/flicker-w8ll44zftxw">flicker channel</a> on Are.na. The twelve below come from these themes.</p>`;
+}
+if (R === 7) {
+  document.getElementById('intro').innerHTML = 'Round 7 of the icon. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Your note on round 6 (Noah, December 4): <b>"can we make the lines a little shorter? Maybe another rendition with much shorter - and see how they look. For now, enjoying half and third"</b> So half and a third, each with the lines a little shorter (A and B) and much shorter (C and D). The lines keep their outer end at the rim and lose length toward the F.';
+  document.getElementById('cams').lastElementChild.textContent = 'These borrow the frame counter: twelve marks for twelve frames, set back behind the letter.';
+}
+if (R === 6) {
+  document.getElementById('intro').innerHTML = 'Round 6 of the icon. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'Round 5’s twelve lines, quieter. Your note on round 5 (Noah, December 4): <b>"can we try lowering the opacity of A? And making a few more iterations"</b> Four ways, each changing one thing from A, which is at half opacity: B goes down to 30%, C makes the lines hairlines, D keeps the top line at full.';
+  document.getElementById('cams').lastElementChild.textContent = 'These borrow the frame counter: twelve marks for twelve frames, set back behind the letter.';
+}
+if (R === 5) {
+  document.getElementById('intro').innerHTML = 'Round 5 of the icon. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'The dial again, in lines only. Your note on round 4 (Noah, December 4): <b>"no colored mark, try again. Maybe more explorations that relate? Maybe just lines varying in thickness for the dial/the amount of shots you get per week?"</b> Four ways, all in the ink on black. A is the plain twelve; B and D vary the thickness, from line to line and along each line; C brings back the ridges.';
+  document.getElementById('cams').lastElementChild.textContent = 'These borrow the ridges and the frame counter, in lines only: twelve marks for twelve frames, and no painted color.';
+}
+if (R === 4) {
+  document.getElementById('intro').innerHTML = 'Round 4 of the icon. Flecker is the working name, and on the App Store it’s Flecker: Analog Film Camera. Parts 2 and 3 are the brand and the marketing guidelines as you’ve decided them, so you can pin a note on anything you’d change.';
+  document.getElementById('iconHead').innerHTML = 'On the dial, with twelve dots in place of the ridges. Your note on round 3 (Noah, December 4): <b>"I want on the dial, but with 12, bigger dots surrounding. can we see what that looks like?"</b> Three ways, each changing one thing from A: B has bigger dots, C paints them in the letter’s ink.';
+  document.getElementById('cams').lastElementChild.textContent = 'These borrow two of them: the index mark, painted orange, and the frame counter, as twelve dots for twelve frames.';
+}
+
+function col(n) {
+  const nm = esc(nameNow());
+  const art = () => ART[n.art]();
+  return `<section class="col${n.key === on ? ' on' : ''}">
+    <div class="tag">Rendition ${n.key.toUpperCase()}</div>
+    <div class="big">${art()}</div>
+    <div class="word serif">${n.word}</div>
+    <p class="means">${n.means}</p>
+
+    <div class="label">Home screen</div>
+    <div class="home" style="background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url(${WALL})">
+      <div class="app ghost"><div class="ic"></div><div class="under">Camera</div></div>
+      <div class="app"><div class="ic">${art()}</div><div class="under">${nm}</div></div>
+      <div class="app ghost"><div class="ic"></div><div class="under">Photos</div></div>
+      <div class="app ghost"><div class="ic"></div><div class="under">Notes</div></div>
+    </div>
+
+    <div class="label">App Store</div>
+    <div class="store"><div class="ic">${art()}</div><div class="t"><div class="n">${nm}</div><div class="s">12 frames a week, ready Monday</div></div><div class="get">Get</div></div>
+
+    <div class="label">Settings</div>
+    <div class="settings"><div class="ic">${art()}</div><div class="n">${nm}</div><div class="chev">›</div></div>
+
+    ${n.mark ? `<div class="label">With the name</div><div class="with"><div class="ic">${art()}</div><div class="n">${n.mark(nm)}</div></div>` : ''}
+
+    <div class="label">Checks</div>
+    <ul class="checks">${n.checks.map((c) => `<li>${c}</li>`).join('')}</ul>
+  </section>`;
+}
+
+function draw() {
+  document.getElementById('icons').innerHTML = (R === 18 ? ICONS18 : R === 17 ? ICONS17 : R === 16 ? ICONS16 : R === 15 ? ICONS15 : R === 14 ? ICONS14 : R === 13 ? ICONS13 : R === 12 ? ICONS12 : R === 11 ? ICONS11 : R === 10 ? ICONS10 : R === 9 ? ICONS9 : R === 8 ? ICONS8 : R === 7 ? ICONS7 : R === 6 ? ICONS6 : R === 5 ? ICONS5 : R === 4 ? ICONS4 : R >= 2 ? ICONS2 : ICONS).map(col).join('');
+  document.querySelectorAll('.nm').forEach((el) => { el.textContent = nameNow(); });
+}
+document.getElementById('name').addEventListener('input', draw);
+draw();
+
+// part 3: marketing/brand.md, card by card. Name and Words are in part 2.
+const markQ = (root) => {
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hits = [];
+  while (walk.nextNode()) if (walk.currentNode.nodeValue.includes('[?]')) hits.push(walk.currentNode);
+  hits.forEach((n) => {
+    const span = document.createElement('span');
+    span.innerHTML = esc(n.nodeValue).split('[?]').join('<span class="q">[?]</span>');
+    n.replaceWith(...span.childNodes);
+  });
+};
+fetch('../../../marketing/brand.md', { cache: 'no-store' })
+  .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+  .then((md) => {
+    const box = document.getElementById('mk');
+    const cards = md.split(/^## /m).slice(1).map((s) => {
+      const i = s.indexOf('\n');
+      return { title: s.slice(0, i).trim(), body: s.slice(i + 1).trim() };
+    }).filter((c) => !['Name', 'Words'].includes(c.title));
+    const html = cards.map((c) => `<section class="card md${/^Proposed/.test(c.body) ? ' proposed' : ''}"><h3>${esc(c.title)}${/^Proposed/.test(c.body) ? ' · proposed' : ''}</h3>${marked.parse(c.body)}</section>`).join('');
+    box.insertAdjacentHTML('afterbegin', html);
+    markQ(box);
+  })
+  .catch(() => {
+    document.getElementById('mk').insertAdjacentHTML('afterbegin', '<section class="card"><h3>Marketing</h3><p>Couldn’t read marketing/brand.md.</p></section>');
+  });
+</script>
+</body>
+</html>

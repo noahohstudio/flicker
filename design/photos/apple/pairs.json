@@ -1,0 +1,242 @@
+{
+ "lab01": {
+  "apple": "design/photos/apple/lab01__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0001-93FED26B.dng",
+  "heic": "lab/raw/dec03-pm/0001-93FED26B.heic"
+ },
+ "lab02": {
+  "apple": "design/photos/apple/lab02__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0002-43030DD8.dng",
+  "heic": "lab/raw/dec03-pm/0002-43030DD8.heic"
+ },
+ "lab03": {
+  "apple": "design/photos/apple/lab03__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0003-18E3E127.dng",
+  "heic": "lab/raw/dec03-pm/0003-18E3E127.heic"
+ },
+ "lab04": {
+  "apple": "design/photos/apple/lab04__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0004-D91E61A1.dng",
+  "heic": "lab/raw/dec03-pm/0004-D91E61A1.heic"
+ },
+ "lab05": {
+  "apple": "design/photos/apple/lab05__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0006-BB024521.dng",
+  "heic": "lab/raw/dec03-pm/0006-BB024521.heic"
+ },
+ "lab06": {
+  "apple": "design/photos/apple/lab06__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0007-5C377D3C.dng",
+  "heic": "lab/raw/dec03-pm/0007-5C377D3C.heic"
+ },
+ "lab07": {
+  "apple": "design/photos/apple/lab07__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0010-C4B6EF84.dng",
+  "heic": "lab/raw/dec03-pm/0010-C4B6EF84.heic"
+ },
+ "lab08": {
+  "apple": "design/photos/apple/lab08__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0011-C78D5657.dng",
+  "heic": "lab/raw/dec03-pm/0011-C78D5657.heic"
+ },
+ "lab09": {
+  "apple": "design/photos/apple/lab09__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0012-16FBD5B4.dng",
+  "heic": "lab/raw/dec03-pm/0012-16FBD5B4.heic"
+ },
+ "lab10": {
+  "apple": "design/photos/apple/lab10__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0013-0FE36B82.dng",
+  "heic": "lab/raw/dec03-pm/0013-0FE36B82.heic"
+ },
+ "lab11": {
+  "apple": "design/photos/apple/lab11__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0014-8106484B.dng",
+  "heic": "lab/raw/dec03-pm/0014-8106484B.heic"
+ },
+ "lab12": {
+  "apple": "design/photos/apple/lab12__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0015-F2B743C8.dng",
+  "heic": "lab/raw/dec03-pm/0015-F2B743C8.heic"
+ },
+ "lab13": {
+  "apple": "design/photos/apple/lab13__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0016-9D9E8075.dng",
+  "heic": "lab/raw/dec03-pm/0016-9D9E8075.heic"
+ },
+ "lab14": {
+  "apple": "design/photos/apple/lab14__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0017-36568D4D.dng",
+  "heic": "lab/raw/dec03-pm/0017-36568D4D.heic"
+ },
+ "lab15": {
+  "apple": "design/photos/apple/lab15__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0019-59091881.dng",
+  "heic": "lab/raw/dec03-pm/0019-59091881.heic"
+ },
+ "lab16": {
+  "apple": "design/photos/apple/lab16__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0023-AD80C455.dng",
+  "heic": "lab/raw/dec03-pm/0023-AD80C455.heic"
+ },
+ "lab17": {
+  "apple": "design/photos/apple/lab17__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0025-D1C73F55.dng",
+  "heic": "lab/raw/dec03-pm/0025-D1C73F55.heic"
+ },
+ "lab18": {
+  "apple": "design/photos/apple/lab18__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0026-C2F5984B.dng",
+  "heic": "lab/raw/dec03-pm/0026-C2F5984B.heic"
+ },
+ "lab19": {
+  "apple": "design/photos/apple/lab19__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0027-3CB5E0F7.dng",
+  "heic": "lab/raw/dec03-pm/0027-3CB5E0F7.heic"
+ },
+ "lab20": {
+  "apple": "design/photos/apple/lab20__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0028-2E679C0A.dng",
+  "heic": "lab/raw/dec03-pm/0028-2E679C0A.heic"
+ },
+ "lab21": {
+  "apple": "design/photos/apple/lab21__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0029-871A43F1.dng",
+  "heic": "lab/raw/dec03-pm/0029-871A43F1.heic"
+ },
+ "lab22": {
+  "apple": "design/photos/apple/lab22__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0030-22BAFF77.dng",
+  "heic": "lab/raw/dec03-pm/0030-22BAFF77.heic"
+ },
+ "lab23": {
+  "apple": "design/photos/apple/lab23__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0031-5C9D2121.dng",
+  "heic": "lab/raw/dec03-pm/0031-5C9D2121.heic"
+ },
+ "lab24": {
+  "apple": "design/photos/apple/lab24__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0032-7860A6A1.dng",
+  "heic": "lab/raw/dec03-pm/0032-7860A6A1.heic"
+ },
+ "lab25": {
+  "apple": "design/photos/apple/lab25__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0033-1EDFD7F9.dng",
+  "heic": "lab/raw/dec03-pm/0033-1EDFD7F9.heic"
+ },
+ "lab26": {
+  "apple": "design/photos/apple/lab26__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0034-7244A0A0.dng",
+  "heic": "lab/raw/dec03-pm/0034-7244A0A0.heic"
+ },
+ "lab27": {
+  "apple": "design/photos/apple/lab27__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0035-F506A281.dng",
+  "heic": "lab/raw/dec03-pm/0035-F506A281.heic"
+ },
+ "lab28": {
+  "apple": "design/photos/apple/lab28__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0037-BE571BB1.dng",
+  "heic": "lab/raw/dec03-pm/0037-BE571BB1.heic"
+ },
+ "lab29": {
+  "apple": "design/photos/apple/lab29__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0038-6CDCDC7F.dng",
+  "heic": "lab/raw/dec03-pm/0038-6CDCDC7F.heic"
+ },
+ "lab30": {
+  "apple": "design/photos/apple/lab30__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0039-7A4B25C0.dng",
+  "heic": "lab/raw/dec03-pm/0039-7A4B25C0.heic"
+ },
+ "lab31": {
+  "apple": "design/photos/apple/lab31__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0040-F41A413C.dng",
+  "heic": "lab/raw/dec03-pm/0040-F41A413C.heic"
+ },
+ "lab32": {
+  "apple": "design/photos/apple/lab32__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0041-DD42A898.dng",
+  "heic": "lab/raw/dec03-pm/0041-DD42A898.heic"
+ },
+ "lab33": {
+  "apple": "design/photos/apple/lab33__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0043-B60E4702.dng",
+  "heic": "lab/raw/dec03-pm/0043-B60E4702.heic"
+ },
+ "lab34": {
+  "apple": "design/photos/apple/lab34__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0044-34D18BC2.dng",
+  "heic": "lab/raw/dec03-pm/0044-34D18BC2.heic"
+ },
+ "lab35": {
+  "apple": "design/photos/apple/lab35__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0045-B34D8B70.dng",
+  "heic": "lab/raw/dec03-pm/0045-B34D8B70.heic"
+ },
+ "lab36": {
+  "apple": "design/photos/apple/lab36__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0046-E4CF95C7.dng",
+  "heic": "lab/raw/dec03-pm/0046-E4CF95C7.heic"
+ },
+ "lab37": {
+  "apple": "design/photos/apple/lab37__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0047-50A309AE.dng",
+  "heic": "lab/raw/dec03-pm/0047-50A309AE.heic"
+ },
+ "lab38": {
+  "apple": "design/photos/apple/lab38__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0048-1A89E89A.dng",
+  "heic": "lab/raw/dec03-pm/0048-1A89E89A.heic"
+ },
+ "lab39": {
+  "apple": "design/photos/apple/lab39__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0050-DE8D0C57.dng",
+  "heic": "lab/raw/dec03-pm/0050-DE8D0C57.heic"
+ },
+ "lab40": {
+  "apple": "design/photos/apple/lab40__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0052-AE52E099.dng",
+  "heic": "lab/raw/dec03-pm/0052-AE52E099.heic"
+ },
+ "lab41": {
+  "apple": "design/photos/apple/lab41__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0053-A6900568.dng",
+  "heic": "lab/raw/dec03-pm/0053-A6900568.heic"
+ },
+ "lab42": {
+  "apple": "design/photos/apple/lab42__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0054-4A7DA4B7.dng",
+  "heic": "lab/raw/dec03-pm/0054-4A7DA4B7.heic"
+ },
+ "lab43": {
+  "apple": "design/photos/apple/lab43__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0055-BA2117D8.dng",
+  "heic": "lab/raw/dec03-pm/0055-BA2117D8.heic"
+ },
+ "lab44": {
+  "apple": "design/photos/apple/lab44__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0056-D4F05FD8.dng",
+  "heic": "lab/raw/dec03-pm/0056-D4F05FD8.heic"
+ },
+ "lab45": {
+  "apple": "design/photos/apple/lab45__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0057-28E6ADD2.dng",
+  "heic": "lab/raw/dec03-pm/0057-28E6ADD2.heic"
+ },
+ "lab46": {
+  "apple": "design/photos/apple/lab46__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0058-D63E90CB.dng",
+  "heic": "lab/raw/dec03-pm/0058-D63E90CB.heic"
+ },
+ "lab47": {
+  "apple": "design/photos/apple/lab47__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0059-81674C34.dng",
+  "heic": "lab/raw/dec03-pm/0059-81674C34.heic"
+ },
+ "lab48": {
+  "apple": "design/photos/apple/lab48__apple.jpg",
+  "raw": "lab/raw/dec03-pm/0060-3118DAD8.dng",
+  "heic": "lab/raw/dec03-pm/0060-3118DAD8.heic"
+ }
+}

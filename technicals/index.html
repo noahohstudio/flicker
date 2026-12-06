@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Technicals · Flecker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* The Technicals dashboard (Noah, Dec 4: "can we have a separate dashboard for anything technical? shown in a much
+     more coherent, minimal way of showing tasks, agents, and data").
+     Served by the desk: http://localhost:5207/files/technicals/index.html. Read-only. It reads the desk's tasks with
+     area "Technicals", technicals/status.json (the path, facts, agents) and docs/review/state.json (the review check).
+     The project's tokens (design/ui/ui.css): black, fibre-paper greys, EB Garamond upright, 15 / 18 / 28, spaces
+     4 / 8 / 12 / 20 / 32. Never italics. Hierarchy from size and ink, square and ruled. */
+  :root {
+    --black: #000; --ink-1: #d6d2cb; --ink-2: #8f8b84; --ink-3: #5d5a55; --rule: #1f1e1c; --rule-2: #33312e;
+    --serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
+    --t-small: 15px; --t-body: 18px; --t-large: 28px;
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 20px; --s-5: 32px;
+    --ease-fade: linear; --fade: 500ms;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--black); }
+  body { color: var(--ink-1); font: 400 var(--t-body)/1.45 var(--serif); font-synthesis: none; font-variant-numeric: lining-nums tabular-nums;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--ink-1); }
+  ul, ol { list-style: none; }
+
+  .bar { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--rule); z-index: 2; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--ink-2); transition: width var(--fade) var(--ease-fade); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 56px var(--s-4) 96px; }
+  header { max-width: 720px; }
+  h1 { font-size: var(--t-large); font-weight: 400; line-height: 1.15; }
+  .next { margin-top: var(--s-3); }
+  .meta { margin-top: var(--s-2); font-size: var(--t-small); color: var(--ink-3); }
+
+  .grid { display: grid; gap: var(--s-5) 56px; margin-top: 56px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .c-path { grid-column: 1; grid-row: 1 / span 2; }
+    .c-tasks { grid-column: 2; grid-row: 1; }
+    .c-side { grid-column: 2; grid-row: 2; }
+  }
+  @media (min-width: 1120px) {
+    .grid { grid-template-columns: 1fr 1fr 1fr; }
+    .c-path, .c-tasks, .c-side { grid-row: 1; }
+    .c-tasks { grid-column: 2; } .c-side { grid-column: 3; }
+  }
+
+  section > h2 { font-size: var(--t-small); font-weight: 400; color: var(--ink-3); padding-bottom: var(--s-2); border-bottom: 1px solid var(--rule); }
+  section + section { }
+  .col { display: grid; gap: var(--s-5); align-content: start; }
+
+  /* the path to the pre-order */
+  .path li { display: grid; grid-template-columns: 20px 1fr; padding: var(--s-2) 0; border-bottom: 1px solid var(--rule); }
+  .path .m { width: 7px; height: 7px; margin-top: 9px; border: 1px solid var(--ink-3); }
+  .path .done .m { background: var(--ink-3); border-color: var(--ink-3); }
+  .path .now .m { background: var(--ink-1); border-color: var(--ink-1); }
+  .path .done .s { color: var(--ink-3); }
+  .path .next .s { color: var(--ink-2); }
+  .path .sub { display: block; font-size: var(--t-small); color: var(--ink-3); }
+  .path .now .sub { color: var(--ink-2); }
+
+  /* tasks */
+  .group + .group { margin-top: var(--s-4); }
+  .group > p { font-size: var(--t-small); color: var(--ink-2); margin-top: var(--s-3); }
+  .group li { padding: var(--s-2) 0; border-bottom: 1px solid var(--rule); }
+  .group.wait li { color: var(--ink-1); }
+  .group.next li { color: var(--ink-2); }
+  .group li .d { display: block; font-size: var(--t-small); color: var(--ink-3); }
+  .group.wait li .d { color: var(--ink-2); }
+  details { margin-top: var(--s-4); font-size: var(--t-small); color: var(--ink-3); }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details li { padding: var(--s-1) 0; }
+  .empty { padding: var(--s-2) 0; font-size: var(--t-small); color: var(--ink-3); }
+
+  /* agents */
+  .agent { padding: var(--s-3) 0 var(--s-4); border-bottom: 1px solid var(--rule); }
+  .agent .what { font-size: var(--t-small); color: var(--ink-2); margin-top: var(--s-1); }
+  .agent .when { font-size: var(--t-small); color: var(--ink-3); margin-top: var(--s-1); }
+  .agent.off { color: var(--ink-3); }
+  .agent.off .what { color: var(--ink-3); }
+  .counts { display: flex; gap: var(--s-4); margin-top: var(--s-3); font-size: var(--t-small); color: var(--ink-2); }
+  .counts b { display: block; font-size: var(--t-large); font-weight: 400; line-height: 1.1; color: var(--ink-2); }
+  .counts .fail b { color: var(--ink-1); }
+  .stack { display: flex; height: 2px; margin-top: var(--s-3); background: var(--rule); }
+  .stack i { display: block; height: 100%; }
+  .fails { margin-top: var(--s-3); font-size: var(--t-small); color: var(--ink-2); }
+  .fails li { padding: var(--s-1) 0; }
+  .more { display: inline-block; margin-top: var(--s-3); font-size: var(--t-small); color: var(--ink-2); border-bottom: 1px solid var(--rule-2); }
+
+  /* data */
+  dl { display: grid; grid-template-columns: 112px 1fr; }
+  dt, dd { padding: var(--s-2) 0; border-bottom: 1px solid var(--rule); }
+  dt { font-size: var(--t-small); color: var(--ink-3); padding-top: calc(var(--s-2) + 2px); }
+  dd .q { font-size: var(--t-small); color: var(--ink-3); }
+  dd.proposed, dd.open { color: var(--ink-2); }
+  .nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--s-3) var(--s-4); margin-top: var(--s-3); }
+  .nums span { display: block; font-size: var(--t-small); color: var(--ink-3); }
+  .nums b { display: block; font-size: var(--t-large); font-weight: 400; line-height: 1.1; color: var(--ink-3); }
+  .nums.live b { color: var(--ink-1); }
+  .note { margin-top: var(--s-3); font-size: var(--t-small); color: var(--ink-3); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-3); font-size: var(--t-small); color: var(--ink-2); }
+  .links a { border-bottom: 1px solid var(--rule-2); }
+
+  .err { color: var(--ink-3); font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<main>
+  <header>
+    <h1>Technicals</h1>
+    <p class="next" id="next"></p>
+    <p class="meta" id="meta"></p>
+  </header>
+  <div class="grid">
+    <div class="col c-path">
+      <section class="path"><h2>Path to the pre-order</h2><ol id="path"></ol></section>
+    </div>
+    <div class="col c-tasks">
+      <section><h2>Tasks</h2><div id="tasks"></div></section>
+    </div>
+    <div class="col c-side">
+      <section><h2>Agents</h2><div id="agents"></div></section>
+      <section><h2>Data</h2><dl id="facts"></dl><div id="numbers"></div><div class="links" id="links"></div></section>
+    </div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const clock = (d) => { const h = d.getHours(), m = d.getMinutes(); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const day = (d) => `${MONTHS[d.getMonth()]} ${d.getDate()}`;
+const when = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${day(d)}, ${clock(d)}`; };
+const nextNine = () => { const n = new Date(), t = new Date(n); t.setHours(9, 0, 0, 0); if (t <= n) t.setDate(t.getDate() + 1);
+  const tomorrow = new Date(n); tomorrow.setDate(n.getDate() + 1);
+  return t.toDateString() === n.toDateString() ? 'today at 9 am' : t.toDateString() === tomorrow.toDateString() ? 'tomorrow at 9 am' : `${day(t)} at 9 am`; };
+const get = async (url) => { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
+// a task's title, without a trailing pointer back to the Technicals page or the review check
+const tidy = (t) => String(t || '').replace(/\s*\((?:[^()]|\([^()]*\))*?(?:Technicals page|review check)(?:[^()]|\([^()]*\))*\)\s*$/i, '');
+// "Bundle ID: com.noaoh.flecker? ..." reads as a headline and a quieter line under it
+const taskHTML = (t) => { const s = tidy(t); const i = s.indexOf(': ');
+  return i > 0 && i < 48 ? `${esc(s.slice(0, i))}<span class="d">${esc(s.slice(i + 2).replace(/^[a-z]+(?=[\s,])/, (w) => w[0].toUpperCase() + w.slice(1)))}</span>` : esc(s); };
+
+let REV = null, STATUS = null, REVIEW = null;
+
+function renderStatus() {
+  const s = STATUS; if (!s) return;
+  const done = s.path.filter((p) => p.status === 'done').length, total = s.path.length;
+  $('bar').style.width = `${Math.round((done / total) * 100)}%`;
+  $('next').textContent = `Next: ${s.next}`;
+  $('meta').textContent = `${done} of ${total} steps to the pre-order · updated ${when(s.updated)}`;
+  $('path').innerHTML = s.path.map((p) => `<li class="${esc(p.status)}"><span class="m" aria-hidden="true"></span>
+    <span class="s">${esc(p.step)}<span class="sub">${esc([p.who, p.note].filter(Boolean).join(' · '))}</span></span></li>`).join('');
+
+  const facts = [...s.facts];
+  if (REVIEW) {
+    if (REVIEW.installedXcode) facts.push({ label: 'Xcode', value: `${REVIEW.installedXcode.split(' (')[0]}, uploads need 26 or later`, state: 'set' });
+    if (REVIEW.guidelinesLastUpdated) facts.push({ label: 'Apple’s rules', value: `Last updated ${day(new Date(REVIEW.guidelinesLastUpdated + 'T12:00:00'))}, ${REVIEW.guidelinesLastUpdated.slice(0, 4)}`, state: 'set' });
+  }
+  $('facts').innerHTML = facts.map((f) => `<dt>${esc(f.label)}</dt><dd class="${esc(f.state)}">${esc(f.value)}${f.state === 'proposed' ? ' <span class="q">proposed</span>' : ''}</dd>`).join('');
+
+  const n = s.numbers || { items: [] };
+  $('numbers').innerHTML = `<div class="nums${n.live ? ' live' : ''}">${n.items.map((it) => typeof it === 'string'
+      ? `<div><span>${esc(it)}</span><b>–</b></div>` : `<div><span>${esc(it.label)}</span><b>${esc(it.value)}</b></div>`).join('')}</div>
+    ${n.note ? `<p class="note">${esc(n.note)}</p>` : ''}`;
+  $('links').innerHTML = (s.links || []).map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+  renderAgents();
+}
+
+function renderAgents() {
+  const s = STATUS; if (!s) return;
+  $('agents').innerHTML = s.agents.map((a) => {
+    if (!a.live) return `<div class="agent off"><div>${esc(a.name)}</div><p class="what">${esc(a.what)}</p><p class="when">${esc(a.schedule)}</p></div>`;
+    const r = REVIEW, c = r && r.counts;
+    const last = r && r.lastFullCheckAt ? `Last ran ${when(r.lastFullCheckAt.replace(/([+-]\d\d)(\d\d)$/, '$1:$2'))}` : 'Not run yet';
+    const total = c ? c.pass + c.fail + c.notYet + c.unknown : 0;
+    const seg = (v, col) => total ? `<i style="width:${(v / total) * 100}%;background:${col}"></i>` : '';
+    return `<div class="agent"><div>${esc(a.name)}</div><p class="what">${esc(a.what)}</p>
+      <p class="when">${esc(last)} · next ${nextNine()}</p>
+      ${c ? `<div class="counts"><span class="fail"><b>${c.fail}</b>fail</span><span><b>${c.unknown}</b>unknown</span><span><b>${c.notYet}</b>not yet</span><span><b>${c.pass}</b>pass</span></div>
+      <div class="stack" aria-hidden="true">${seg(c.fail, 'var(--ink-1)')}${seg(c.unknown, 'var(--ink-2)')}${seg(c.notYet, 'var(--ink-3)')}${seg(c.pass, 'var(--rule-2)')}</div>` : ''}
+      ${r && r.fails && r.fails.length ? `<ul class="fails">${r.fails.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      ${a.report ? `<a class="more" href="${esc(a.report)}" target="_blank" rel="noopener">Open the report</a>` : ''}</div>`;
+  }).join('');
+}
+
+function renderTasks(desk) {
+  const mine = desk.tasks.filter((t) => t.area === 'Technicals');
+  const groups = [['Waiting on you', 'wait'], ['In progress', 'prog'], ['Next', 'next']];
+  const html = groups.map(([name, cls]) => {
+    const list = mine.filter((t) => t.status === name);
+    if (!list.length) return '';
+    return `<div class="group ${cls}"><p>${esc(name)}</p><ul>${list.map((t) => `<li>${taskHTML(t.title)}</li>`).join('')}</ul></div>`;
+  }).join('');
+  const done = mine.filter((t) => t.status === 'Done lately').sort((a, b) => String(b.done || b.date).localeCompare(String(a.done || a.date)));
+  $('tasks').innerHTML = (html || '<p class="empty">Nothing open.</p>') +
+    (done.length ? `<details><summary>${done.length} done lately</summary><ul>${done.map((t) => `<li>${esc(tidy(t.title))}</li>`).join('')}</ul></details>` : '');
+}
+
+async function loadDesk() {
+  try {
+    const r = await fetch(REV == null ? '/api/desk' : `/api/desk?since=${REV}`, { cache: 'no-store' });
+    if (r.status === 204) return;
+    const d = await r.json(); REV = d.rev; renderTasks(d);
+  } catch (e) { $('tasks').innerHTML = '<p class="err">The desk isn’t answering. Start it with node desk/server.mjs 5207.</p>'; }
+}
+async function loadFiles() {
+  try { STATUS = await get('/files/technicals/status.json'); } catch (e) { $('next').innerHTML = '<span class="err">technicals/status.json didn’t load.</span>'; }
+  try { REVIEW = await get('/files/docs/review/state.json'); } catch (e) { REVIEW = null; }
+  renderStatus();
+}
+
+loadFiles(); loadDesk();
+setInterval(loadDesk, 15000);
+setInterval(loadFiles, 60000);
+</script>
+</body>
+</html>

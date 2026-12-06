@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Name workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Workshop for the app's name, round 1: the grain family. Dec 4 2026. Never italics (Noah, Dec 2). */
+  :root { --bg: #0b0b0b; --line: #222; --dim: #77756f; --mid: #a6a49d; --text: #ecebe6; --gold: #d9c58a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font: 12px/1.45 -apple-system, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: antialiased; font-synthesis: none; }
+  input { font: inherit; color: inherit; }
+  .serif { font-family: 'EB Garamond', serif; font-feature-settings: 'lnum' 1; }
+
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px; background: rgba(11,11,11,.94); border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 12px; font-weight: 500; margin-right: auto; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .bar label { color: var(--dim); display: inline-flex; gap: 8px; align-items: center; }
+  .bar input { width: 180px; background: #151515; border: 1px solid #333; border-radius: 3px; padding: 4px 8px; }
+
+  .intro { padding: 26px 24px 22px; max-width: 780px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .intro b { color: var(--text); font-weight: 500; }
+
+  .names { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+  .col { background: var(--bg); padding: 26px 20px 30px; min-width: 0; }
+  .col.on { background: #0f0e0c; box-shadow: inset 0 2px 0 var(--gold); }
+  .tag { color: var(--dim); font-size: 11px; letter-spacing: .02em; }
+  .col.on .tag { color: var(--gold); }
+  .word { font-size: clamp(36px, 4.2vw, 64px); line-height: 1; margin-top: 10px; letter-spacing: -0.01em; }
+  .means { margin-top: 12px; color: var(--mid); font-size: 13px; line-height: 1.5; min-height: 78px; }
+
+  .label { color: var(--dim); margin: 22px 0 7px; font-size: 11px; letter-spacing: .02em; }
+
+  /* home screen */
+  .home { background: #1b1a18 center / cover; border-radius: 4px; padding: 18px 0 14px; display: flex; justify-content: center; gap: 16px; overflow: hidden; }
+  .app { width: 56px; text-align: center; flex: none; }
+  .icon { width: 56px; height: 56px; border-radius: 13px; background: #000 center / cover; display: flex; align-items: center; justify-content: center; color: #f2f0eb; font-size: 28px; overflow: hidden; }
+  .icon.photo { font-size: 0; }
+  .app .under { margin-top: 5px; width: 76px; margin-left: -10px; font-size: 11px; color: #f2f0eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app.ghost { opacity: .45; }
+
+  /* App Store row */
+  .store { background: #000; border-radius: 4px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+  .store .icon { width: 58px; height: 58px; border-radius: 13px; font-size: 24px; flex: none; }
+  .store .t { flex: 1; min-width: 0; }
+  .store .n { font-size: 15px; font-weight: 600; color: #f2f0eb; }
+  .store .s { font-size: 12px; color: #8d8b85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .store .get { background: #2a2a2c; color: #3d8bff; font-weight: 700; font-size: 13px; border-radius: 14px; padding: 5px 16px; }
+
+  /* the app's own words */
+  .paper { background: #000; color: #f2f0eb; border-radius: 4px; padding: 20px 18px; }
+  .paper .big { font-size: 28px; line-height: 1.1; }
+  .paper .mid { font-size: 18px; line-height: 1.3; margin-top: 12px; }
+  .paper .small { font-size: 15px; color: #a8a59e; margin-top: 6px; }
+
+  /* a shared photo */
+  .share { position: relative; border-radius: 4px; overflow: hidden; }
+  .share img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .share .credit { position: absolute; left: 12px; bottom: 10px; font-size: 15px; color: #f2f0eb; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+
+  /* round 2: the mark, on one line and with the second word small on top of Grain */
+  .mark { background: #000; color: #f2f0eb; border-radius: 4px; padding: 20px 18px; display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; }
+  .mark .line { font-size: 28px; line-height: 1; }
+  .mark .stack { display: flex; flex-direction: column; font-size: 40px; line-height: .9; }
+  .mark .stack span { font-size: 15px; line-height: 1; color: #a8a59e; margin-bottom: 6px; }
+  .checks { margin-top: 6px; color: var(--mid); line-height: 1.55; }
+  .checks li { list-style: none; padding: 6px 0; border-top: 1px solid var(--line); }
+  .checks b { color: var(--text); font-weight: 500; }
+  .foot { padding: 18px 24px 40px; color: var(--dim); max-width: 780px; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Name workshop <span id="round">· round 1, the grain family · December 4</span></h1>
+  <label>Try a name <input id="try" placeholder="type one" autocomplete="off"></label>
+</div>
+
+<p class="intro" id="intro">Flicker needs a new name before the App Store record and the pre-order. Noah, December 4: <b>"It needs to feel like in the moment, spontaneous, very aesthetic, but captures the analog, you know, filmy presence"</b>, and <b>"what pops into mind is grain, like the film grain, the film dust."</b> Four names from the grain family, each set in EB Garamond in the places a name lives: the home screen, the App Store, the app's own words and a shared photo. The checks under each say what already uses the name. Type any name in the bar to see it in the same places.</p>
+
+<div class="names" id="names"></div>
+
+<p class="foot" id="foot">How the checks were made: the App Store's public search for each word (United States store, December 4), and the domain registries for .app and .camera. Every .app is taken. Two apps can't share a name on the App Store, and names other developers have reserved but not released don't show in search, so the name is only certain once the App Store Connect record is made. Instagram handles aren't checked yet [?], since Instagram won't show them without signing in.</p>
+
+<script>
+const PHOTOS = [['../../photos/lab/lab03__day.jpg', 'Blush'], ['../../photos/lab/lab05__mono.jpg', 'Mono'], ['../../photos/lab/lab01__day.jpg', 'Blush'], ['../../photos/lab/lab07__digi.jpg', 'Color']];
+const NAMES = [
+  { key: 'a', word: 'Grain', means: 'What film is made of, the texture you can see in every photograph. The plainest and most honest of the four, and the most crowded.',
+    checks: ['<b>App Store:</b> crowded. Grain Cam, GrainLab, Grain: Photo Textures, and two film cameras called Grainy.', '<b>Domains:</b> grain.app and grain.camera are both taken.', '<b>Note:</b> a plain word for what the app does is hard to own as a trademark and hard to find in search.'] },
+  { key: 'b', word: 'Mote', means: 'A speck of dust caught in a beam of light, gone when the light moves. Small, quiet and of the moment.',
+    checks: ['<b>App Store:</b> mostly clear. One small camera effects app, Mote: Live Camera Effects (2 ratings), plus a notes app and a reading app.', '<b>Domains:</b> mote.app is taken; mote.camera is free.'] },
+  { key: 'c', word: 'Fleck', means: 'A small spot of grain or colour. Quick to say, like a flick of the shutter, and it keeps a little of Flicker’s sound.',
+    checks: ['<b>App Store:</b> clear in photography. Fleck: AI Journal and a utility called Fleck, neither with ratings.', '<b>Domains:</b> fleck.app is taken; fleck.camera is free.'] },
+  { key: 'd', word: 'Silver', means: 'What film’s grain is made of: each grain is a crystal of silver. Older and more elegant than the others, and less spontaneous.',
+    checks: ['<b>App Store:</b> no cameras. A card game and several silver price trackers.', '<b>Domains:</b> silver.app is taken; silver.camera is free.'] },
+];
+const on = new URLSearchParams(location.search).get('v');
+
+// round 2, December 4: Grain and a second word (?r=2). Round 1 stays as it was without it.
+const RQ = new URLSearchParams(location.search).get('r'), R = RQ === '3' ? 3 : RQ === '2' ? 2 : 1;
+if (R >= 2) {
+  NAMES.splice(0, NAMES.length,
+    { key: 'a', word: 'Grain Lens', means: 'Your words. Grain, and the lens it comes through. It says camera at once, and it’s the plainest of the four.',
+      checks: ['<b>App Store:</b> no app called Grain Lens. The nearest results are photo editors such as RNI Films and Lens Simulator.', '<b>Domains:</b> grainlens.com is taken; grainlens.app and grainlens.camera are free.', '<b>Note:</b> “Lens” on its own also brings Google Lens to mind.'] },
+    { key: 'b', word: 'Grain Room', means: 'A darkroom for grain: the room where your roll waits until Monday. Quiet, and a little old-fashioned.',
+      checks: ['<b>App Store:</b> no app called Grain Room.', '<b>Domains:</b> grainroom.com and grainroom.app are taken; grainroom.camera is free.'] },
+    { key: 'c', word: 'Grain Frame', means: 'The frame is what you count in the app: 7 of 12 frames. Grain, one frame at a time.',
+      checks: ['<b>App Store:</b> no app called Grain Frame. FRAME 37: Film Camera and Frames come up nearby.', '<b>Domains:</b> grainframe.com is taken; grainframe.app and grainframe.camera are free.'] },
+    { key: 'd', word: 'Grain Day', means: 'Monday is Lab Day, when the grain arrives. The wait is the one thing only we have, so the name holds it.',
+      checks: ['<b>App Store:</b> no app called Grain Day, though searching it brings up farming apps such as AgMobile.', '<b>Domains:</b> grainday.com is taken; grainday.app and grainday.camera are free.'] });
+  document.getElementById('round').textContent = '· round 2, Grain and a second word · December 4';
+  document.getElementById('intro').innerHTML = 'Noah, December 4: <b>"I kind of want to just do grain, like grain lens or grain shoot. Maybe not grain shoot, but something like with grain, maybe a subword on top of grain. Grain Lens? Something like that"</b>. So round 2 keeps Grain and adds a second word. Grain Lens is yours. The other three tie the second word to the app: the room where the roll waits, the frames you count, and Monday. Each is set in the same places as round 1, and as a mark two ways: on one line, and with the second word small on top of Grain, in case that’s the subword on top you meant. Type any name in the bar to try it.';
+  document.getElementById('foot').innerHTML = 'How the checks were made: the App Store’s public search for each name (United States store, December 4), and the domain registries for .com, .app and .camera (free means nobody has registered it). GrainRoll: Lomo Film Camera already exists, so Grain Roll is out. Grain Shoot is left out, since you said maybe not. Two apps can’t share a name, and names reserved but not released don’t show in search, so a name is only certain once the App Store Connect record is made. A trademark search is worth doing before it’s final [?]. Instagram handles aren’t checked yet [?].';
+}
+// round 3, December 4: Flecker, from the marketing session, beside Grain Lens
+if (R === 3) {
+  const lens = { ...NAMES[0], key: 'b', means: 'From round 2, in your words. Grain, and the lens it comes through. It says camera at once.' };
+  NAMES.splice(0, NAMES.length,
+    { key: 'a', word: 'Flecker', means: 'From the marketing session. Fleck, a small spot of grain, made into a name. It keeps the sound of Flicker and some of round 1’s Fleck. Quick and a little playful.',
+      checks: ['<b>App Store:</b> taken. A travel app is already called Flecker (no ratings), and there’s a Flecker Business. Two apps can’t share a name, so the store name would need a second part, such as Flecker: Film Camera, while the home screen says Flecker [?].', '<b>Search:</b> “flecker” brings up Flickr third.', '<b>Domains:</b> flecker.com is taken; flecker.app and flecker.camera are free.', '<b>Note:</b> one letter from Flicker, which you wanted to move away from (December 4: “I don’t want it to be called Flicker anymore”).'] },
+    lens);
+  document.getElementById('round').textContent = '· round 3, Flecker beside Grain Lens · December 4';
+  document.getElementById('intro').innerHTML = 'Noah, December 4: <b>"I’m enjoying the name Flecker, from the marketing session"</b>. So here it is beside Grain Lens, the round 2 name you wrote yourself, in the same places and with the same checks. Type any name in the bar to add it.';
+  document.getElementById('foot').innerHTML = 'How the checks were made: the App Store’s public search (United States store, December 4), and the domain registries for .com, .app and .camera (free means nobody has registered it). Whether Apple accepts a store name that starts with another app’s name, like Flecker: Film Camera, is only certain once the App Store Connect record is made [?]. A trademark search is worth doing before the name is final [?]. Instagram handles aren’t checked yet [?].';
+}
+
+function col(n, i) {
+  const w = n.word, [photo, film] = PHOTOS[i % PHOTOS.length];
+  return `<section class="col${n.key === on ? ' on' : ''}">
+    <div class="tag">${n.key ? 'Rendition ' + n.key.toUpperCase() : 'Yours'}</div>
+    <div class="word serif">${w}</div>
+    <p class="means">${n.means || 'Your own name, in the same places.'}</p>
+    ${R >= 2 && w.includes(' ') ? `<div class="label">The mark, two ways</div><div class="mark serif"><div class="line">${w}</div><div class="stack"><span>${w.split(' ').slice(1).join(' ')}</span>${w.split(' ')[0]}</div></div>` : ''}
+
+    <div class="label">Home screen</div>
+    <div class="home" style="background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url(${photo})">
+      <div class="app ghost"><div class="icon" style="background:#3a3a3c"></div><div class="under">Camera</div></div>
+      <div class="app"><div class="icon serif">${w.slice(0, 1)}</div><div class="under">${w}</div></div>
+      <div class="app ghost"><div class="icon" style="background:#3a3a3c"></div><div class="under">Photos</div></div>
+    </div>
+
+    <div class="label">App Store</div>
+    <div class="store"><div class="icon serif">${w.slice(0, 1)}</div><div class="t"><div class="n">${w}</div><div class="s">A film camera, 12 frames a week</div></div><div class="get">Get</div></div>
+
+    <div class="label">In the app</div>
+    <div class="paper serif"><div class="big">${w}</div><div class="mid">Your roll develops December 7th.</div><div class="small">7 of 12 frames left.</div></div>
+
+    <div class="label">A shared photograph</div>
+    <div class="share"><img src="${photo}" alt=""><div class="credit serif">Shot on ${w}, ${film}</div></div>
+
+    ${n.checks ? `<div class="label">Checks</div><ul class="checks">${n.checks.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function draw() {
+  const t = document.getElementById('try').value.trim();
+  const list = t ? [...NAMES, { word: esc(t) }] : NAMES;
+  const box = document.getElementById('names');
+  box.style.setProperty('--n', list.length);
+  box.innerHTML = list.map(col).join('');
+}
+document.getElementById('try').addEventListener('input', draw);
+draw();
+</script>
+</body>
+</html>

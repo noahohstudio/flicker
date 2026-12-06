@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Reveal · Flicker A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Monday. The book arrives with tissue over each plate, and you lift it. */
+  .date { margin-top: 26px; text-align: center; font-size: var(--t-sm); font-style: normal; opacity: var(--ui); }
+
+  .stage { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding-bottom: 14px; }
+  .holder { position: relative; perspective: 1700px; }
+  .holder img { width: 100%; height: auto; border-radius: var(--corner); filter: blur(2.5px); }
+  .go .holder img { animation: clear var(--dur, 3s) ease var(--delay, 1.6s) both; }
+  @keyframes clear { 0% { filter: blur(2.5px); } 45% { filter: blur(0); } 100% { filter: blur(0); } }
+
+  .tissue { position: absolute; inset: -9px; transform-origin: 50% 0; border-radius: var(--corner);
+            will-change: transform, opacity; }
+  .go .tissue { animation: lift var(--dur, 3s) cubic-bezier(.55, .02, .25, 1) var(--delay, 1.6s) both; }
+  @keyframes lift {
+    0%   { transform: rotateX(0deg); opacity: 1; }
+    12%  { transform: rotateX(4deg); opacity: 1; }
+    65%  { opacity: 0.95; }
+    100% { transform: rotateX(98deg) translateY(-6px); opacity: 0; }
+  }
+  /* the plate's shadow under the lifting sheet */
+  .holder::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                   background: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,0) 40%); opacity: 0; }
+  .go .holder::after { animation: shade var(--dur, 3s) ease var(--delay, 1.6s) both; }
+  @keyframes shade { 0% { opacity: 0; } 25% { opacity: .6; } 100% { opacity: 0; } }
+
+  figcaption.cap { justify-content: flex-start; }
+  figcaption .r { margin-left: auto; color: var(--ink-2); }
+  .go figcaption { animation: capin .9s ease calc(var(--delay, 1.6s) + var(--dur, 3s) - .6s) both; }
+  @keyframes capin { from { opacity: 0; } to { opacity: var(--ui); } }
+
+  .words { margin-top: 52px; }
+  .hold .tissue, .hold .holder img, .hold .holder::after, .hold figcaption { animation-play-state: paused !important; }
+  .words .meta { margin-top: 10px; }
+  .links { padding: 0 var(--g); margin: 22px 0 12px; }
+</style>
+</head>
+<body>
+<main class="pg bare">
+  <div class="sb" aria-hidden="true"><span>8:01</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.3 10.3 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.7.5 3.6 1.4L12.8 6A6.9 6.9 0 0 0 8 4c-1.9 0-3.6.8-4.8 2l1.2 1.1c.9-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.7 0-1.3.3-1.8.7L8 11.5l1.8-1.8c-.5-.4-1.1-.7-1.8-.7Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.4"/><path d="M25 4.4v4.2c.8-.3 1.4-1.1 1.4-2.1S25.8 4.7 25 4.4Z" opacity=".45"/></svg></span></div>
+
+  <p class="date">Monday 7 December</p>
+
+  <div class="stage">
+    <figure class="plate go" id="plate">
+      <div class="holder">
+        <img id="img" src="../photos/ref03.jpg" alt="Frame 1: three friends from behind, their long hair lit by the sun">
+        <div class="tissue tissue-paper" aria-hidden="true"></div>
+      </div>
+      <figcaption class="cap"><span class="no" id="no">1</span><span id="cap"><i>Day</i>, Monday 30 November</span><span class="r" id="of">1 of 12</span></figcaption>
+    </figure>
+    <div class="words center">
+      <h1 class="h2">Your photos are back.</h1>
+      <p class="meta">Twelve frames of <i>Day</i>, developed this morning.</p>
+    </div>
+  </div>
+
+  <div class="links">
+    <button class="link" id="next">Next frame</button>
+    <a class="link" href="sheet.html">See all twelve</a>
+  </div>
+</main>
+
+<script>
+  // Tap through the roll one plate at a time; each one comes out from under its tissue.
+  const frames = [
+    ['ref03.jpg', 'Monday 30 November', 'Three friends from behind, their long hair lit by the sun'],
+    ['ref05.jpg', 'Monday 30 November', 'Boys on a porch in summer'],
+    ['nest__day.jpg', 'Tuesday 1 December', 'A nest woven from scraps of cloth'],
+    ['ref01.jpg', 'Tuesday 1 December', 'Two friends, cheek to cheek'],
+    ['ref10.jpg', 'Tuesday 1 December', 'Children spinning on a roundabout'],
+    ['portrait__day.jpg', 'Thursday 3 December', 'A friend in glasses, at home'],
+    ['ref08.jpg', 'Friday 4 December', 'Leaning out of an open window'],
+    ['ref02.jpg', 'Saturday 5 December', 'Old headstones in autumn'],
+    ['ref07.jpg', 'Saturday 5 December', 'A kiss on a red sofa'],
+  ];
+  // ?at=1.5 holds the lift at that second, for reviewing a still of the motion
+  const at = new URLSearchParams(location.search).get('at');
+  if (at !== null) { const p = document.getElementById('plate'); p.style.setProperty('--delay', (-parseFloat(at)) + 's'); p.classList.add('hold'); }
+  let i = 0;
+  const plate = document.getElementById('plate'), img = document.getElementById('img');
+  const next = document.getElementById('next');
+  next.addEventListener('click', () => {
+    i += 1;
+    if (i >= frames.length) { location.href = 'sheet.html'; return; }
+    const [f, d, alt] = frames[i];
+    const pre = new Image(); pre.src = '../photos/' + f;
+    pre.onload = () => {
+      plate.classList.remove('go'); void plate.offsetWidth;
+      img.src = pre.src; img.alt = 'Frame ' + (i + 1) + ': ' + alt;
+      document.getElementById('no').textContent = i + 1;
+      document.getElementById('of').textContent = (i + 1) + ' of 12';
+      document.getElementById('cap').innerHTML = '<i>Day</i>, ' + d;
+      plate.style.setProperty('--delay', '.35s'); plate.style.setProperty('--dur', '2.2s');
+      plate.classList.add('go');
+    };
+  });
+</script>
+</body>
+</html>

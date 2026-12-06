@@ -1,0 +1,179 @@
+/* Flicker · UI round 3: the library and the reveal (Dec 3 2026) */
+.page { padding: 54px 0 64px; }
+.title { font-size: var(--t-large); font-weight: 400; line-height: 1.15; letter-spacing: -0.005em; }
+.filter { display: flex; gap: var(--s-4); margin-top: var(--s-2); }
+.filter button { font-size: var(--t-small); color: var(--ink-3); min-height: 34px; }
+.filter button[aria-selected="true"] { color: var(--ink-1); }
+
+/* this week: its own section, set off by two rules */
+.week { margin-top: var(--s-4); padding: var(--s-4) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.wk { display: block; }
+.wk-head { display: flex; justify-content: space-between; align-items: baseline; }
+.wk-line { margin-top: var(--s-3); }
+.line { display: block; }
+.ends { display: flex; justify-content: space-between; margin-top: var(--s-1); }
+.wk-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--s-3); }
+.wk-big { margin-top: var(--s-3); font-size: var(--t-large); line-height: 1.15; }
+.wk-wait { margin-top: var(--s-1); }
+.wk-clock { margin-top: var(--s-3); font-size: var(--t-large); line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
+.more { display: block; margin-top: var(--s-3); }
+
+/* the weeks, newest first */
+.roll { margin-top: var(--s-5); }
+.roll[hidden] { display: none; }
+.roll-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--s-2); }
+.grid { padding: 0 var(--gut); }
+.grid.sizes .row { display: flex; gap: var(--gap); margin-bottom: var(--gap); }
+.grid.squares { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.cell { display: block; }
+
+/* the reveal: this week's section opens into the new roll */
+.week.opening { overflow: hidden; }
+.week.open { border-color: transparent; padding: 0; margin-top: var(--s-5); }
+.cell.blank .ph { background: #0d0d0c; }
+
+/* v4: settings, moved in from the camera (Noah, Dec 3: "lets move all settings into library"), one line each */
+.bar .dots { color: var(--ink-3); }
+.set { list-style: none; }
+.set li { border-bottom: 1px solid var(--rule); }
+.set li > a, .set li > button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; font-size: var(--t-body); color: var(--ink-1); text-align: left; }
+.set .val { color: var(--ink-2); }
+.set .tog[aria-pressed="false"] .val { color: var(--ink-3); }
+.set-k { font-size: var(--t-small); color: var(--ink-3); padding-bottom: var(--s-2); border-bottom: 1px solid var(--rule); }
+.settings { margin-top: var(--s-5); padding-bottom: var(--s-5); }
+.sscrim { position: fixed; top: 0; bottom: 0; left: 0; width: 402px; z-index: 60; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity var(--move) linear; }
+.sscrim.open { opacity: 1; pointer-events: auto; }
+.ssheet { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s-5) var(--edge) 48px; background: #0c0c0b; border-top: 1px solid var(--rule); transform: translateY(100%); transition: transform var(--move) var(--ease-move); }
+.sscrim.open .ssheet { transform: none; }
+
+/* v5: a clear way back, the films behind an icon, and far fewer words in this week */
+.bar .cam.word { gap: var(--s-2); font-size: var(--t-body); color: var(--ink-2); padding-left: 6px; }
+.title-row { display: flex; justify-content: space-between; align-items: center; }
+.fwrap { position: relative; display: flex; align-items: center; gap: var(--s-2); margin-right: -12px; }
+.ficon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink-2); }
+.ficon.on { color: var(--ink-1); }
+.fmenu { position: absolute; top: 46px; right: 4px; z-index: 40; min-width: 160px; padding: var(--s-1) 0; background: #0c0c0b; border: 1px solid var(--rule); opacity: 0; pointer-events: none; transition: opacity var(--quick) var(--ease-fade); }
+.fmenu.open { opacity: 1; pointer-events: auto; }
+.fmenu button { display: block; width: 100%; min-height: 44px; padding: 0 var(--s-4); text-align: left; font-size: var(--t-body); color: var(--ink-2); }
+.fmenu button[aria-checked="true"] { color: var(--ink-1); }
+.wk-thin { margin-top: var(--s-3); }
+.wk-when { margin-top: var(--s-2); }
+.wk-thin + .wk-when { margin-top: var(--s-3); }
+
+/* v6: the way back in the middle of the top, with room around it; it fills as you pull down */
+.bar.back6 { display: grid; grid-template-columns: 1fr auto 1fr; height: auto; padding-top: var(--s-4); padding-bottom: var(--s-4); }
+.bar.back6 > :last-child { justify-self: end; }
+.bar .cam6 { height: auto; }
+.cam6 { position: relative; display: grid; place-items: center; color: var(--ink-2); transition: color var(--quick) var(--ease-fade); }
+.bar .cam6.armed { color: var(--ink-1); }
+.cam6 .ring { position: relative; display: grid; place-items: center; width: 46px; height: 46px; }
+.cam6 .ring > svg:first-child { position: absolute; inset: 0; }
+.cam6.easing #ringp { transition: stroke-dashoffset var(--move) var(--ease-move); }
+.cam6.word { min-height: 44px; padding: 0 var(--s-2); font-size: var(--t-body); }
+.cam6 .cl { position: absolute; left: var(--s-2); right: var(--s-2); bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 50% 50%; }
+.cam6.easing .cl { transition: transform var(--move) var(--ease-move); }
+
+/* v7: the way back fades the library into the camera (Noah, Dec 3, on Library v6: "not loving the circle animation -
+   instead could we have the library fade out into the camera smoothly when you overscroll subtly?") */
+.cam6 .solo { display: grid; place-items: center; width: 46px; height: 46px; }
+.behind { position: fixed; top: 0; left: 0; width: 402px; height: 874px; border: 0; z-index: 0; visibility: hidden; pointer-events: none; }
+body.fadeback .page { position: relative; z-index: 1; background: var(--black); min-height: 874px; }
+
+/* Reveal v7: no gray boxes before the photos (Noah, Dec 3: "no placeholder gray boxes before photos appear please") */
+.week.clean .cell.blank .ph { background: none; }
+
+/* Library v11: a way to send a photo to the weekly page, at the end of the newest roll's date line (?submit=) */
+.rh-end { display: inline-flex; align-items: baseline; }
+.sub { position: relative; display: inline-block; margin-left: var(--s-3); color: var(--ink-2); line-height: 1; transition: opacity var(--quick) var(--ease-fade); }
+.sub::before { content: ''; position: absolute; inset: -14px -12px; }
+.sub svg { display: block; }
+.sub.mail svg { transform: translateY(1px); }
+.sub.pin svg { transform: translateY(2px); }
+.sub.word { font-size: var(--t-small); line-height: inherit; color: var(--ink-1); }
+.sub:active { opacity: 0.5; }
+
+/* Sending v1 (Dec 5): choosing 1 to 3 photos for this week's page, from the library (?send=a|b|c, send.js).
+   Noah, Dec 5: "lets do 1-3 per week, and design what that actually looks like" */
+.sub.was-sent { font-size: var(--t-small); line-height: inherit; color: var(--ink-2); }
+.send-on .page > *, .send-on #rolls > .roll { transition: opacity var(--move) var(--ease-fade); }
+.send-on .roll.pool .cell { position: relative; }
+.send-on .roll.pool .cell .ph { transition: opacity var(--quick) var(--ease-fade); }
+.sbr-top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+.sbr-go, .ps-go, .cs-go { color: var(--ink-1); min-height: 44px; min-width: 44px; text-align: right; transition: opacity var(--quick) var(--ease-fade), color var(--quick) var(--ease-fade); }
+.sbr-go:disabled, .ps-go:disabled, .cs-go:disabled { color: var(--ink-3); cursor: default; }
+.sbr-go.gone, .cs-go.gone { opacity: 0; pointer-events: none; }
+
+/* A · in the roll: everything but the new roll dims; a photo you tap takes a number; Send at the foot */
+.ch-cancel { display: none; min-height: 32px; }
+body.send-a .roll.pool .rh-end { display: none; }
+body.send-a .ch-cancel { display: inline-block; }
+body.send-a .page > :not(#rolls), body.send-a #rolls > .roll:not(.pool) { opacity: 0.14; pointer-events: none; }
+body.send-a .page { padding-bottom: 200px; }
+.pick-n { position: absolute; top: var(--s-2); right: var(--s-2); width: 24px; height: 24px; border-radius: 50%; background: var(--ink-1); color: #000; font-size: var(--t-small); font-weight: 500; line-height: 24px; text-align: center; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.35); opacity: 0; transition: opacity var(--quick) var(--ease-fade); pointer-events: none; }
+.cell.picked .pick-n { opacity: 1; }
+.roll.pool.full .cell:not(.picked) .ph { opacity: 0.4; }
+.sendbar { position: fixed; left: 0; bottom: 0; width: 402px; z-index: 50; padding: var(--s-1) var(--edge) 34px; background: #0c0c0b; border-top: 1px solid var(--rule); transform: translateY(100%); transition: transform var(--move) var(--ease-move); }
+.sendbar.open { transform: none; }
+
+/* B · three places: a sheet with three empty places over the week's photos */
+.pscrim { position: fixed; top: 0; bottom: 0; left: 0; width: 402px; z-index: 60; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity var(--move) var(--ease-fade); }
+.pscrim.open { opacity: 1; pointer-events: auto; }
+.psheet { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s-4) var(--edge) 34px; background: #0c0c0b; border-top: 1px solid var(--rule); transform: translateY(100%); transition: transform var(--move) var(--ease-move); }
+.pscrim.open .psheet { transform: none; }
+.pscrim.instant, .pscrim.instant .psheet { transition: none; }
+.ps-head { display: flex; justify-content: space-between; align-items: baseline; }
+.ps-close { min-height: 32px; }
+.ps-note { margin-top: var(--s-1); }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); margin-top: var(--s-4); }
+.slot { position: relative; aspect-ratio: 3 / 4; border: 1px solid #2a2926; display: flex; align-items: center; justify-content: center; transition: border-color var(--quick) var(--ease-fade); }
+.slot.full { border-color: transparent; }
+.slot-n { color: var(--ink-3); }
+.slot.full .slot-n { opacity: 0; }
+.slot-ph { position: absolute; inset: 0; background: none; }
+.slot-ph > img { object-fit: contain; }
+.slot.arriving .slot-ph { opacity: 0; }
+.ps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-1); margin-top: var(--s-4); }
+.ps-t { display: block; aspect-ratio: 1; }
+.ps-t .ph { width: 100%; height: 100%; transition: opacity var(--quick) var(--ease-fade); }
+.ps-t.taken .ph { opacity: 0.2; }
+.ps-grid.full .ps-t:not(.taken) .ph { opacity: 0.6; }
+.ps-foot { display: flex; justify-content: space-between; align-items: center; margin-top: var(--s-3); min-height: 44px; }
+.flyer { position: fixed; z-index: 70; object-fit: cover; pointer-events: none; }
+
+/* C · the contact sheet: the new roll's frames small and numbered, circled as with a grease pencil */
+.csheet { position: fixed; top: 0; left: 0; width: 402px; height: 100%; z-index: 60; background: var(--black); overflow-y: auto; overscroll-behavior: contain; opacity: 0; pointer-events: none; transition: opacity var(--fade) var(--ease-fade); scrollbar-width: none; }
+.csheet.open { opacity: 1; pointer-events: auto; }
+.csheet.instant { transition: none; }
+.cs-in { padding: 54px var(--edge) 160px; }
+.cs-top { display: flex; justify-content: flex-end; align-items: center; height: 44px; }
+.cs-cancel { min-height: 44px; }
+.cs-title { font-size: var(--t-large); font-weight: 400; line-height: 1.15; }
+.cs-note { margin-top: var(--s-1); }
+.cs-roll { margin-top: var(--s-5); }
+.cs-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--s-3); }
+.cs-frames { display: grid; grid-template-columns: repeat(3, 110px); column-gap: 16px; row-gap: var(--s-4); }
+.cs-f { position: relative; display: block; text-align: left; }
+.cs-box { width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; }
+.cs-box .ph { transition: opacity var(--quick) var(--ease-fade); }
+.cs-frames.full .cs-f:not(.on) .ph { opacity: 0.4; }
+.cs-n { display: block; margin-top: var(--s-3); color: var(--ink-3); line-height: 1; }
+.loop { position: absolute; overflow: visible; pointer-events: none; opacity: 0; }
+.loop path { fill: none; stroke: var(--ink-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cs-foot { position: fixed; left: 0; bottom: 0; width: 402px; padding: var(--s-1) var(--edge) 34px; background: var(--black); border-top: 1px solid var(--rule); }
+.cs-after:empty { display: none; }
+
+/* Library v12 (Dec 6): settings with the privacy policy and the weekly page's rules (?privacy=a|b|c, settings.js) */
+.sscrim.instant, .sscrim.instant .ssheet { transition: none; }
+.set-g { font-size: var(--t-small); color: var(--ink-3); padding: var(--s-4) 0 var(--s-2); border-bottom: 1px solid var(--rule); }
+.colophon { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-3); color: var(--ink-3); }
+.colophon a { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink-2); }
+.spage { position: fixed; top: 0; left: 0; width: 402px; height: 100%; z-index: 70; background: var(--black); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; transform: translateX(100%); transition: transform var(--move) var(--ease-move); }
+.spage.open { transform: none; }
+.sp-in { padding: 54px var(--edge) 64px; }
+.sp-back { display: inline-flex; align-items: center; gap: var(--s-2); height: 44px; color: var(--ink-2); }
+.sp-title { margin-top: var(--s-2); font-size: var(--t-large); font-weight: 400; line-height: 1.15; }
+.sp-body { margin-top: var(--s-2); color: var(--ink-2); }
+.sp-body h3 { margin: var(--s-5) 0 0; font-size: var(--t-body); font-weight: 500; color: var(--ink-1); }
+.sp-body p, .sp-body ul { margin-top: var(--s-3); }
+.sp-body li { position: relative; margin-top: var(--s-2); padding-left: var(--s-4); }
+.sp-body li::before { content: ''; position: absolute; left: 4px; top: 0.78em; width: 7px; height: 1px; background: var(--ink-3); }

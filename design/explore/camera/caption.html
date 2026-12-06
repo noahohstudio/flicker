@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera · Caption</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="explore.css">
+<style>
+  .cap .phone { background: #0f0e0c; }
+  .serif { font-family: 'Libre Caslon Text', Georgia, serif; font-feature-settings: 'lnum' 1; }
+  .cap .vf { margin: 0 var(--photo-margin); }
+  .caption { margin: 20px var(--photo-margin) 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .caption .title { color: #f2eee6; letter-spacing: 0.005em; }
+  .caption .sub { color: #a8a39a; font-style: normal; margin-top: 6px; line-height: 1.35; }
+  .caption .low { color: #d8c49c; font-style: normal; margin-top: 14px; line-height: 1.4; max-width: 250px; }
+  .caption .exp { text-align: right; flex: none; }
+  .caption .exp .v { color: #f2eee6; }
+  .caption .exp .k { color: #77736b; font-style: normal; margin-top: 4px; }
+  .controls { position: absolute; left: 0; right: 0; bottom: 70px; height: 76px; padding: 0 34px; }
+  .controls a { color: #a8a39a; width: 70px; }
+  .controls a.r { text-align: right; }
+  .shutter { width: 72px; height: 72px; border-radius: 50%; border: 1px solid rgba(242, 238, 230, 0.8); display: grid; place-items: center; }
+  .shutter i { width: 60px; height: 60px; border-radius: 50%; background: #ece6da; display: block; }
+</style>
+</head>
+<body class="cap">
+<script>
+window.EXPLORATION = {
+  n: 1,
+  title: 'Caption',
+  idea: 'The camera reads like a plate caption in a photo book. One line says where you are in the roll, one line says what happens next. Low light gets a sentence, never a warning.',
+  screen: (d) => {
+    const sub = d.left === 1 ? 'The last frame. Then the roll goes to the lab.' : `${word(d.left)} frames left. Develops Monday.`;
+    return `<div class="phone">
+      <div class="top" style="padding-top:92px">
+        <div class="vf"><img src="${d.img}" alt=""></div>
+        <div class="caption ui serif">
+          <div>
+            <div class="title" style="${fs(22)}">${d.frame} · Day</div>
+            <div class="sub" style="${fs(14)}">${sub}</div>
+            ${d.low ? `<div class="low" style="${fs(14)}">Low light. It will come back grainy, the way film does.</div>` : ''}
+          </div>
+          <div class="exp">
+            <div class="v" style="${fs(18)}">${ev(d.ev)}</div>
+            <div class="k" style="${fs(12)}">exposure</div>
+          </div>
+        </div>
+      </div>
+      <div class="controls row ui serif">
+        <a href="#" style="${fs(14)}">Library</a>
+        <button class="shutter" aria-label="Shutter"><i></i></button>
+        <a href="#" class="r" style="${fs(14)}">Lab</a>
+      </div>
+    </div>`;
+  },
+};
+</script>
+<script src="explore.js"></script>
+</body>
+</html>

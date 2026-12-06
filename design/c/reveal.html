@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Reveal · Flicker C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="screen is-reveal">
+
+<div class="cam">
+  <div class="window cam__window is-open" id="win">
+    <img class="photo f-mono" id="shot" src="../photos/portrait__mono.jpg" style="object-position:center 30%" alt="Frame 1">
+    <div class="blades" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i></div>
+  </div>
+  <div class="deck">
+    <p class="voice p reveal__line" id="line">Your roll is back. Frame 1 of 12.</p>
+    <div class="deck__row">
+      <div class="deck__col"><div class="counter" id="counter" role="img" aria-label="Frame 1 of 12"><div class="slot"><div class="counter__housing"><svg class="counter__face" viewBox="-38 -38 76 76" aria-hidden="true"><defs><clipPath id="cw-counter"><path d="M-18.93 -27.03A33 33 0 0 1 18.93 -27.03L10.04 -14.34A17.5 17.5 0 0 0 -10.04 -14.34Z"/></clipPath></defs><path class="cw-bg" d="M-18.93 -27.03A33 33 0 0 1 18.93 -27.03L10.04 -14.34A17.5 17.5 0 0 0 -10.04 -14.34Z"/><g clip-path="url(#cw-counter)"><g class="counter__disc" style="--n:1"><g transform="rotate(0)"><text x="0" y="-25.2" dy="3.6">0</text></g><g transform="rotate(26)"><text x="0" y="-25.2" dy="3.6">1</text></g><g transform="rotate(52)"><text x="0" y="-25.2" dy="3.6">2</text></g><g transform="rotate(78)"><text x="0" y="-25.2" dy="3.6">3</text></g><g transform="rotate(104)"><text x="0" y="-25.2" dy="3.6">4</text></g><g transform="rotate(130)"><text x="0" y="-25.2" dy="3.6">5</text></g><g transform="rotate(156)"><text x="0" y="-25.2" dy="3.6">6</text></g><g transform="rotate(182)"><text x="0" y="-25.2" dy="3.6">7</text></g><g transform="rotate(208)"><text x="0" y="-25.2" dy="3.6">8</text></g><g transform="rotate(234)"><text x="0" y="-25.2" dy="3.6">9</text></g><g transform="rotate(260)"><text x="0" y="-25.2" dy="3.6">10</text></g><g transform="rotate(286)"><text x="0" y="-25.2" dy="3.6">11</text></g><g transform="rotate(312)"><text x="0" y="-25.2" dy="3.6">12</text></g></g></g><path class="cw-edge" d="M-18.93 -27.03A33 33 0 0 1 18.93 -27.03L10.04 -14.34A17.5 17.5 0 0 0 -10.04 -14.34Z"/><path class="cw-index" d="M0 -33.6l-2.9 -3.6h5.8z"/><circle class="screw" r="6.2"/><path class="screw-slot" d="M-4.2 1.6L4.2 -1.6"/></svg></div></div><span class="engr engr--s counter__label">of 12</span></div></div>
+      <div class="deck__col"><div class="slot"><button class="shutter" id="next" aria-label="Next frame"><span class="shutter__cap"></span></button></div><span class="engr engr--s" id="nextlabel">Next frame</span></div>
+      <div class="deck__col memo"><div class="slot"><div class="memo__slot"><div class="tab tab--mono"><b>Mono</b><small>12</small></div></div></div><span class="engr engr--s">Developed</span></div>
+    </div>
+  </div>
+  <nav class="exits"><a class="engr" href="camera.html">Camera</a><span></span><a class="engr" href="sheet.html">See all 12</a></nav>
+</div>
+
+</main>
+<script>
+const frames = [["../photos/portrait__mono.jpg","f-mono","center 30%"],["../photos/ref04.jpg","f-mono","center"],["../photos/ref03.jpg","f-mono","center"],["../photos/ref01.jpg","f-mono","40% center"],["../photos/ref06.jpg","f-mono","center"],["../photos/ref05.jpg","f-mono","center"],["../photos/ref09.jpg","f-mono","center 30%"],["../photos/ref07.jpg","f-mono","center"],["../photos/ref02.jpg","f-mono","center"],["../photos/ref08.jpg","f-mono","center"],["../photos/nest__mono.jpg","f-mono","center"],["../photos/ref10.jpg","f-mono","center"]];
+const win = document.getElementById('win');
+const shot = document.getElementById('shot');
+const disc = document.querySelector('.counter__disc');
+const line = document.getElementById('line');
+const nextLabel = document.getElementById('nextlabel');
+let i = 0;
+// the window opens on arrival
+// Monday's ritual: arriving from the notification, the window opens blade by blade.
+// Opened directly (or as a still), the first frame is already there. Tap the window to replay.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ritual() {
+  if (calm) return;
+  win.classList.add('is-instant');
+  win.classList.remove('is-open', 'is-snap');
+  void win.offsetHeight;
+  win.classList.remove('is-instant');
+  win.classList.add('is-first');
+  setTimeout(() => win.classList.add('is-open'), 600);
+  setTimeout(() => win.classList.remove('is-first'), 3200);
+}
+if (document.referrer.includes('notify.html') || location.hash === '#open') ritual();
+win.addEventListener('click', ritual);
+document.getElementById('next').addEventListener('click', () => {
+  if (i === frames.length - 1) { location.href = 'sheet.html'; return; }
+  win.classList.add('is-snap'); win.classList.remove('is-open');
+  setTimeout(() => {
+    i += 1;
+    const [src, cls, pos] = frames[i];
+    shot.src = src; shot.className = 'photo ' + cls; shot.style.objectPosition = pos; shot.alt = 'Frame ' + (i + 1);
+    disc.style.setProperty('--n', i + 1);
+    line.textContent = 'Frame ' + (i + 1) + ' of 12.';
+    if (i === frames.length - 1) nextLabel.textContent = 'See all 12';
+    win.classList.remove('is-snap'); win.classList.add('is-open');
+  }, 140);
+});
+</script>
+</body>
+</html>

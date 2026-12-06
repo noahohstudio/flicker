@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-04",
+ "note": "A dry run: the research step only, done by hand. The engine starts when the pre-order is live.",
+ "steps": {
+  "research": {
+   "state": "done",
+   "at": "2026-12-04T22:02-05:00",
+   "file": "research.md",
+   "line": "The look is crowded, and so is the wait. The shared Monday is ours."
+  },
+  "hooks": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "strategy": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "script": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "factcheck": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "video": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "framecheck": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "caption": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "replies": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "send": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "approval": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "post": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "analytics": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  },
+  "lessons": {
+   "state": "off",
+   "at": "2026-12-04T22:02-05:00"
+  }
+ },
+ "products": []
+}

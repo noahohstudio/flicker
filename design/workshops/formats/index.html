@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Formats workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Three video formats to test against each other, one of each a day. Dec 4 2026. From the competitor study,
+     marketing/days/2026-12-04/research.md. Only our own photographs. Never italics (Noah, Dec 2).
+     ?v=a|b|c marks one format; ?v=a2 is A as a question (Noah, Dec 4). */
+  :root { --bg: #0b0b0b; --line: #222; --dim: #77756f; --mid: #a6a49d; --text: #ecebe6; --gold: #d9c58a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font: 12px/1.45 -apple-system, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: antialiased; font-synthesis: none; }
+  .serif { font-family: 'EB Garamond', serif; font-feature-settings: 'lnum' 1; }
+
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px; background: rgba(11,11,11,.94); border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 12px; font-weight: 500; margin-right: auto; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .bar a { color: var(--dim); text-decoration: none; }
+  .bar a.on { color: var(--gold); }
+
+  .intro { padding: 26px 24px 22px; max-width: 820px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .intro b { color: var(--text); font-weight: 500; }
+  .intro p + p { margin-top: 10px; }
+
+  .fmt { border-top: 1px solid var(--line); padding: 28px 24px 34px; scroll-margin-top: 44px; }
+  .fmt.on { background: #0f0e0c; box-shadow: inset 0 2px 0 var(--gold); }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
+  .tag { color: var(--dim); font-size: 11px; letter-spacing: .02em; }
+  .fmt.on .tag { color: var(--gold); }
+  .name { font-size: 28px; line-height: 1.1; margin-top: 8px; }
+  .what { margin-top: 10px; color: var(--mid); font-size: 15px; line-height: 1.45; }
+  .facts { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 14px; font-size: 12px; color: var(--mid); }
+  .facts dt { color: var(--dim); }
+
+  .strip { display: flex; gap: 14px; margin-top: 26px; overflow-x: auto; padding-bottom: 6px; }
+  .shot { flex: none; width: 176px; }
+  .frame { position: relative; width: 176px; aspect-ratio: 9 / 16; background: #000 center / cover no-repeat; border-radius: 4px; overflow: hidden; border: 1px solid #1c1c1c; }
+  .frame .half { position: absolute; inset: 0; background: center / cover no-repeat; }
+  .frame .cut { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.75); }
+  .frame .txt { position: absolute; left: 12px; right: 12px; font-family: 'EB Garamond', serif; color: #f2f0eb; text-align: center; font-size: 15px; line-height: 1.25; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+  .frame .top { top: 14px; font-size: 12px; color: rgba(242,240,235,.85); letter-spacing: .02em; }
+  .frame .mid { top: 50%; transform: translateY(-50%); font-size: 18px; }
+  .frame .low { top: 62%; }
+  .frame.card { background: #000; }
+  .frame .sheet { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .frame .sheet i { display: block; aspect-ratio: 4 / 3; background: center / cover no-repeat; }
+  .frame .rolls { position: absolute; left: 14px; right: 14px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+  .frame .rolls div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .frame .rolls i { display: block; aspect-ratio: 4 / 3; background: center / cover no-repeat; }
+  .frame .count { position: absolute; right: 10px; bottom: 12px; font-family: 'EB Garamond', serif; font-size: 12px; color: rgba(242,240,235,.9); }
+  .note { margin-top: 9px; font-size: 11px; color: var(--dim); line-height: 1.45; }
+  .note b { color: var(--mid); font-weight: 500; }
+
+  .rush { display: flex; gap: 4px; }
+  .rush .frame { width: 88px; }
+  #a2 .frame .txt { text-shadow: 0 1px 3px rgba(0,0,0,.6), 0 0 14px rgba(0,0,0,.55); }
+  .honest { margin-top: 18px; max-width: 820px; color: var(--mid); font-size: 12px; line-height: 1.5; }
+  .honest b { color: var(--text); font-weight: 500; }
+
+  .plan { border-top: 1px solid var(--line); padding: 26px 24px 60px; max-width: 820px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .plan h2 { font-size: 12px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+  .plan ul { padding-left: 18px; }
+  .plan li { margin-top: 4px; }
+  .plan h2 + ul { margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Formats <span>· three to test, one of each a day · December 4</span></h1>
+  <a href="?v=a" data-v="a">A</a><a href="?v=a2" data-v="a2">A as a question</a><a href="?v=b" data-v="b">B</a><a href="?v=c" data-v="c">C</a><a href="?">All</a>
+</div>
+
+<div class="intro">
+  <p><b>Three formats, tested against each other.</b> Each day the chain makes one of each, so no two of the day's
+  videos share a structure: they differ in length, sound, text, pace and how the photographs are used, not just the
+  first second. Noah, December 4: "I also don't want trial reels to flag that our videos are identical or spam, so
+  lets change them up structurally in ways that overcome that".</p>
+  <p>Each came out of the competitor study (<span class="serif">marketing/days/2026-12-04/research.md</span>).
+  These are storyboards from our own photographs, not finished videos. Choose which to test, or ask for others.</p>
+</div>
+
+<section class="fmt" id="a" data-v="a">
+  <div class="head">
+    <div>
+      <div class="tag">A · proof</div>
+      <div class="name serif">Same moment</div>
+      <div class="what serif">Apple's photo of a moment, then ours, from the same press of the shutter. No talk, just
+      the difference, large enough to see.</div>
+    </div>
+    <dl class="facts">
+      <dt>Why</dt><dd>Comparisons with the phone travel furthest in this niche (4 million views and up), and people
+      send them. Sends count most for reach beyond followers. Our pairs are real: no one else has them.</dd>
+      <dt>Length</dt><dd>10 to 15 seconds</dd>
+      <dt>Sound</dt><dd>Quiet: a shutter, the room</dd>
+      <dt>Text</dt><dd>One line at the start, the end card</dd>
+      <dt>Pictures</dt><dd>Close crops and slow wipes, never two small photos side by side</dd>
+      <dt>Tests</dt><dd>Does seeing the difference make people send it?</dd>
+      <dt>Sells</dt><dd>iPhone photos look the same, and could be better. Better photographs as taste.</dd>
+    </dl>
+  </div>
+  <div class="strip">
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/apple/lab39__apple.jpg)"><div class="txt top">iPhone Camera</div><div class="txt low">Same moment.</div></div><div class="note"><b>0 to 2 seconds.</b> Apple's photo, full screen.</div></div>
+    <div class="shot"><div class="frame"><div class="half" style="background-image:url(../../photos/apple/lab39__apple.jpg)"></div><div class="half" style="background-image:url(../../photos/lab/lab39__day.jpg);clip-path:inset(0 0 0 50%)"></div><div class="cut" style="left:50%"></div><div class="txt top">iPhone · Flecker</div></div><div class="note"><b>2 to 5.</b> A slow wipe to ours, Blush.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/lab/lab39__day.jpg);background-size:300%;background-position:2% 32%"></div><div class="note"><b>5 to 8.</b> Close on the window: the glow.</div></div>
+    <div class="shot"><div class="frame"><div class="half" style="background-image:url(../../photos/apple/lab10__apple.jpg)"></div><div class="half" style="background-image:url(../../photos/lab/lab10__day.jpg);clip-path:inset(0 0 0 50%)"></div><div class="cut" style="left:50%"></div></div><div class="note"><b>8 to 11.</b> A second moment, the same wipe.</div></div>
+    <div class="shot"><div class="frame card"><div class="txt mid">Same phone.<br>Same press of the shutter.</div><div class="txt low" style="top:72%;font-size:13px">Pre-order Flecker</div></div><div class="note"><b>11 to 14.</b> The end card. The App Store link once it exists.</div></div>
+  </div>
+</section>
+
+<section class="fmt" id="a2" data-v="a2">
+  <div class="head">
+    <div>
+      <div class="tag">A, second version · proof, asked</div>
+      <div class="name serif">Why do they all look the same?</div>
+      <div class="what serif">A question instead of a verdict. Three flat iPhone photos, then "When they could look like
+      this?" and a run of Flecker photographs, the same moments first.</div>
+    </div>
+    <dl class="facts">
+      <dt>Why</dt><dd>Noah, December 4: "reword into a way that isn't as violent. Maybe in the form of a question? Why do
+      iphone photos all look the same?" It keeps what A does well, the real difference, and asks instead of attacks. A
+      question also gives people something to answer in the comments.</dd>
+      <dt>Length</dt><dd>12 to 15 seconds</dd>
+      <dt>Sound</dt><dd>Quiet under the question, music comes in on the answer (the music is still to choose [?])</dd>
+      <dt>Text</dt><dd>The question, the answer, the end card. Nothing else.</dd>
+      <dt>Pictures</dt><dd>Three iPhone photos at a second each; the same three moments from Flecker; then many more,
+      quicker, across all three films</dd>
+      <dt>Tests</dt><dd>Does asking, rather than showing a wipe, get more people to watch to the end and send it?</dd>
+      <dt>Sells</dt><dd>iPhone photos look the same, and could be better. Better photographs as taste.</dd>
+    </dl>
+  </div>
+  <div class="strip">
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/apple/lab27__apple.jpg)"><div class="txt top">iPhone</div><div class="txt low" style="top:66%;font-size:18px">Why do iPhone photos all look the same?</div></div><div class="note"><b>0 to 2 seconds.</b> The question, over the first iPhone photo.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/apple/lab39__apple.jpg)"><div class="txt top">iPhone</div></div><div class="note"><b>2 to 3.</b> The second, still quiet.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/apple/lab37__apple.jpg)"><div class="txt top">iPhone</div></div><div class="note"><b>3 to 4.</b> The third. Bright, even, flat.</div></div>
+    <div class="shot"><div class="frame card"><div class="txt mid">When they could look like this?</div></div><div class="note"><b>4 to 5.</b> A beat of black. The music starts.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/lab/lab27__digi.jpg)"><div class="txt top">Flecker · Color</div></div><div class="note"><b>5 to 6.5.</b> The first moment again, from Flecker.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/lab/lab39__mono.jpg)"><div class="txt top">Flecker · Mono</div></div><div class="note"><b>6.5 to 7.5.</b> The second.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/lab/lab37__day.jpg)"><div class="txt top">Flecker · Blush</div></div><div class="note"><b>7.5 to 8.5.</b> The third.</div></div>
+    <div class="shot" style="width:auto"><div class="rush">
+      <div class="frame" style="background-image:url(../../photos/lab/lab12__digi.jpg)"></div>
+      <div class="frame" style="background-image:url(../../photos/lab/lab14__day.jpg)"></div>
+      <div class="frame" style="background-image:url(../../photos/lab/lab10__mono.jpg)"></div>
+      <div class="frame" style="background-image:url(../../photos/lab/lab34__digi.jpg)"></div>
+      <div class="frame" style="background-image:url(../../photos/lab/lab41__day.jpg)"></div>
+      <div class="frame" style="background-image:url(../../photos/lab/lab43__digi.jpg)"></div>
+      <div class="frame" style="background-image:url(../../photos/lab/lab09__day.jpg)"></div>
+      <div class="frame" style="background-image:url(../../photos/lab/lab40__mono.jpg)"></div>
+    </div><div class="note" style="max-width:360px"><b>8.5 to 12.</b> Many more, on the beat, about half a second each, mixing Blush, Mono and Color. More of these as Noah shoots more frames.</div></div>
+    <div class="shot"><div class="frame card"><div class="txt mid">Flecker</div><div class="txt low" style="top:60%;font-size:13px">Pre-order on the App Store</div></div><div class="note"><b>12 to 14.</b> The end card. The App Store link once it exists.</div></div>
+  </div>
+  <p class="honest"><b>Keeping it fair.</b> The three iPhone photos are Apple's own copies of moments also shot on
+  Flecker, from the same press of the shutter (<span class="serif">design/photos/apple/</span>), shown as the phone
+  saved them, never darkened or made worse. So the difference is the camera, not the subject or the light. Never
+  "ugly", "bad" or "suck" in the words.</p>
+</section>
+
+<section class="fmt" id="b" data-v="b">
+  <div class="head">
+    <div>
+      <div class="tag">B · story</div>
+      <div class="name serif">The narrator</div>
+      <div class="what serif">Noah's nature documentary idea: an unhurried narrator observes the common phone
+      photographer, then the few who carry two rolls of twelve.</div>
+    </div>
+    <dl class="facts">
+      <dt>Why</dt><dd>Watch time is Instagram's first signal, and TikTok rewards finishing a longer video. A voice and
+      a gentle joke can hold people longer than pictures alone. It's ours: no camera app talks like this.</dd>
+      <dt>Length</dt><dd>30 to 40 seconds</dd>
+      <dt>Sound</dt><dd>The narrator (the voice is still to choose [?])</dd>
+      <dt>Text</dt><dd>Captions under the voice</dd>
+      <dt>Pictures</dt><dd>Wide, slow push-ins</dd>
+      <dt>Tests</dt><dd>Does a story keep people watching to the end?</dd>
+      <dt>Sells</dt><dd>Intentionality: the few who carry two rolls of twelve. The excitement of the wait.</dd>
+    </dl>
+  </div>
+  <div class="strip">
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/apple/lab05__apple.jpg)"><div class="txt low">Here, in the flat light of an afternoon, we find the common phone photographer.</div></div><div class="note"><b>0 to 6.</b> Apple's photo, a slow push in.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/apple/lab10__apple.jpg)"><div class="txt low">Every shadow lifted. Every sky tamed.</div></div><div class="note"><b>6 to 12.</b> What the phone does, from facts.md.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/lab/lab43__day.jpg)"><div class="txt low">But a small group has adapted. They carry two rolls of twelve.</div></div><div class="note"><b>12 to 19.</b> Ours from here on.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/lab/lab27__day.jpg)"><div class="txt low">They choose their film. And they wait.</div></div><div class="note"><b>19 to 25.</b></div></div>
+    <div class="shot"><div class="frame card"><div class="sheet" id="sheetB"></div><div class="txt low" style="top:76%">On Monday, at eight, the photographs arrive.</div></div><div class="note"><b>25 to 32.</b> The roll as a contact sheet.</div></div>
+    <div class="shot"><div class="frame card"><div class="txt mid">Flecker</div><div class="txt low" style="top:60%;font-size:13px">Pre-order on the App Store</div></div><div class="note"><b>32 to 36.</b> The narrator says it once.</div></div>
+  </div>
+</section>
+
+<section class="fmt" id="c" data-v="c">
+  <div class="head">
+    <div>
+      <div class="tag">C · ritual</div>
+      <div class="name serif">The roll</div>
+      <div class="what serif">One week in two rolls: the counter going down, a new film for the second roll, the wait,
+      and Monday at 8 am. Quiet and typographic, like an archive.</div>
+    </div>
+    <dl class="facts">
+      <dt>Why</dt><dd>A weekly ritual can spread: Locket's weekly Rollcall got a million shares in its first week.
+      "Develop later" is taken; the shared Monday isn't. This is the one format that sells the week, not the look.</dd>
+      <dt>Length</dt><dd>15 to 20 seconds</dd>
+      <dt>Sound</dt><dd>Ambient, a tick for each frame</dd>
+      <dt>Text</dt><dd>Cards in EB Garamond, the frame count on every shot</dd>
+      <dt>Pictures</dt><dd>Two rolls, a film for each, quick cuts, then both contact sheets</dd>
+      <dt>Tests</dt><dd>Does the limit and the wait make people want in?</dd>
+      <dt>Sells</dt><dd>A shared moment, Monday at 8 am for everyone. Intentionality. The excitement.</dd>
+    </dl>
+  </div>
+  <div class="strip">
+    <div class="shot"><div class="frame card"><div class="txt mid">Two rolls of 12.<br>That's the week.</div></div><div class="note"><b>0 to 2.</b> The opening card.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/lab/lab14__day.jpg)"><div class="count">4 of 12</div></div><div class="note"><b>2 to 8.</b> Quick cuts through the first roll, in Blush, the count on each.</div></div>
+    <div class="shot"><div class="frame" style="background-image:url(../../photos/lab/lab37__mono.jpg)"><div class="count">11 of 12</div></div><div class="note"><b>8 to 11.</b> The second roll, its film chosen when the first ran out: Mono.</div></div>
+    <div class="shot"><div class="frame card"><div class="txt mid">Out of film.</div><div class="txt low" style="top:60%;font-size:13px">Both rolls develop December 7th.</div></div><div class="note"><b>11 to 13.</b> When both rolls are used.</div></div>
+    <div class="shot"><div class="frame card"><div class="txt top">Monday, 8 am</div><div class="rolls"><div id="rollC1"></div><div id="rollC2"></div></div></div><div class="note"><b>13 to 17.</b> Both rolls arrive, Blush and Mono, twelve frames each.</div></div>
+    <div class="shot"><div class="frame card"><div class="txt mid">Two rolls. A film for each. Monday.</div><div class="txt low" style="top:66%;font-size:13px">Pre-order Flecker</div></div><div class="note"><b>17 to 19.</b> The end card.</div></div>
+  </div>
+</section>
+
+<div class="plan">
+  <h2>How the test runs</h2>
+  <ul>
+    <li>Seven days, one of each format a day, posted at rotating times so no format always gets the best slot.</li>
+    <li>Judged first by pre-order taps from each video's own link, then by sends per 1,000 views, views, likes and
+    follows, and watch time where Instagram shows it.</li>
+    <li>A winner needs a clear lead, about one and a half times the others. Two close formats both stay.</li>
+    <li>Week two tests openings inside the winners, each version still changed in structure.</li>
+  </ul>
+  <h2>What we sell, across the three</h2>
+  <ul>
+    <li>Noah, December 4: "we're selling the idea that iphone photos look the same, and have an ugly filter, and that
+    they could be better. we're also selling a shared moment, and the opportunity to win every single week with your
+    photos. we're selling the excitement around that. we're also selling intentionality. taste. we're selling better
+    photos as taste."</li>
+    <li>Each format carries some of it (the Sells line on each). Winning every week gets a format of its own, the
+    week's chosen photographs on Monday, once the weekly page is decided and built.</li>
+  </ul>
+  <h2>Rules each version keeps</h2>
+  <ul>
+    <li>Only our own photographs. People with recognisable faces only with their OK.</li>
+    <li>Every claim from <span class="serif">marketing/facts.md</span>. No date or link until the pre-order exists.</li>
+    <li>EB Garamond, upright. Text clear of the bottom fifth and the right edge, where the buttons sit.</li>
+  </ul>
+</div>
+
+<script>
+  // one roll is one film: twelve Blush frames, none with a recognisable face
+  const roll = ['05','10','14','16','27','32','34','37','39','41','43','12'];
+  const frames = (list, film) => list.map((n) => `<i style="background-image:url(../../photos/lab/lab${n}__${film}.jpg)"></i>`).join('');
+  document.getElementById('sheetB').innerHTML = frames(roll, 'day');
+  // C: the week's two rolls, Blush then Mono. The second repeats scenes until Noah shoots more.
+  document.getElementById('rollC1').innerHTML = frames(roll, 'day');
+  document.getElementById('rollC2').innerHTML = frames(['09','35','40','44','37','39','41','43','05','10','14','27'], 'mono');
+  const v = new URLSearchParams(location.search).get('v');
+  document.querySelectorAll('[data-v]').forEach((el) => el.classList.toggle('on', el.dataset.v === v));
+  if (v) document.getElementById(v)?.scrollIntoView();
+</script>
+</body>
+</html>

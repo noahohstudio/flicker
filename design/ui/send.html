@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sending · Flecker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* Flecker · Sending v1 (Dec 5): choosing 1 to 3 photos for this week's page and sending them. Noah, Dec 5: "lets do
+     1-3 per week, and design what that actually looks like". Each rendition walks it in the library, every phone live
+     (send.js). ?v=a in the roll · ?v=b three places · ?v=c the contact sheet */
+  * { font-style: normal !important; }
+  body { width: auto; min-height: 100vh; padding: var(--s-5) var(--s-5) 64px; }
+  .top { max-width: 760px; }
+  .ways { display: flex; gap: var(--s-4); margin-bottom: var(--s-4); font-size: var(--t-small); }
+  .ways a { color: var(--ink-3); min-height: 32px; }
+  .ways a:hover { color: var(--ink-2); }
+  .ways a[aria-current] { color: var(--ink-1); }
+  h1 { font-size: var(--t-large); font-weight: 400; line-height: 1.15; }
+  .lead { margin-top: var(--s-3); color: var(--ink-2); }
+  .notes { margin-top: var(--s-4); font-size: var(--t-small); color: var(--ink-2); display: grid; gap: var(--s-2); }
+  .notes b { font-weight: 400; color: var(--ink-1); }
+  section { margin-top: 48px; }
+  .head { display: flex; align-items: baseline; gap: var(--s-4); }
+  .head h2 { font-size: var(--t-body); font-weight: 400; }
+  .head button { font-size: var(--t-small); color: var(--ink-3); min-height: 32px; }
+  .head button:hover { color: var(--ink-2); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-4); margin-top: var(--s-3); }
+  .step .k { font-size: var(--t-small); color: var(--ink-2); max-width: 281px; min-height: 42px; }
+  .step .k span { color: var(--ink-3); margin-right: var(--s-1); }
+  .phone { position: relative; width: 281px; height: 612px; margin-top: var(--s-2); border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); background: #000; }
+  .phone iframe { position: absolute; left: 0; top: 0; width: 402px; height: 874px; border: 0; transform: scale(0.7); transform-origin: 0 0; background: #000; }
+</style>
+</head>
+<body>
+<div class="top">
+  <nav class="ways" id="ways" aria-label="The three ways"></nav>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="notes">
+    <p><b>The limit.</b> 1 to 3 photos a person a week, from the rolls that developed this Monday; with two rolls a week, both of them. It holds whatever you buy, so a bought roll never adds an entry, and a roll developed early counts toward the same three. The three can come from any roll, a bought one included (you, December 5: “Yes, any roll”). Nothing here may suggest that buying a roll or developing early helps you get picked.</p>
+    <p><b>The words</b> are the same in all three, so only the way of choosing changes: “Choose up to 3” and “Open until Thursday at 11:59 pm”, then “Sent to this week’s page” and “Picks go up Monday at 8 am”. Thursday at 11:59 pm is Eastern time, so each phone would show it in its own time (8:59 pm in California). The words explain it every time you open it, so the overlay that was going to explain it the first time may not be needed [?].</p>
+    <p><b>After sending</b>, the envelope says how many went, “3 sent”. Tap it and your photos open again, to change until Thursday at 11:59 pm [?]. The envelope is Library v11 · A standing in; v11’s three icons are still yours to choose, and any of them works with any of these.</p>
+    <p>The library here is a Thursday morning, so the newest roll is November 30th’s and picks go up Monday, December 7th. Every phone is live: tap the envelope, the photos, Send.</p>
+  </div>
+</div>
+<div id="flows"></div>
+<script>
+  const V = ['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('v')) ? new URLSearchParams(location.search).get('v') : 'a';
+  const R = {
+    a: { title: 'Sending v1 · A, in the roll', lead: 'The library stays where it is. Tap the envelope and everything but the new roll dims. Tap up to three of its photos where they are, and each takes a number. Send waits at the foot.',
+      steps: ['Tap it. The other rolls dim', 'Two chosen, numbered as you go', 'Three, the most there can be. The rest dim a little'] },
+    b: { title: 'Sending v1 · B, three places', lead: 'Tap the envelope and a sheet rises with three empty places, the week’s photos under them. Each photo you tap moves up into the next place; tap a place to take it back out.',
+      steps: ['Tap it. Three empty places', 'Two placed', 'Three, the most there can be'] },
+    c: { title: 'Sending v1 · C, the contact sheet', lead: 'Tap the envelope and the new roll opens as a contact sheet, its frames small and numbered. Circle up to three, the way a photographer marks a contact sheet with a grease pencil. Tap a circled frame to rub it out.',
+      steps: ['Tap it. The roll as a contact sheet', 'Two circled', 'Three, the most there can be'] },
+  }[V];
+  document.getElementById('title').textContent = R.title;
+  document.getElementById('lead').textContent = R.lead;
+  document.title = R.title + ' · Flecker';
+  // the three ways, one tab: each opens in place of this one
+  document.getElementById('ways').innerHTML = [['a', 'A, in the roll'], ['b', 'B, three places'], ['c', 'C, the contact sheet']]
+    .map(([k, t]) => `<a href="?v=${k}"${k === V ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+
+  const lib = (x) => `library.html?send=${V}${x}`;
+  const steps = [
+    ['Thursday morning. The newest roll ends with the envelope', lib('')],
+    [R.steps[0], lib('&pick=')],
+    [R.steps[1], lib('&pick=2,6')],
+    [R.steps[2], lib('&pick=2,6,9')],
+    ['Send', lib('&done=2,6,9')],
+    ['Back in the library. The envelope says how many went', lib('&sent=2,6,9')],
+  ];
+  document.getElementById('flows').innerHTML = `<section><div class="head"><h2>Choosing and sending</h2><button type="button" id="again">Start again</button></div>
+    <div class="row" id="row">${steps.map(([k, src], n) => `<div class="step"><p class="k"><span>${n + 1}</span>${k}</p><div class="phone"><iframe src="${src}" title="${k}" scrolling="no" loading="lazy"></iframe></div></div>`).join('')}</div></section>`;
+  document.getElementById('again').addEventListener('click', () => document.querySelectorAll('#row iframe').forEach((f) => { f.src = f.src; }));
+</script>
+</body>
+</html>

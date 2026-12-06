@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Launch · Flicker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* A reading page for the plan's documents in docs/, so they can sit on the desk and take notes.
+     ?f=docs/04-launch.md or ?f=docs/privacy-policy.md. Never italics (Noah, Dec 2). */
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: #000; }
+  body { color: #d6d2cb; font: 18px/1.5 "EB Garamond", Georgia, serif; font-synthesis: none; -webkit-font-smoothing: antialiased; padding: 48px 16px 96px; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 400; line-height: 1.2; }
+  h2 { font-size: 28px; font-weight: 400; line-height: 1.2; margin-top: 56px; }
+  h3 { font-size: 18px; font-weight: 500; margin-top: 32px; }
+  p, ul, ol, table { margin-top: 12px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-top: 4px; }
+  li > ul, li > ol { margin-top: 4px; }
+  strong, b { font-weight: 500; color: #ece8e1; }
+  em, i { font-weight: 400; }
+  a { color: inherit; text-decoration-color: #5d5a55; text-underline-offset: 3px; }
+  code { font: inherit; color: #8f8b84; }
+  hr { border: 0; border-top: 1px solid #1f1e1c; margin-top: 40px; }
+  blockquote { margin-top: 12px; padding-left: 16px; border-left: 1px solid #33312e; color: #8f8b84; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+  th { text-align: left; font-weight: 500; color: #8f8b84; padding: 8px 12px 8px 0; border-bottom: 1px solid #33312e; vertical-align: bottom; }
+  td { padding: 8px 12px 8px 0; border-bottom: 1px solid #1f1e1c; vertical-align: top; }
+  .q { color: #ece8e1; background: #1f1e1c; border-radius: 3px; padding: 0 3px; }
+  .err { color: #8f8b84; }
+  /* to-do lists (- [ ]): the box stands in for the bullet */
+  li:has(> input[type=checkbox]) { list-style: none; margin-left: -22px; }
+  li > input[type=checkbox] { accent-color: #8f8b84; width: 13px; height: 13px; margin: 0 8px 0 0; vertical-align: -1px; }
+  @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<main id="doc"><p class="err">Loading…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+  const f = new URLSearchParams(location.search).get('f') || 'docs/04-launch.md';
+  const el = document.getElementById('doc');
+  // docs/ and marketing/ (the marketing study and plans), never outside the project
+  if (!/^(docs|marketing)\/[\w\/.-]+\.md$/.test(f) || f.includes('..')) { el.innerHTML = '<p class="err">Only files in docs/ and marketing/ open here.</p>'; }
+  else fetch('../../' + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((md) => {
+    el.innerHTML = marked.parse(md);
+    // the facts still missing stand out, so they're easy to pin a note to
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const hits = [];
+    while (walk.nextNode()) if (walk.currentNode.nodeValue.includes('[?]')) hits.push(walk.currentNode);
+    hits.forEach((n) => {
+      const span = document.createElement('span');
+      span.innerHTML = n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').split('[?]').join('<span class="q">[?]</span>');
+      n.replaceWith(...span.childNodes);
+    });
+    const h1 = el.querySelector('h1'); if (h1) document.title = h1.textContent + ' · Flicker';
+  }).catch(() => { el.innerHTML = '<p class="err">Couldn’t open ' + f + '.</p>'; });
+</script>
+</body>
+</html>

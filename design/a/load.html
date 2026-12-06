@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Load a roll · Flicker A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .intro { padding-top: 30px; }
+  .intro .lede { margin-top: 12px; }
+
+  /* the same scene in three stocks: a comparison plate */
+  .stocks { margin: 30px var(--m) 0; display: flex; flex-direction: column; gap: 24px; }
+  .stock { display: grid; grid-template-columns: 47% 1fr; gap: 18px; align-items: start; cursor: pointer; }
+  .stock input { position: absolute; opacity: 0; pointer-events: none; }
+  .stock img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--corner); }
+  .stock .t { display: block; padding-top: 1px; }
+  .stock .name { font-family: var(--display); font-size: var(--t-h3); line-height: 1.1; }
+  .stock .desc { margin-top: 6px; font-size: var(--t-sm); line-height: 1.42; color: var(--ink-2); opacity: var(--ui); }
+  .stock .pick { margin-top: 9px; display: flex; align-items: center; gap: 8px;
+                 font-size: var(--t-cap); font-style: normal; color: var(--ink); opacity: 0; }
+  .stock .pick::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+  .stock input:checked ~ .t .pick { opacity: var(--ui); }
+  .stock input:focus-visible ~ img { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+
+  .fixed { margin-top: auto; padding-bottom: 14px; text-align: center; }
+  .btn { margin-bottom: 26px; }
+</style>
+</head>
+<body>
+<main class="pg bare">
+  <div class="sb" aria-hidden="true"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.3 10.3 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.7.5 3.6 1.4L12.8 6A6.9 6.9 0 0 0 8 4c-1.9 0-3.6.8-4.8 2l1.2 1.1c.9-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.7 0-1.3.3-1.8.7L8 11.5l1.8-1.8c-.5-.4-1.1-.7-1.8-.7Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.4"/><path d="M25 4.4v4.2c.8-.3 1.4-1.1 1.4-2.1S25.8 4.7 25 4.4Z" opacity=".45"/></svg></span></div>
+
+  <div class="wrap intro">
+    <h1 class="h1">Load a roll</h1>
+    <p class="lede">Choose a stock for these twelve frames.</p>
+  </div>
+
+  <div class="stocks" role="radiogroup" aria-label="Stock">
+    <label class="stock">
+      <input type="radio" name="stock" value="Day" checked>
+      <img src="../photos/nest__day.jpg" alt="A nest, in Day">
+      <span class="t"><span class="name">Day</span>
+        <span class="desc" style="display:block">Everyday colour. Warm and gentle, with glowing highlights.</span>
+        <span class="pick">Selected</span></span>
+    </label>
+    <label class="stock">
+      <input type="radio" name="stock" value="Mono">
+      <img src="../photos/nest__mono.jpg" alt="The same nest, in Mono">
+      <span class="t"><span class="name">Mono</span>
+        <span class="desc" style="display:block">Black and white. Soft and grainy, like a warm print.</span>
+        <span class="pick">Selected</span></span>
+    </label>
+    <label class="stock">
+      <input type="radio" name="stock" value="Digi">
+      <img src="../photos/nest__digi.jpg" alt="The same nest, in Digi">
+      <span class="t"><span class="name">Digi</span>
+        <span class="desc" style="display:block">A 2000s digicam. Punchy colour, crisp, little grain.</span>
+        <span class="pick">Selected</span></span>
+    </label>
+  </div>
+
+  <p class="fixed meta">The stock stays until the roll is full.</p>
+  <a class="btn" id="go" href="camera.html">Load Day</a>
+</main>
+<script>
+  const go = document.getElementById('go');
+  document.querySelectorAll('input[name=stock]').forEach(r =>
+    r.addEventListener('change', () => { go.textContent = 'Load ' + r.value; }));
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>App Store name workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Workshop for Flecker's App Store name and subtitle, Dec 4 2026. ?v=a|b|c marks a rendition. Never italics.
+     Round 2 (?r=2, Dec 5): the subtitle again, for two rolls of 12 a week (Noah, Dec 5: "let's give them a pair of 12").
+     The name stays Flecker: Analog Film Camera; only the subtitle changes. */
+  :root { --bg: #0b0b0b; --line: #222; --dim: #77756f; --mid: #a6a49d; --text: #ecebe6; --gold: #d9c58a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font: 12px/1.45 -apple-system, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: antialiased; font-synthesis: none; }
+  b { font-weight: 500; color: var(--text); }
+  a { color: inherit; text-decoration-color: #555; text-underline-offset: 3px; }
+  code { font: 12px/1 ui-monospace, Menlo, monospace; color: #8f8b84; }
+  .serif { font-family: 'EB Garamond', Georgia, serif; font-feature-settings: 'lnum' 1; }
+  .q { color: var(--text); background: #1f1e1c; border-radius: 3px; padding: 0 3px; }
+
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px; background: rgba(11,11,11,.94); border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 12px; font-weight: 500; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .intro { padding: 26px 24px 24px; max-width: 800px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+  .col { background: var(--bg); padding: 26px 20px 30px; min-width: 0; }
+  .col.on { background: #0f0e0c; box-shadow: inset 0 2px 0 var(--gold); }
+  .tag { color: var(--dim); font-size: 11px; letter-spacing: .02em; }
+  .col.on .tag { color: var(--gold); }
+  .name { font-size: 30px; line-height: 1.1; margin-top: 12px; }
+  .sub { font-size: 18px; line-height: 1.3; margin-top: 6px; color: var(--mid); }
+  .count { margin-top: 10px; color: var(--dim); }
+  .count span + span::before { content: ' · '; }
+  .count .full { color: var(--gold); }
+  .means { margin-top: 12px; color: var(--mid); font-size: 13px; line-height: 1.5; min-height: 58px; }
+  .label { color: var(--dim); margin: 22px 0 7px; font-size: 11px; letter-spacing: .02em; }
+
+  .ic { width: 60px; height: 60px; border-radius: 13.5px; background: #000; flex: none; box-shadow: 0 0 0 1px #2a2a2a; overflow: hidden; }
+  .ic svg { display: block; width: 100%; height: 100%; }
+  .row { background: #000; border-radius: 4px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+  .row .t { flex: 1; min-width: 0; }
+  .row .n { font-size: 15px; font-weight: 600; color: #f2f0eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .s { font-size: 12px; color: #8d8b85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .get { background: #2a2a2c; color: #3d8bff; font-weight: 700; font-size: 13px; border-radius: 14px; padding: 5px 16px; flex: none; }
+  .page { background: #000; border-radius: 4px; padding: 18px; display: flex; gap: 16px; }
+  .page .ic { width: 104px; height: 104px; border-radius: 23px; }
+  .page .n { font-size: 20px; font-weight: 700; color: #f2f0eb; line-height: 1.2; }
+  .page .s { font-size: 14px; color: #8d8b85; margin-top: 4px; line-height: 1.3; }
+  .page .get { display: inline-block; margin-top: 14px; background: #3d8bff; color: #fff; }
+  .home { background: #1b1a18 center / cover; border-radius: 4px; padding: 18px 0 14px; display: flex; justify-content: center; }
+  .home .app { width: 60px; text-align: center; }
+  .home .under { margin-top: 5px; font-size: 11px; color: #f2f0eb; }
+  .checks { color: var(--mid); line-height: 1.55; }
+  .checks li { list-style: none; padding: 6px 0; border-top: 1px solid var(--line); }
+
+  .more { padding: 26px 24px 10px; max-width: 800px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .more h3 { color: var(--text); font-size: 12px; font-weight: 500; margin: 0 0 6px; }
+  .more li { margin: 4px 0 0 18px; }
+  .kw { margin-top: 8px; background: #000; border-radius: 4px; padding: 12px 14px; font: 13px/1.5 ui-monospace, Menlo, monospace; color: #d6d2cb; word-break: break-all; }
+  .foot { padding: 18px 24px 44px; color: var(--dim); max-width: 800px; line-height: 1.55; }
+
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bar"><h1 id="bar">App Store name workshop <span>· Flecker · December 4</span></h1></div>
+
+<div id="r2" hidden>
+<p class="intro">Round 2, the subtitle. Two rolls of 12 a week, each with its own film (Noah, December 5: <b>"let's give them a pair of 12"</b>), so the subtitle chosen on December 4, <span class="q">12 frames a week, ready Monday</span>, no longer says what you get. The name stays as chosen, Flecker: Analog Film Camera. Three subtitles, each up to 30 characters, all keeping ready Monday. A film for each roll doesn’t fit alongside Monday in 30 characters, so it’s left to the description and the screenshots.</p>
+<p class="intro" style="padding-top:0;color:var(--text)">Chosen: <b>B, Two rolls a week, ready Monday</b>. Noah, December 5, after first choosing A: <span class="q">"Two rolls"</span>, then <span class="q">"B, Two rolls a week"</span>.</p>
+</div>
+<div id="r1">
+<p class="intro">Noah, December 4: <b>"I think having the second part is actually helpful, like Flecker film camera, or, you know, analog film camera. So anything with buzzwords in the first, like, 2, 3 words after the fact would be helpful."</b> The store name is Flecker plus what it is; the subtitle is the line under it. Each can be up to 30 characters, and both count for search. Three ways, each changing one thing: A and B differ in the name, A and C in the subtitle. Under the icon on the home screen, it's just Flecker in all three.</p>
+<p class="intro" style="padding-top:0;color:var(--text)">Chosen: <b>B, Flecker: Analog Film Camera</b>. Noah, December 4: <span class="q">"Lets go with B, so that the buzzwords stand out."</span></p>
+</div>
+
+<div class="cols" id="cols"></div>
+
+<div class="more">
+  <h3>Keywords, a first draft</h3>
+  <p>A hidden list of up to 100 characters, separated by commas, that search reads too. Words already in the name are left out here to save room <span class="q">[?]</span>.</p>
+  <div class="kw" id="kw"></div>
+  <p style="margin-top:6px" id="kwc"></p>
+</div>
+<div class="more">
+  <h3>Apple’s rules for these</h3>
+  <ul>
+    <li>Name and subtitle: up to 30 characters each. Keywords: up to 100.</li>
+    <li>Rule 2.3.7: a unique name, keywords that honestly describe the app, and no other apps’ names, trademarks, prices or unrelated words to game search. So no film brands in the keywords.</li>
+    <li>Two apps can’t share a name. An app called Flecker already exists (a travel app), so the store name needs its second part. Whether a name that starts with another app’s name is accepted is only certain once the App Store Connect record is made <span class="q">[?]</span>.</li>
+    <li>The name under the icon is set in the app itself, so it can be just Flecker.</li>
+  </ul>
+</div>
+
+<p class="foot">Sources: Apple’s <a href="https://developer.apple.com/app-store/product-page/">Creating your product page</a> for the limits, and the <a href="https://developer.apple.com/app-store/review/guidelines/">App Review Guidelines</a>, rule 2.3.7. The icon is the app icon, the tree, from Brand v18 (December 5).</p>
+
+<script>
+const on = new URLSearchParams(location.search).get('v');
+const R2 = new URLSearchParams(location.search).get('r') === '2';
+const WALL = '../../photos/lab/lab12__day.jpg';
+const ICON = `<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#161616"/><image href="../../icon/flecker-icon-1024.jpg" width="1024" height="1024"/></svg>`;  // the app icon, the tree (Brand v18 C, December 5)
+const OPTIONS = [
+  { key: 'a', name: 'Flecker: Film Camera', sub: '12 frames a week, ready Monday',
+    means: 'The short name, and a subtitle that says the one thing only we have: the limit and the wait.',
+    checks: ['<b>Search:</b> “film camera” in the name; “12 frames” and “Monday” in the subtitle are ours alone.', '<b>Reads:</b> clean in a search list, nothing cut off.'] },
+  { key: 'b', name: 'Flecker: Analog Film Camera', sub: '12 frames a week, ready Monday',
+    means: 'The same, with “analog” in the name too, as in your note. One more word people search for.',
+    checks: ['<b>Search:</b> “analog”, “film” and “camera” all in the name.', '<b>Reads:</b> long enough that a search list may cut it short on smaller phones.', '<b>Note:</b> “analog” describes the look; the camera itself is digital.'] },
+  { key: 'c', name: 'Flecker: Film Camera', sub: 'Shoot 12, see them on Monday',
+    means: 'The short name, and a subtitle that reads as what you do: shoot, then wait.',
+    checks: ['<b>Search:</b> “film camera” in the name; the subtitle is for people, less for search.', '<b>Reads:</b> the most like the app’s own voice.'] },
+];
+// round 2 (Dec 5): the name as chosen, three subtitles for two rolls of 12 a week
+const OPTIONS2 = [
+  { key: 'a', name: 'Flecker: Analog Film Camera', sub: '24 frames a week, ready Monday',
+    means: 'The line you chose, with the new number. Still the limit and the wait, now 24.',
+    checks: ['<b>Search:</b> “24 frames” and “Monday” are ours alone.', '<b>Reads:</b> the same length as the line it replaces, 30 of 30, so it shows the same way.', '<b>Note:</b> it doesn’t say the 24 come as two rolls; the camera shows that.'] },
+  { key: 'b', name: 'Flecker: Analog Film Camera', sub: 'Two rolls a week, ready Monday',
+    means: 'Rolls rather than frames: how film is counted, and how the app hands it out, one roll at a time.',
+    checks: ['<b>Search:</b> “rolls” sits beside “film” and “camera” in the name. “roll” is in the keywords draft too, so it could come off that list <span class="q">[?]</span>.', '<b>Reads:</b> 30 of 30, the same length as before.', '<b>Note:</b> it doesn’t say how many frames a roll holds.'] },
+  { key: 'c', name: 'Flecker: Analog Film Camera', sub: 'Two rolls of 12, ready Monday',
+    means: 'Both: the rolls and their size. Drops “a week”, since ready Monday already says it’s weekly.',
+    checks: ['<b>Search:</b> “rolls” and “12”; “Monday” is ours alone.', '<b>Reads:</b> 29 of 30, a little shorter.', '<b>Note:</b> “a week” is gone; someone could read it as two rolls once.'] },
+];
+if (R2) {
+  document.getElementById('r1').hidden = true; document.getElementById('r2').hidden = false;
+  document.getElementById('bar').innerHTML = 'App Store subtitle, round 2 <span>· Flecker · December 5</span>';
+  document.title = 'App Store subtitle, round 2';
+  OPTIONS.splice(0, OPTIONS.length, ...OPTIONS2);
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cnt = (s, max) => `<span class="${s.length === max ? 'full' : ''}">${s.length} of ${max}</span>`;
+document.getElementById('cols').innerHTML = OPTIONS.map((o) => `<section class="col${o.key === on ? ' on' : ''}">
+  <div class="tag">Rendition ${o.key.toUpperCase()}</div>
+  <div class="name serif">${esc(o.name)}</div>
+  <div class="sub serif">${esc(o.sub)}</div>
+  <div class="count">Name ${cnt(o.name, 30)}${R2 ? cnt(o.sub, 30).replace('">', '">Subtitle ') : `<span>Subtitle ${o.sub.length} of 30</span>`}</div>
+  <p class="means">${o.means}</p>
+  <div class="label">In search</div>
+  <div class="row"><div class="ic">${ICON}</div><div class="t"><div class="n">${esc(o.name)}</div><div class="s">${esc(o.sub)}</div></div><div class="get">Get</div></div>
+  <div class="label">Its page</div>
+  <div class="page"><div class="ic">${ICON}</div><div><div class="n">${esc(o.name)}</div><div class="s">${esc(o.sub)}</div><span class="get">Get</span></div></div>
+  <div class="label">Home screen</div>
+  <div class="home" style="background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url(${WALL})"><div class="app"><div class="ic">${ICON}</div><div class="under">Flecker</div></div></div>
+  <div class="label">Checks</div>
+  <ul class="checks">${o.checks.map((c) => `<li>${c}</li>`).join('')}</ul>
+</section>`).join('');
+const KW = 'grain,roll,35mm,disposable,vintage,retro,lab,weekly,photo,slow,nostalgia';   // "darkroom" out: it's another app's name (review check, December 4)
+document.getElementById('kw').textContent = KW;
+document.getElementById('kwc').textContent = `${KW.length} of 100 characters. With B, “analog” is in the name, so it comes off this list; “nostalgia” takes its place [?].`;
+</script>
+</body>
+</html>

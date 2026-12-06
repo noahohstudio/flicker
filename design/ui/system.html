@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<meta name="robots" content="noindex">
+<title>Design system · Flicker round 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* Flicker · the design system, read from ui.css (Dec 3). Noah, Dec 3: "Lets lock it down to 2-3 max" (type), then
+     "15, 18 and 28" (a step up, from the Camera app comparison), and
+     "In the design system, we should list consistent buffer sizes and motion eases". Open went from 1300 to 1600 with
+     Reveal v9 (Noah, Dec 3: "Yes, v9"). */
+  body { width: auto; min-height: 100vh; padding: 56px 64px 80px; }
+  h1 { font-size: var(--t-large); font-weight: 400; }
+  .lede { margin-top: var(--s-2); color: var(--ink-2); max-width: 760px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 80px; margin-top: 48px; }
+  h2 { font-size: var(--t-small); font-weight: 400; color: var(--ink-3); padding-bottom: var(--s-2); border-bottom: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: 150px 1fr; gap: var(--s-4); align-items: baseline; padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); }
+  .k { color: var(--ink-1); }
+  .k small { display: block; font-size: var(--t-small); color: var(--ink-3); }
+  .use { font-size: var(--t-small); color: var(--ink-2); margin-top: var(--s-1); }
+  .sw { display: flex; align-items: center; gap: var(--s-3); }
+  .chip { width: 44px; height: 28px; border: 1px solid #2b2926; }
+  .bar { height: 12px; background: var(--ink-2); }
+  .ease { display: flex; align-items: center; gap: var(--s-4); }
+  .ease svg { flex: none; }
+  .track { position: relative; width: 220px; height: 20px; border-bottom: 1px solid var(--rule); }
+  .dot { position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink-1); animation: move 2.4s var(--ease-move) infinite alternate; }
+  .fadebox { width: 44px; height: 28px; background: var(--ink-1); animation: fade 2.4s var(--ease-fade) infinite alternate; }
+  @keyframes move { 0%, 20% { transform: translateX(0); } 80%, 100% { transform: translateX(208px); } }
+  @keyframes fade { 0%, 20% { opacity: 0; } 80%, 100% { opacity: 1; } }
+  .never { margin-top: var(--s-4); font-size: var(--t-small); color: var(--ink-2); }
+</style>
+</head>
+<body>
+<h1>Design system</h1>
+<p class="lede">Three type sizes, five spaces, two eases. Every round 3 screen takes its sizes from here, and nothing else.</p>
+<div class="grid">
+  <section>
+    <h2>Type · EB Garamond, regular and medium, upright</h2>
+    <div class="row"><p class="k">Large<small>28</small></p><div><p style="font-size:var(--t-large);line-height:1.15">Library · 3 days, 23:46:00</p><p class="use">The title, and the one number that matters on a screen.</p></div></div>
+    <div class="row"><p class="k">Body<small>18</small></p><div><p style="font-size:var(--t-body)">Monday 30 November · 7 of 12 left</p><p class="use">Everything you read: the weeks, the film, the details.</p></div></div>
+    <div class="row"><p class="k">Small<small>15</small></p><div><p style="font-size:var(--t-small)">In the camera · Develops Monday at 8 am</p><p class="use">Labels, dates at the edges of things, the filter, edge print.</p></div></div>
+    <p class="never">Never italics. Words written out: Tuesday, December, frames. Numbers stay numbers.</p>
+  </section>
+  <section>
+    <h2>Ink · on black, so the photos are the only light</h2>
+    <div class="row"><p class="k">Ink 1<small>#d6d2cb</small></p><div class="sw"><span class="chip" style="background:var(--ink-1)"></span><p class="use" style="margin:0">Words that matter. Never white, so the photos stay brightest.</p></div></div>
+    <div class="row"><p class="k">Ink 2<small>#8f8b84</small></p><div class="sw"><span class="chip" style="background:var(--ink-2)"></span><p class="use" style="margin:0">Second words, icons.</p></div></div>
+    <div class="row"><p class="k">Ink 3<small>#5d5a55</small></p><div class="sw"><span class="chip" style="background:var(--ink-3)"></span><p class="use" style="margin:0">Labels, what isn't chosen.</p></div></div>
+    <div class="row"><p class="k">Rule<small>#1f1e1c</small></p><div class="sw"><span class="chip" style="background:var(--rule)"></span><p class="use" style="margin:0">The lines that set a section apart.</p></div></div>
+  </section>
+  <section>
+    <h2>Space · five steps</h2>
+    <div class="row"><p class="k">1<small>4</small></p><div><div class="bar" style="width:4px"></div><p class="use">Between photos.</p></div></div>
+    <div class="row"><p class="k">2<small>8</small></p><div><div class="bar" style="width:8px"></div><p class="use">Photos to the edge of the glass; a label to its line.</p></div></div>
+    <div class="row"><p class="k">3<small>12</small></p><div><div class="bar" style="width:12px"></div><p class="use">Inside a section.</p></div></div>
+    <div class="row"><p class="k">4<small>20</small></p><div><div class="bar" style="width:20px"></div><p class="use">Words to the edge of the glass; a section's padding.</p></div></div>
+    <div class="row"><p class="k">5<small>32</small></p><div><div class="bar" style="width:32px"></div><p class="use">Between sections.</p></div></div>
+  </section>
+  <section>
+    <h2>Motion · two eases</h2>
+    <div class="row"><p class="k">Move<small>0.65, 0, 0.35, 1</small></p><div><div class="ease">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" fill="none" stroke="#1f1e1c"/><path d="M4 60 C 26.6 60, 26.4 4, 60 4" fill="none" stroke="#d6d2cb" stroke-width="1.2"/></svg>
+      <div class="track"><span class="dot"></span></div></div><p class="use">Anything that moves, opens or slides: the details, a sheet, a photo, a new roll opening.</p></div></div>
+    <div class="row"><p class="k">Fade<small>linear</small></p><div><div class="ease">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x=".5" y=".5" width="63" height="63" fill="none" stroke="#1f1e1c"/><path d="M4 60 L 60 4" fill="none" stroke="#d6d2cb" stroke-width="1.2"/></svg>
+      <span class="fadebox"></span></div><p class="use">Anything that appears or goes: a photo coming in, a word changing.</p></div></div>
+    <div class="row"><p class="k">Lengths</p><div><p>Quick 200 · Move 400 · Fade 500 · Open 1600</p><p class="use">In milliseconds: a touch answered, a sheet or the details, a photo coming in, a new roll opening.</p></div></div>
+  </section>
+</div>
+</body>
+</html>

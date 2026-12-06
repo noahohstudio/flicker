@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=1440"><title>Samples, Dec 2 and 3</title>
+<style>
+:root{--paper:#1D1D1F;--ink:#F5F5F7;--ink2:#A1A1A6;--ink3:#86868B;--rule:#38383A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font:300 15px/1.5 -apple-system,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-style:normal}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+main{width:1440px;padding:72px 80px 96px}
+.kicker{color:var(--ink3);font-size:15px;margin-bottom:10px}
+h1{font-weight:300;font-size:44px;letter-spacing:-.02em;line-height:1.1}
+.lede{color:var(--ink2);font-size:18px;max-width:860px;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;padding:28px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts h3{font-weight:300;font-size:15px;color:var(--ink)}
+.facts p{font-size:14px;color:var(--ink2);margin-top:6px}
+.bar{display:flex;align-items:center;gap:16px;margin-top:28px;color:var(--ink3);font-size:13px}
+.seg{display:flex;border:1px solid var(--rule)}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;color:var(--ink2);font-size:13px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+section.scene{margin-top:64px}
+.shead{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.shead h2{font-weight:300;font-size:26px;line-height:1.2}
+.shead span{color:var(--ink3)}
+.grid{display:flex;flex-wrap:wrap;gap:40px 16px;margin-top:20px}
+figure{position:relative}
+.ph{position:relative;height:474px;background:#000;user-select:none;-webkit-user-select:none;cursor:pointer}
+.ph.l{width:632px}.ph.p{width:356px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.ph .ref{opacity:0}
+.ph.hold .ref{opacity:1}
+.ph .badge{position:absolute;left:10px;top:10px;font-size:12px;padding:2px 8px;background:var(--ink);color:var(--paper);opacity:0}
+.ph.hold .badge{opacity:1}
+figcaption{margin-top:10px;font-size:13px;color:var(--ink3)}
+figcaption .a{display:flex;justify-content:space-between;color:var(--ink);font-size:15px}
+figcaption .x{color:var(--ink2)}
+.notes{margin-top:96px;display:grid;grid-template-columns:320px 1fr;gap:32px 64px;border-top:1px solid var(--rule);padding-top:40px}
+.notes h2{font-weight:300;font-size:24px;line-height:1.2}
+.notes p{color:var(--ink2);max-width:740px}
+.notes p+p{margin-top:10px}
+.notes b{font-weight:300;color:var(--ink)}
+table{border-collapse:collapse;font-size:14px;color:var(--ink2);margin-top:4px}
+td,th{padding:6px 28px 6px 0;text-align:left;font-weight:300;border-bottom:1px solid var(--rule)}
+th{color:var(--ink3);font-size:12px}
+td.now{color:var(--ink)}
+</style></head><body><main>
+<p class="kicker">Samples · Dec 2 and 3 · from Flicker Lab</p>
+<h1>Your samples</h1>
+<p class="lede">All 22 frames from the phone, each in the stock you shot it in, developed the way Flicker Lab shows them. Pin a note on anything that could be better. Hold a photo (or hover and press space) to see the iPhone’s own.</p>
+<div class="facts" id="facts"></div>
+<div class="bar"><span>Decode</span><div class="seg" id="seg"><button data-v="phone" class="on">As on your phone</button><button data-v="rawfix">With the RAW fix</button></div><span id="segnote"></span></div>
+<div id="scenes"></div>
+<section class="notes" id="notes"></section>
+</main>
+<script>
+// Frames, scenes and numbers come from lab/raw/dec03 (frames.json and each DNG's EXIF). Filled in by a script.
+const FRAMES = [{"key": "0001-93FED26B", "stem": "0001-93FED26B", "n": 1, "stock": "day", "ev": 7.57, "iso": 64, "fnum": 1.6, "shutter": "1/60 s", "time": "4:01 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0002-43030DD8", "stem": "0002-43030DD8", "n": 2, "stock": "mono", "ev": 7.25, "iso": 80, "fnum": 1.6, "shutter": "1/60 s", "time": "4:01 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0003-18E3E127", "stem": "0003-18E3E127", "n": 3, "stock": "digi", "ev": 7.57, "iso": 64, "fnum": 1.6, "shutter": "1/60 s", "time": "4:01 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0004-D91E61A1", "stem": "0004-D91E61A1", "n": 4, "stock": "mono", "ev": 8.93, "iso": 50, "fnum": 1.6, "shutter": "1/120 s", "time": "4:03 pm, Dec 2", "portrait": true, "under": "−⅔", "grain": 1.233, "film": "Film exposure −⅔: grain ×1.23, 0.2 stop darker", "twice": false}, {"key": "0005-63ACB892", "stem": "0005-63ACB892", "n": 5, "stock": "mono", "ev": 7.61, "iso": 125, "fnum": 1.6, "shutter": "1/120 s", "time": "4:03 pm, Dec 2", "portrait": true, "under": "−⅔", "grain": 1.233, "film": "Film exposure −⅔: grain ×1.23, 0.2 stop darker", "twice": false}, {"key": "0006-BB024521", "stem": "0006-BB024521", "n": 6, "stock": "digi", "ev": 6.25, "iso": 160, "fnum": 1.6, "shutter": "1/60 s", "time": "4:21 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0007-5C377D3C", "stem": "0007-5C377D3C", "n": 7, "stock": "digi", "ev": 7.25, "iso": 80, "fnum": 1.6, "shutter": "1/60 s", "time": "4:21 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0008-B6B07EAF", "stem": "0008-B6B07EAF", "n": 8, "stock": "digi", "ev": 7.25, "iso": 80, "fnum": 1.6, "shutter": "1/60 s", "time": "4:21 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0009-93F8E64A", "stem": "0009-93F8E64A", "n": 9, "stock": "mono", "ev": 7.25, "iso": 80, "fnum": 1.6, "shutter": "1/60 s", "time": "4:21 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0009-A9A0D6EC", "stem": "0009-A9A0D6EC", "n": 9, "stock": "mono", "ev": 7.25, "iso": 80, "fnum": 1.6, "shutter": "1/60 s", "time": "4:21 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": true}, {"key": "0010-C4B6EF84", "stem": "0010-C4B6EF84", "n": 10, "stock": "mono", "ev": 6.25, "iso": 160, "fnum": 1.6, "shutter": "1/60 s", "time": "4:21 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0011-C78D5657", "stem": "0011-C78D5657", "n": 11, "stock": "day", "ev": 6.25, "iso": 160, "fnum": 1.6, "shutter": "1/60 s", "time": "4:21 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0012-16FBD5B4", "stem": "0012-16FBD5B4", "n": 12, "stock": "day", "ev": 7.25, "iso": 80, "fnum": 1.6, "shutter": "1/60 s", "time": "4:21 pm, Dec 2", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0013-0FE36B82", "stem": "0013-0FE36B82", "n": 13, "stock": "day", "ev": 14.19, "iso": 50, "fnum": 1.6, "shutter": "1/4608 s", "time": "9:55 am, Dec 3", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0014-8106484B", "stem": "0014-8106484B", "n": 14, "stock": "day", "ev": 14.44, "iso": 64, "fnum": 1.6, "shutter": "1/6993 s", "time": "9:55 am, Dec 3", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0015-F2B743C8", "stem": "0015-F2B743C8", "n": 15, "stock": "mono", "ev": 14.44, "iso": 64, "fnum": 1.6, "shutter": "1/6993 s", "time": "9:55 am, Dec 3", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0016-9D9E8075", "stem": "0016-9D9E8075", "n": 16, "stock": "digi", "ev": 14.44, "iso": 64, "fnum": 1.6, "shutter": "1/6993 s", "time": "9:55 am, Dec 3", "portrait": false, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0017-36568D4D", "stem": "0017-36568D4D", "n": 17, "stock": "digi", "ev": 10.91, "iso": 64, "fnum": 1.6, "shutter": "1/607 s", "time": "9:57 am, Dec 3", "portrait": true, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0018-2C894657", "stem": "0018-2C894657", "n": 18, "stock": "digi", "ev": 10.91, "iso": 64, "fnum": 1.6, "shutter": "1/607 s", "time": "9:58 am, Dec 3", "portrait": true, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0019-59091881", "stem": "0019-59091881", "n": 19, "stock": "mono", "ev": 10.91, "iso": 64, "fnum": 1.6, "shutter": "1/607 s", "time": "9:58 am, Dec 3", "portrait": true, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0020-348E2B15", "stem": "0020-348E2B15", "n": 20, "stock": "mono", "ev": 10.91, "iso": 64, "fnum": 1.6, "shutter": "1/607 s", "time": "9:58 am, Dec 3", "portrait": true, "under": 0, "grain": 1.0, "film": "", "twice": false}, {"key": "0021-38E148B3", "stem": "0021-38E148B3", "n": 21, "stock": "day", "ev": 10.91, "iso": 64, "fnum": 1.6, "shutter": "1/607 s", "time": "9:58 am, Dec 3", "portrait": true, "under": 0, "grain": 1.0, "film": "", "twice": false}];
+const SCENES = [{"title": "Library table", "when": "Dec 2, afternoon", "frames": ["0001-93FED26B", "0002-43030DD8", "0003-18E3E127", "0004-D91E61A1", "0005-63ACB892"]}, {"title": "Shelves", "when": "Dec 2, afternoon", "frames": ["0006-BB024521", "0010-C4B6EF84", "0011-C78D5657"]}, {"title": "Shelves and ceiling lights", "when": "Dec 2, afternoon", "frames": ["0007-5C377D3C", "0008-B6B07EAF", "0009-93F8E64A", "0009-A9A0D6EC", "0012-16FBD5B4"]}, {"title": "Street in sun", "when": "Dec 3, morning", "frames": ["0013-0FE36B82", "0014-8106484B", "0015-F2B743C8", "0016-9D9E8075"]}, {"title": "Tree", "when": "Dec 3, morning", "frames": ["0017-36568D4D", "0018-2C894657", "0019-59091881", "0020-348E2B15", "0021-38E148B3"]}];
+// Outside the desk (a preview that opens the file on its own) relative paths lead nowhere: ask the desk's server.
+const LAB = location.protocol.startsWith('http') ? '../../lab/samples-dec03/' : 'http://localhost:5207/files/lab/samples-dec03/';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const NAMES = { day: 'Blush', mono: 'Mono', digi: 'Color' };
+let decode = 'phone';
+const src = (f) => `${LAB}${decode}/${f.stem}__${f.stock}.jpg`;
+const minus = (s) => s.replace(/-/g, '−');
+
+$('facts').innerHTML = [
+  ['Grain didn’t change with the light', 'None of these were dark enough for the low-light look. The dimmest was EV 6.3, the library shelves; the look starts at about EV 5.9. So each stock’s grain is the same in every frame.'],
+  ['Except frames 4 and 5', 'You set film exposure to −⅔ there. Mono’s grain is ×1.23 on those two and the frame ⅕ stop darker, as the dial is meant to do.'],
+  ['To see low light', 'Shoot somewhere dimmer than the library: a room lit by one lamp, or a street after dark. The iPhone stayed between ISO 50 and 160 on all of these, so its own noise is low too.'],
+].map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+function render() {
+  $('scenes').innerHTML = SCENES.map((s) => {
+    const fs = s.frames.map((k) => FRAMES.find((f) => f.key === k));
+    const evs = fs.map((f) => f.ev), lo = Math.min(...evs), hi = Math.max(...evs);
+    const ev = lo === hi ? `EV ${lo.toFixed(1)}` : `EV ${lo.toFixed(1)} to ${hi.toFixed(1)}`;
+    return `<section class="scene"><div class="shead"><h2>${esc(s.title)}</h2><span>${esc(s.when)} · ${ev}</span></div><div class="grid">${fs.map((f) => `
+      <figure><div class="ph ${f.portrait ? 'p' : 'l'}" data-k="${esc(f.key)}"><img class="main" src="${src(f)}" alt="Frame ${f.n} in ${NAMES[f.stock]}"><img class="ref" src="${LAB}apple/${f.stem}.jpg" alt="" loading="lazy"><span class="badge">iPhone</span></div>
+      <figcaption><div class="a"><span>Frame ${f.n}${f.twice ? ' (saved twice)' : ''} · ${NAMES[f.stock]}</span><span>EV ${f.ev.toFixed(1)}</span></div>
+      <div>${esc(f.shutter)} · f/${f.fnum} · ISO ${f.iso} · ${esc(f.time)}</div>${f.film ? `<div class="x">${esc(minus(f.film))}</div>` : ''}</figcaption></figure>`).join('')}</div></section>`;
+  }).join('');
+}
+render();
+
+$('seg').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  decode = b.dataset.v;
+  document.querySelectorAll('#seg button').forEach((x) => x.classList.toggle('on', x === b));
+  $('segnote').textContent = decode === 'rawfix' ? 'The RAW fix isn’t on your phone yet. It keeps highlights above white (the RAW highlights piece).' : '';
+  document.querySelectorAll('.ph').forEach((ph) => { ph.querySelector('.main').src = src(FRAMES.find((f) => f.key === ph.dataset.k)); });
+};
+
+let held = null, over = null;
+const hold = (ph) => { if (held) held.classList.remove('hold'); held = ph; if (ph) ph.classList.add('hold'); };
+document.addEventListener('pointerdown', (e) => { const ph = e.target.closest('.ph'); if (ph) hold(ph); });
+addEventListener('pointerup', () => hold(null));
+document.addEventListener('pointerover', (e) => { over = e.target.closest('.ph'); });
+addEventListener('keydown', (e) => { if (e.key === ' ' && over) { e.preventDefault(); hold(over); } });
+addEventListener('keyup', (e) => { if (e.key === ' ') hold(null); });
+
+const rows = [...FRAMES].sort((a, b) => a.ev - b.ev).map((f) => `<tr><td>Frame ${f.n}${f.twice ? ' (2nd)' : ''}</td><td>${NAMES[f.stock]}</td><td class="now">EV ${f.ev.toFixed(1)}</td><td>${esc(f.shutter)}, ISO ${f.iso}</td><td>${f.under ? esc(minus(`${f.under} under`)) : 'none'}</td><td>${f.grain === 1 ? '×1' : '×' + f.grain.toFixed(2)}</td></tr>`).join('');
+$('notes').innerHTML = `<h2>Grain and light</h2><div><table><tr><th>Frame</th><th>Stock</th><th>Scene</th><th>iPhone</th><th>Film under</th><th>Grain</th></tr>${rows}</table>
+<p style="margin-top:14px">Scene EV is how bright the scene was, from each photo’s shutter, aperture and ISO (EV 14 is sun, EV 6 to 9 is a lit room). The imagined film camera, 400 film at f/2.8 and 1/30 s, runs out of light below EV 5.9. Below that the film is under by the difference, and grain grows with it: 35% more per stop on Blush and Mono, 60% more per stop on Color.</p></div>
+<h2>Saved twice</h2><div><p><b>Frame 9 was saved twice from one press,</b> 30 ms apart, so the phone holds 22 frames for 21 shots. On a 12-frame roll that would cost a frame. It’s on the desk as an engine task.</p></div>
+<h2>How these were made</h2><div><p>Developed from each RAW with the stocks as tuned on your phone (copied off it Dec 3), the exposure model on, the way Flicker Lab develops them. 1800 px on the long edge. The iPhone photo is the HEIC it saved beside the RAW.</p></div>`;
+</script></body></html>

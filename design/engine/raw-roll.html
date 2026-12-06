@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=1440"><title>First RAW roll</title>
+<style>
+:root{--paper:#1D1D1F;--ink:#F5F5F7;--ink2:#A1A1A6;--ink3:#86868B;--rule:#38383A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font:300 15px/1.5 -apple-system,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+main{width:1440px;padding:72px 80px 96px}
+h1{font-weight:300;font-size:44px;letter-spacing:-.02em;line-height:1.1}
+.lede{color:var(--ink2);font-size:18px;max-width:780px;margin-top:16px}
+.lede+.lede{font-size:15px;color:var(--ink3);margin-top:10px}
+.frames{display:flex;gap:8px;margin-top:48px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.frames button{all:unset;cursor:pointer;width:104px}
+.frames img{width:104px;height:78px;object-fit:cover;display:block;opacity:.55}
+.frames span{display:block;font-size:12px;color:var(--ink3);margin-top:6px}
+.frames button.on img{opacity:1;outline:1px solid var(--ink);outline-offset:2px}
+.frames button.on span{color:var(--ink)}
+.bar{display:flex;align-items:baseline;gap:28px;margin-top:28px}
+.bar .t{font-size:22px}
+.bar .g{color:var(--ink3)}
+.seg{display:flex;margin-left:auto;border:1px solid var(--rule)}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;color:var(--ink2);font-size:13px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.view{margin-top:20px;position:relative;width:1280px;height:960px;background:#000;user-select:none}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view .apple{opacity:0}
+.view.hold .apple{opacity:1}
+.cap{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--ink3)}
+.notes{margin-top:72px;display:grid;grid-template-columns:320px 1fr;gap:24px 64px;border-top:1px solid var(--rule);padding-top:40px}
+.notes h2{font-weight:300;font-size:24px;line-height:1.2}
+.notes p{color:var(--ink2);max-width:720px}
+.notes p+p{margin-top:10px}
+.notes b{font-weight:300;color:var(--ink)}
+</style></head><body><main>
+<h1>First RAW roll</h1>
+<p class="lede">Ten frames from Flicker Lab on Noah's iPhone 17, Dec 2, in a library under ceiling lights. Each one is a 12 MP Bayer RAW developed by the engine, beside Apple's own photo from the same press.</p>
+<p class="lede">Pick a frame, then a version. Hold the photo (or press space) to see Apple's photo in its place. ← and → step through frames, 1–5 switch versions.</p>
+<div class="frames" id="frames"></div>
+<div class="bar"><span class="t" id="title"></span><span class="g" id="sub"></span>
+<div class="seg" id="seg"></div></div>
+<div class="view" id="view"><img id="main" alt=""><img class="apple" id="apple" alt=""></div>
+<div class="cap"><span id="cap"></span><span>Hold to compare with Apple's photo</span></div>
+<section class="notes">
+<h2>What the RAW path does well</h2>
+<div><p><b>Highlights hold.</b> Apple's photo clips the white tables, walls and pillar to flat white. All three stocks keep tone in them, because the RAW has headroom above white and the film curve rolls it off gently. This is the reason to shoot RAW.</p>
+<p><b>No smeared detail.</b> No local tone mapping, no sharpening halos and no noise smoothing: book spines and hair stay as the sensor saw them.</p></div>
+<h2>What needs work</h2>
+<div><p><b>Shooting under makes the photo darker.</b> Frames 5–7 were shot at −⅔ EV. Apple's photo lifts its shadows back; our develop doesn't undo the capture exposure, so all three stocks come out ⅔ stop dark with crushed shadows. Proposal: the develop adds back whatever the capture took away, so we can always shoot a little under for highlight headroom and the photo still lands at the right brightness.</p>
+<p><b>Blush goes beige-brown under these lights.</b> It keeps only half of the iPhone's white balance, so warm-white ceiling light turns whites cream. Noah's phone tuning goes further: −0.4 EV darker, warmth 0.22 → 0.39, tint 0.02 → 0.05, white balance kept 0.55 → 0.50. It's shown here as "Blush · tuned".</p>
+<p><b>Dark scenes stay dark.</b> Film has no local tone mapping, so a dim room looks dim. That's honest, but in Mono it reads murky. Mono may want a lower midpoint for indoor light.</p></div>
+</section>
+</main>
+<script>
+const FRAMES = [{"n": 1, "stem": "0001-CEDC2BFA", "stock": "Mono", "ev": "0 EV"}, {"n": 2, "stem": "0002-9DDCCC0B", "stock": "Color", "ev": "0 EV"}, {"n": 3, "stem": "0003-5DA38784", "stock": "Color", "ev": "0 EV"}, {"n": 4, "stem": "0004-0031D1F8", "stock": "Mono", "ev": "0 EV"}, {"n": 5, "stem": "0005-72A47A22", "stock": "Mono", "ev": "\u2212\u2154 EV"}, {"n": 6, "stem": "0006-4B0A9682", "stock": "Blush", "ev": "\u2212\u2154 EV"}, {"n": 7, "stem": "0007-5B464B21", "stock": "Color", "ev": "\u2212\u2154 EV"}, {"n": 8, "stem": "0008-39B086E1", "stock": "Mono", "ev": "+1 EV"}, {"n": 9, "stem": "0009-6FC39226", "stock": "Blush", "ev": "+1 EV"}, {"n": 10, "stem": "0010-73A8A9FF", "stock": "Color", "ev": "+1 EV"}];
+const VERSIONS = [["apple","Apple's photo"],["day","Blush"],["day-tuned","Blush · tuned"],["mono","Mono"],["digi","Color"]];
+let fi = 0, vi = 1;
+const $ = (id) => document.getElementById(id);
+const src = (f, v) => `raw/${f.stem}__${v}.jpg`;
+$('frames').innerHTML = FRAMES.map((f, i) => `<button data-i="${i}"><img src="${src(f,'apple')}" alt=""><span>${f.n} · ${f.stock} · ${f.ev}</span></button>`).join('');
+$('seg').innerHTML = VERSIONS.map(([v, l], i) => `<button data-v="${i}">${l}</button>`).join('');
+function draw() {
+  const f = FRAMES[fi], [v, l] = VERSIONS[vi];
+  $('main').src = src(f, v); $('apple').src = src(f, 'apple');
+  $('title').textContent = `Frame ${f.n}`;
+  $('sub').textContent = `Shot on ${f.stock} at ${f.ev}`;
+  $('cap').textContent = l + (v === 'apple' ? ' (the HEIC from the same press)' : ' · developed from the RAW');
+  document.querySelectorAll('#frames button').forEach((b, i) => b.classList.toggle('on', i === fi));
+  document.querySelectorAll('#seg button').forEach((b, i) => b.classList.toggle('on', i === vi));
+}
+$('frames').onclick = (e) => { const b = e.target.closest('button'); if (b) { fi = +b.dataset.i; draw(); } };
+$('seg').onclick = (e) => { const b = e.target.closest('button'); if (b) { vi = +b.dataset.v; draw(); } };
+const hold = (on) => $('view').classList.toggle('hold', on);
+$('view').addEventListener('pointerdown', () => hold(true));
+addEventListener('pointerup', () => hold(false));
+addEventListener('keydown', (e) => {
+  if (e.key === ' ') { e.preventDefault(); hold(true); }
+  if (e.key === 'ArrowRight') { fi = (fi + 1) % FRAMES.length; draw(); }
+  if (e.key === 'ArrowLeft') { fi = (fi + FRAMES.length - 1) % FRAMES.length; draw(); }
+  if (e.key >= '1' && e.key <= '5') { vi = +e.key - 1; draw(); }
+});
+addEventListener('keyup', (e) => { if (e.key === ' ') hold(false); });
+draw();
+</script></body></html>

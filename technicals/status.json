@@ -1,0 +1,197 @@
+{
+  "updated": "2026-12-06T13:07:00-05:00",
+  "next": "Wait for Apple's developer support on case 103034821105, and reply in that case, not a new one.",
+  "path": [
+    {
+      "step": "Choose the App Store name",
+      "who": "Noah",
+      "status": "done",
+      "note": "Flecker: Analog Film Camera"
+    },
+    {
+      "step": "Join the Apple Developer Program",
+      "who": "Noah",
+      "status": "now",
+      "note": "Passport turned down by the app on December 5; support case 103034821105 open"
+    },
+    {
+      "step": "Apple clears the enrollment",
+      "who": "Apple",
+      "status": "next",
+      "note": "About 48 hours, sometimes longer"
+    },
+    {
+      "step": "Paid Apps agreement, W-9 and bank",
+      "who": "Noah",
+      "status": "next",
+      "note": "In App Store Connect, the same day"
+    },
+    {
+      "step": "Small Business Program",
+      "who": "Noah",
+      "status": "next",
+      "note": "15% instead of 30%"
+    },
+    {
+      "step": "App Store record and bundle ID",
+      "who": "Together",
+      "status": "next",
+      "note": "Reserves the name"
+    },
+    {
+      "step": "Build the store app",
+      "who": "Claude",
+      "status": "now",
+      "note": "The chosen pieces are built and on Noah's phone (Internal). Purchases, settings and the weekly page icon join once chosen."
+    },
+    {
+      "step": "Set up the two purchases",
+      "who": "Together",
+      "status": "next",
+      "note": "$1.99 each; their words wait on two answers: a third roll, and which roll develops early"
+    },
+    {
+      "step": "First TestFlight build",
+      "who": "Claude",
+      "status": "next",
+      "note": ""
+    },
+    {
+      "step": "Website, privacy policy and support link",
+      "who": "Together",
+      "status": "next",
+      "note": "Needs a domain"
+    },
+    {
+      "step": "Store page, privacy label, age rating, review notes",
+      "who": "Together",
+      "status": "next",
+      "note": ""
+    },
+    {
+      "step": "Submit for review",
+      "who": "Together",
+      "status": "next",
+      "note": "About December 18"
+    },
+    {
+      "step": "Approved, and the pre-order opens",
+      "who": "Apple",
+      "status": "next",
+      "note": "Release date 2 to 180 days out; the marketing engine starts"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Store name",
+      "value": "Flecker: Analog Film Camera",
+      "state": "set"
+    },
+    {
+      "label": "Subtitle",
+      "value": "Two rolls a week, ready Monday",
+      "state": "set"
+    },
+    {
+      "label": "Bundle ID",
+      "value": "com.noaoh.flecker",
+      "state": "set"
+    },
+    {
+      "label": "Account",
+      "value": "Individual, US-based, W-9",
+      "state": "set"
+    },
+    {
+      "label": "Rolls",
+      "value": "Two of 12 a week, both develop Monday at 8 am",
+      "state": "set"
+    },
+    {
+      "label": "Purchases",
+      "value": "Two consumables, $1.99 each",
+      "state": "set"
+    },
+    {
+      "label": "Weekly page",
+      "value": "Free to enter; 1 to 3 photos per person a week, from any roll",
+      "state": "set"
+    },
+    {
+      "label": "Submit by",
+      "value": "About December 18",
+      "state": "set"
+    },
+    {
+      "label": "Domain",
+      "value": "Not bought",
+      "state": "open"
+    },
+    {
+      "label": "Trademark",
+      "value": "US clear; UK and EU not searched",
+      "state": "open"
+    },
+    {
+      "label": "Store app",
+      "value": "Chosen pieces built, iOS 26 and later, on Noah's phone",
+      "state": "set"
+    },
+    {
+      "label": "App icon",
+      "value": "The tree, Brand v18 C, in the store app",
+      "state": "set"
+    }
+  ],
+  "agents": [
+    {
+      "name": "Review check",
+      "file": ".claude/agents/technicals-review.md",
+      "what": "Checks Flecker against Apple's review rules and upload requirements.",
+      "schedule": "Every day at 9 am, skips when nothing changed",
+      "state": "/files/docs/review/state.json",
+      "report": "/files/design/launch/doc.html?f=docs/07-review-check.md",
+      "live": true
+    },
+    {
+      "name": "Numbers",
+      "file": "",
+      "what": "Pulls downloads, pre-orders and purchases from App Store Connect each day.",
+      "schedule": "Once Flecker is on the store",
+      "live": false
+    }
+  ],
+  "numbers": {
+    "live": false,
+    "note": "Starts once Flecker is on the store",
+    "items": [
+      "Pre-orders",
+      "Downloads",
+      "Proceeds",
+      "Active devices",
+      "Retention"
+    ]
+  },
+  "links": [
+    {
+      "label": "Where things stand",
+      "href": "/files/design/launch/doc.html?f=docs/06-technicals.md"
+    },
+    {
+      "label": "Review check",
+      "href": "/files/design/launch/doc.html?f=docs/07-review-check.md"
+    },
+    {
+      "label": "Launch plan",
+      "href": "/files/design/launch/doc.html?f=docs/04-launch.md"
+    },
+    {
+      "label": "To-do list",
+      "href": "/files/design/launch/doc.html?f=docs/05-launch-todo.md"
+    },
+    {
+      "label": "Privacy policy",
+      "href": "/files/design/launch/doc.html?f=docs/privacy-policy.md"
+    }
+  ]
+}

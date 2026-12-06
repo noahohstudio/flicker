@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paper and ink workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Workshop for atom 2, paper and ink. Dec 3 2026. EB Garamond, upright only; few abbreviations (Noah, Dec 3). */
+  :root { --bg: #0b0b0b; --line: #222; --dim: #77756f; --mid: #a6a49d; --text: #ecebe6; --s: 1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font: 12px/1.45 -apple-system, 'Helvetica Neue', Helvetica, sans-serif; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 24px; background: rgba(11, 11, 11, 0.94); border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 12px; font-weight: 500; margin-right: auto; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .seg { display: inline-flex; border: 1px solid #333; border-radius: 3px; overflow: hidden; }
+  .seg button { background: none; border: 0; padding: 4px 10px; color: var(--mid); cursor: pointer; }
+  .seg button + button { border-left: 1px solid #333; }
+  .seg button[aria-pressed="true"] { background: var(--text); color: #000; }
+  .ctl { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); }
+  .ctl input[type="range"] { width: 90px; accent-color: var(--text); }
+
+  .intro { padding: 26px 24px 22px; max-width: 780px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .intro b { color: var(--text); font-weight: 500; }
+
+  .opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .opt { background: var(--bg); padding: 22px 20px 26px; min-width: 0; }
+  .opts.one { grid-template-columns: 1fr; }
+  .opts.one .opt { display: none; }
+  .opts.one .opt.on { display: block; padding: 26px 24px 30px; --s: 1.2; }
+  .opts.one .opt.on .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .opts.one .opt.on .card { margin-top: 0; }
+
+  .head { display: flex; align-items: baseline; gap: 12px; }
+  .head .letter { font-family: 'EB Garamond', serif; font-size: 34px; line-height: 1; }
+  .head .name { font-size: 13px; }
+  .swatch { display: inline-flex; gap: 4px; margin-left: auto; }
+  .swatch i { width: 14px; height: 14px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px #333; }
+  .why { margin-top: 8px; color: var(--dim); line-height: 1.5; min-height: 54px; max-width: 440px; }
+  .opt.chosen .head .name::after { content: ' · chosen'; color: #d9c58a; }
+
+  .label { color: var(--dim); margin: 0 0 6px; font-size: 11px; letter-spacing: 0.02em; }
+  .card { margin-top: 18px; }
+  .sheet { font-family: 'EB Garamond', serif; font-feature-settings: 'lnum' 1; background: var(--g); color: var(--i); border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px #262626; }
+  .sheet .d { color: var(--dm); }
+  .t { font-size: calc(var(--px) * var(--s)); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+
+  .cam { background: var(--cg); color: var(--ci); padding: 22px 18px 18px; }
+  .cam .d { color: var(--cd); }
+  .cam img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cam .cap { margin-top: 14px; }
+  .cam .sub { margin-top: 4px; }
+  .cam .nav { margin-top: 22px; }
+
+  .lib { padding: 18px 16px 14px; }
+  .lib .h { margin-bottom: 12px; }
+  .lib .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
+  .lib img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .lib figcaption { margin-top: 5px; line-height: 1.2; }
+
+  .one-photo { padding: 26px 26px 22px; }
+  .one-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .one-photo .lab { margin-top: 16px; }
+  .one-photo .lab div + div { margin-top: 2px; }
+
+  .note { padding: 16px 18px; }
+  .note .h { margin-top: 6px; }
+  .note .m { margin-top: 2px; line-height: 1.35; }
+
+  .choose { margin-top: 20px; }
+  .choose > button, .form button { background: none; border: 1px solid #3a3a3a; border-radius: 3px; padding: 6px 12px; color: var(--text); cursor: pointer; }
+  .choose > button:hover, .form button:hover { border-color: var(--text); }
+  .choose > button:disabled { opacity: 0.4; cursor: default; }
+  .form { display: none; margin-top: 10px; }
+  .form.open { display: block; }
+  .form textarea { width: 100%; min-height: 64px; resize: vertical; background: #141414; border: 1px solid #333; border-radius: 3px; padding: 8px; color: var(--text); font: inherit; }
+  .form .acts { display: flex; gap: 8px; margin-top: 8px; }
+  .form .acts .go { background: var(--text); color: #000; border-color: var(--text); }
+  .said { margin-top: 10px; color: var(--mid); }
+
+  .refs { padding: 34px 24px 60px; }
+  .refs h2 { font-size: 13px; font-weight: 500; }
+  .refs .sub { margin-top: 6px; color: var(--dim); max-width: 780px; line-height: 1.55; }
+  .refs h3 { margin: 28px 0 12px; font-size: 11px; font-weight: 400; color: var(--dim); letter-spacing: 0.02em; }
+  .rgrid { columns: 5 200px; column-gap: 14px; }
+  .rgrid a { display: block; break-inside: avoid; margin-bottom: 16px; text-decoration: none; }
+  .rgrid img { display: block; width: 100%; background: #161616; min-height: 60px; }
+  .rgrid span { display: block; margin-top: 6px; color: var(--mid); line-height: 1.35; }
+
+  @media (max-width: 1100px) {
+    .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .opts.one .opt.on .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .opts, .opts.one .opt.on .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Flicker <span>· atom 2 ·</span> Paper and ink</h1>
+  <div class="seg" id="view" role="group" aria-label="View">
+    <button data-v="all">All four</button><button data-v="a">A</button><button data-v="b">B</button><button data-v="c">C</button><button data-v="d">D</button>
+  </div>
+  <label class="ctl">Size <input type="range" id="size" min="0.8" max="1.5" step="0.05" value="1"></label>
+</header>
+
+<p class="intro">The ground Flicker sits on, and the colour of its words. Everything is set in EB Garamond, your choice for atom 1. Each option is shown in four places: the camera, the library, one developed photo with its label, and the Monday note. <b>Pick the one that is Flicker.</b> Keys: 1–4 for one option, 0 for all four.</p>
+
+<main class="opts" id="opts"></main>
+
+<section class="refs">
+  <h2>References · Are.na</h2>
+  <p class="sub">From your <a href="https://www.are.na/noah-oh-lzrmzfw11lq/flicker-w8ll44zftxw" target="_blank" rel="noopener"><b>flicker</b></a> channel, sorted by the ground they sit on.</p>
+  <h3>Paper</h3><div class="rgrid" id="r-paper"></div>
+  <h3>Gallery white</h3><div class="rgrid" id="r-white"></div>
+  <h3>Ink</h3><div class="rgrid" id="r-ink"></div>
+</section>
+
+<script>
+  const OPTS = [
+    { key: 'a', v: 'v1a', letter: 'A', name: 'Paper', g: '#f4f1ea', i: '#1a1a18', dm: '#86827a', cg: '#f4f1ea', ci: '#1a1a18', cd: '#86827a',
+      why: 'A photobook page. Warm off-white everywhere, the camera too: you frame the scene on paper, like a print on a page.' },
+    { key: 'b', v: 'v1b', letter: 'B', name: 'Ink', g: '#0e0e0e', i: '#f2f0eb', dm: '#807e78', cg: '#000000', ci: '#f2f0eb', cd: '#8d8b85',
+      why: 'The darkroom. Near-black everywhere, so the photos are the only light. Quiet at night, and the words step back.' },
+    { key: 'c', v: 'v1c', letter: 'C', name: 'Paper, dark camera', g: '#f4f1ea', i: '#1a1a18', dm: '#86827a', cg: '#000000', ci: '#f2f0eb', cd: '#8d8b85',
+      why: 'Paper for the library, the lab and Monday. The camera goes dark, like looking through a lens. This is how A · Gallery worked.' },
+    { key: 'd', v: 'v1d', letter: 'D', name: 'Gallery white', g: '#fafaf7', i: '#202020', dm: '#8c8c88', cg: '#fafaf7', ci: '#202020', cd: '#8c8c88',
+      why: 'A gallery wall. A cooler, brighter white and a soft black, so nothing tints the colour of the photos.' },
+  ];
+  const PIECE = 'sc-mx7pxpui-hk9w';
+  const P = '../../photos/', CAM = '../../explore/camera/img/vf-day.jpg';
+  const LIB = [['ref02', 1, 'Tuesday'], ['ref03', 2, 'Tuesday'], ['ref04', 3, 'Wednesday'], ['ref06', 4, 'Thursday'], ['ref08', 5, 'Thursday'], ['ref09', 6, 'Saturday']];
+
+  function opt(O) {
+    return `<section class="opt" data-key="${O.key}" style="--g:${O.g};--i:${O.i};--dm:${O.dm};--cg:${O.cg};--ci:${O.ci};--cd:${O.cd}">
+      <div class="head"><span class="letter">${O.letter}</span><span class="name">${O.name}</span><span class="swatch"><i style="background:${O.g}"></i><i style="background:${O.i}"></i>${O.cg !== O.g ? `<i style="background:${O.cg}"></i>` : ''}</span></div>
+      <p class="why">${O.why}</p>
+      <div class="cards">
+        <div class="card"><p class="label">Camera</p>
+          <div class="sheet cam">
+            <img src="${CAM}" alt="">
+            <div class="cap row"><span class="t" style="--px:20px">6 · Day</span><span class="t d" style="--px:13px">7 of 12</span></div>
+            <div class="sub t d" style="--px:13px">Seven frames left. Develops Monday.</div>
+            <div class="nav row"><span class="t" style="--px:13px">Library</span><span class="t" style="--px:13px">Lab</span></div>
+          </div></div>
+        <div class="card"><p class="label">Library</p>
+          <div class="sheet lib">
+            <div class="h row"><span class="t" style="--px:17px">This week</span><span class="t d" style="--px:12px">Day</span></div>
+            <div class="grid3">${LIB.map(([img, n, d]) => `<figure><img src="${P}${img}.jpg" alt=""><figcaption class="row"><span class="t" style="--px:11px">${n}</span><span class="t d" style="--px:11px">${d}</span></figcaption></figure>`).join('')}</div>
+          </div></div>
+        <div class="card"><p class="label">One photo</p>
+          <div class="sheet one-photo">
+            <img src="${P}ref08.jpg" alt="">
+            <div class="lab">
+              <div class="t" style="--px:17px">Frame 5</div>
+              <div class="t" style="--px:12px">Thursday 3 December</div>
+              <div class="t d" style="--px:12px">Day · 1/60</div>
+            </div>
+          </div></div>
+        <div class="card"><p class="label">Monday, 8 am</p>
+          <div class="sheet note">
+            <div class="row"><span class="t d" style="--px:11px">Flicker</span><span class="t d" style="--px:11px">8:00</span></div>
+            <div class="h t" style="--px:15px">Lab Day</div>
+            <div class="m t" style="--px:13px">Your roll is in. Twelve frames, developed in Day.</div>
+          </div></div>
+      </div>
+      <div class="choose">
+        <button class="open">Choose ${O.letter}</button>
+        <div class="form">
+          <textarea placeholder="Why, in your words (optional). It goes on the desk as the decision."></textarea>
+          <div class="acts"><button class="go">Log ${O.letter} · ${O.name} on the desk</button><button class="cancel">Cancel</button></div>
+        </div>
+        <p class="said" hidden></p>
+      </div>
+    </section>`;
+  }
+  const opts = document.getElementById('opts');
+  opts.innerHTML = OPTS.map(opt).join('');
+
+  const store = { get(k, d) { try { return localStorage.getItem('pw.' + k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('pw.' + k, v); } catch (e) {} } };
+  function setView(v) {
+    opts.classList.toggle('one', v !== 'all');
+    opts.querySelectorAll('.opt').forEach((el) => el.classList.toggle('on', el.dataset.key === v));
+    document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+    store.set('view', v);
+  }
+  document.getElementById('view').onclick = (e) => e.target.dataset.v && setView(e.target.dataset.v);
+  const size = document.getElementById('size');
+  size.oninput = () => { document.documentElement.style.setProperty('--s', size.value); store.set('size', size.value); };
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    const k = { 0: 'all', 1: 'a', 2: 'b', 3: 'c', 4: 'd' }[e.key];
+    if (k) setView(k);
+  });
+
+  // choosing: the desk's own choice, a decision in Noah's words; the others go to the archive
+  function markChosen(i, when) {
+    const el = opts.querySelectorAll('.opt')[i];
+    el.classList.add('chosen');
+    opts.querySelectorAll('.choose > button').forEach((b) => (b.disabled = true));
+    const said = el.querySelector('.said'); said.hidden = false;
+    said.textContent = 'Chosen' + (when ? ` on ${new Date(when).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}.` : '. It is on the desk as a decision.');
+  }
+  opts.querySelectorAll('.opt').forEach((el, i) => {
+    const O = OPTS[i], form = el.querySelector('.form'), said = el.querySelector('.said');
+    el.querySelector('.open').onclick = () => form.classList.toggle('open');
+    el.querySelector('.cancel').onclick = () => form.classList.remove('open');
+    el.querySelector('.go').onclick = async () => {
+      const why = el.querySelector('textarea').value.trim();
+      try {
+        const r = await fetch('/api/desk', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ collection: 'screens', id: PIECE, patch: { choose: O.v, why } }) });
+        if (!r.ok) throw new Error(await r.text());
+        form.classList.remove('open'); markChosen(i);
+      } catch (err) {
+        said.hidden = false; said.textContent = `Couldn't reach the desk. Tell Claude: ${O.letter}, ${O.name}.`;
+      }
+    };
+  });
+  fetch('/api/desk').then((r) => r.json()).then((d) => {
+    const sc = d.screens.find((x) => x.id === PIECE), v = sc && sc.versions.find((x) => x.status === 'Chosen');
+    const i = v ? OPTS.findIndex((O) => O.v === v.id) : -1;
+    if (i >= 0) markChosen(i, v.chosen);
+  }).catch(() => {});
+
+  // references from the flicker channel: [block id, image key, what it is, ground]
+  const REFS = [
+    [52872043, '52872043/original_fd49bb5252e4a123845203f7ec823c5b.jpg', 'A Common Purpose', 'paper'],
+    [25722787, '25722787/original_24bd3f1358ba5407d8dfc93a5ed54163.jpg', 'Visionnaire 22, Mario Testino, 1997', 'paper'],
+    [48683180, '48683180/original_968605a25312a867f8a225152adcc846.jpeg', 'Small photograph, wide margin', 'paper'],
+    [26206089, '26206089/original_4773ba68ab43e75520240207-2-ov2sb2.png', 'Catalogue 20', 'paper'],
+    [51796922, '51796922/original_d42be4673f437cc92f5507e2611d310e.jpg', 'Atelier artists exhibition', 'paper'],
+    [14590829, '14590829/original_dec0d0be2d0482ebe3bafa276e63bf57.jpg', 'Modern Couples, Barbican', 'white'],
+    [26307478, '26307478/original_36cabf5eaa00fbd164635c0855e32c4b.jpg', 'Home Crosses Borders', 'white'],
+    [36368792, '36368792/original_1e5d2b5e16c98b8d0b0184c5d2567df1.jpg', 'Pia-Paulina Guilmoth, Flowers Drink the River', 'white'],
+    [11311746, '11311746/original_72f8c152fb3ff6ce20210324-4-19qy20b.jpg', 'When Fact Is Fiction', 'white'],
+    [52984382, '52984382/original_2d4802d7b4c4f47d8263ba09172f6756.webp', 'Tyler Mitchell identity', 'ink'],
+    [52756946, '52756946/original_8684dcda3e2f412273ddc267c65673c4.jpg', 'ÇA VA, Eva: photobook spread', 'ink'],
+  ];
+  const img = (key) => 'https://images.are.na/' + btoa(JSON.stringify({ bucket: 'arena_images', key, edits: { resize: { width: 600, height: 600, fit: 'inside', withoutEnlargement: true }, webp: { quality: 75 }, jpeg: { quality: 75 }, rotate: null } }));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  for (const g of ['paper', 'white', 'ink']) {
+    document.getElementById('r-' + g).innerHTML = REFS.filter((r) => r[3] === g).map(([id, key, what]) =>
+      `<a href="https://www.are.na/block/${id}" target="_blank" rel="noopener"><img src="${img(key)}" alt="" loading="lazy"><span>${esc(what)}</span></a>`).join('');
+  }
+
+  const q = new URLSearchParams(location.search).get('v');
+  setView(q && OPTS.some((O) => O.key === q) ? q : store.get('view', 'all'));
+  size.value = store.get('size', '1'); size.oninput();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "lastFullCheck": "2026-12-06",
+  "lastFullCheckAt": "2026-12-06T13:40:00-0500",
+  "guidelinesLastUpdated": "2026-10-16",
+  "uploadRequirement": "Xcode 26 or later with the iOS 26 SDK (since April 28, 2026); target iOS 13 or later (since September 9, 2026)",
+  "installedXcode": "Xcode 27.2 (27B52), iOS 27.2 SDK",
+  "checkedTarget": "app/Flicker.xcodeproj (store app, display name Flecker)",
+  "deskRev": 1796173813437,
+  "newestModified": {
+    "all": "2026-12-06T13:36:15-0500",
+    "allEpoch": 1796582175,
+    "file": "docs/06-technicals.md",
+    "byArea": {
+      "app": "2026-12-06T13:05:22-0500 app/Flicker/Assets.xcassets/AppIcon.appiconset/flecker-icon-1024.png",
+      "engine/Sources": "2026-12-06T00:41:18-0500 engine/Sources/FlickerRoll/Roll.swift",
+      "design/ui": "2026-12-05T20:50:32-0500 design/ui/send.html",
+      "design/workshops/store": "2026-12-05T18:57:43-0500 design/workshops/store/index.html",
+      "docs": "2026-12-06T13:36:15-0500 docs/06-technicals.md",
+      "marketing/facts.md": "2026-12-05T19:27:55-0500",
+      "marketing/brand.md": "2026-12-05T19:27:55-0500"
+    },
+    "ignored": "app/build, app/build-flecker, app/build-sim, xcuserdata, .DS_Store, docs/review/, docs/07-review-check.md",
+    "note": "docs/06-technicals.md, docs/privacy-policy.md and docs/weekly-page-rules.md were edited at 1:33 to 1:36 pm, while this check ran, and were read in their new state."
+  },
+  "counts": {
+    "pass": 23,
+    "fail": 0,
+    "notYet": 17,
+    "unknown": 5
+  },
+  "fails": [],
+  "reviewCheckDeskPiece": "sc-mx9tpyji-e91s"
+}

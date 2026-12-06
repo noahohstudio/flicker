@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera · Flicker A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { background: var(--night); }
+  .cam { position: relative; width: 402px; height: 874px; overflow: hidden; background: var(--night); color: var(--on-night); }
+
+  /* the viewfinder: the plain scene, edge to edge, in the 2:3 of a film frame */
+  .vf { position: absolute; left: 0; top: 0; width: 402px; height: 603px; overflow: hidden; background: #000; }
+  .vf img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+            filter: saturate(0.82) contrast(0.94) brightness(1.03); }   /* plain, not developed */
+  .vf::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 130px; pointer-events: none;
+               background: linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,0)); }
+  .vf .blink { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  .vf.fire .blink { animation: blink 0.32s ease-out; }
+  @keyframes blink { 0% { opacity: 1; } 35% { opacity: 1; } 100% { opacity: 0; } }
+
+  .set { position: absolute; top: 62px; right: var(--g); z-index: 4;
+         font-size: var(--t-sm); font-style: normal; color: #fff;
+         padding: 10px 0 10px 16px; opacity: var(--ui);
+         text-shadow: 0 0 10px rgba(0,0,0,.45), 0 0 2px rgba(0,0,0,.3); }
+
+  /* the band: the quiet strip where the controls are set */
+  .band { position: absolute; left: 0; right: 0; top: 603px; bottom: 0; padding: 22px var(--g) 34px; }
+  .info { display: flex; justify-content: space-between; align-items: flex-start; opacity: var(--ui); }
+  .info .r { text-align: right; }
+  .stock { font-family: var(--text); font-style: normal; font-size: var(--t-h3); line-height: 1.1; }
+  .count { font-family: var(--display); font-size: var(--t-h3); line-height: 1.1; font-variant-numeric: lining-nums; }
+  .count b { font-weight: 400; display: inline-block; min-width: 0.6em; text-align: right; }
+  .small { margin-top: 5px; font-size: var(--t-cap); color: rgba(236,235,230,.58); }
+
+  .ctl { position: absolute; left: var(--g); right: var(--g); bottom: 66px; height: 84px;
+         display: flex; align-items: center; justify-content: space-between; }
+  .ctl a { width: 84px; min-height: 48px; display: flex; align-items: center;
+           font-size: var(--t-sm); color: rgba(236,235,230,.66); opacity: var(--ui); }
+  .ctl a:last-child { justify-content: flex-end; }
+
+  .shutter { position: relative; width: 76px; height: 76px; border-radius: 50%;
+             border: 1.5px solid var(--on-night); opacity: var(--ui); }
+  .shutter span { position: absolute; inset: 6px; border-radius: 50%; background: var(--on-night);
+                  transition: transform 0.12s ease; }
+  .shutter:active span, .shutter.down span { transform: scale(0.9); }
+</style>
+</head>
+<body>
+<main class="cam">
+  <div class="vf" id="vf">
+    <img src="../photos/portrait__digi.jpg" alt="The viewfinder: a friend at home in the evening">
+    <div class="blink"></div>
+  </div>
+  <a class="set" href="settings.html">Settings</a>
+
+  <section class="band">
+    <div class="info">
+      <div>
+        <div class="stock">Day</div>
+        <div class="small">Develops Monday</div>
+      </div>
+      <div class="r">
+        <div class="count"><b id="left">7</b> of 12</div>
+        <div class="small" id="leftword">frames left</div>
+      </div>
+    </div>
+
+    <div class="ctl">
+      <a href="library.html">Library</a>
+      <button class="shutter" id="shutter" aria-label="Take a photo"><span></span></button>
+      <a href="lab.html">Lab</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Each press uses a frame. There is nothing to look at afterwards.
+  const vf = document.getElementById('vf'), left = document.getElementById('left'),
+        word = document.getElementById('leftword'), btn = document.getElementById('shutter');
+  let n = 7;
+  btn.addEventListener('click', () => {
+    if (n <= 0) return;
+    vf.classList.remove('fire'); void vf.offsetWidth; vf.classList.add('fire');
+    n -= 1; left.textContent = n;
+    word.textContent = n === 1 ? 'frame left' : 'frames left';
+    if (n === 0) setTimeout(() => location.href = 'full.html', 650);
+  });
+</script>
+</body>
+</html>

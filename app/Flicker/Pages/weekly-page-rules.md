@@ -1,0 +1,1 @@
+../../../docs/weekly-page-rules.md

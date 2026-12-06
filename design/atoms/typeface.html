@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Typeface</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Libre+Caslon+Text:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  /* Atom 1: the typeface. Dec 2 2026. Upright only: never italics (Noah, Dec 2). */
+  :root { --type-scale: 1; --ui: 0.85; --face: 'Libre Caslon Text'; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html { scrollbar-width: none; }
+  ::-webkit-scrollbar { display: none; }
+  body { width: 402px; height: 874px; overflow: hidden; font-family: var(--face), Georgia, serif; font-synthesis: none; -webkit-font-smoothing: antialiased; font-feature-settings: 'lnum' 1; }
+  .fs { font-size: calc(var(--px) * var(--type-scale)); }
+  section { padding: 0 28px; }
+  .paper { height: 500px; background: #f4f1ea; color: #1a1a18; padding-top: 72px; }
+  .ink { height: 374px; background: #0e0e0e; color: #f2f0eb; padding-top: 40px; }
+  .meta { color: #8a867d; letter-spacing: 0.01em; }
+  .ink .meta { color: #7a7873; }
+  .word { line-height: 1; margin-top: 18px; letter-spacing: -0.01em; }
+  .line { margin-top: 12px; line-height: 1.2; }
+  .body { margin-top: 18px; line-height: 1.5; color: #3a3935; max-width: 330px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .ui { margin-top: 30px; opacity: var(--ui); }
+  .small { margin-top: 10px; color: #5c5a55; opacity: var(--ui); }
+  .nums { margin-top: 10px; color: #5c5a55; letter-spacing: 0.02em; opacity: var(--ui); }
+  .ink .line { margin-top: 0; }
+  .ink .sub { margin-top: 8px; color: #a8a59e; line-height: 1.35; }
+  .ink .ui { margin-top: 36px; color: #a8a59e; }
+  .why { margin-top: 40px; color: #7a7873; line-height: 1.45; }
+</style>
+</head>
+<body>
+<script>
+  const FACES = {
+    caslon: { name: 'Libre Caslon Text', w: 400, why: 'The serif you saw in A · Gallery. Caslon, redrawn for reading on screens. Warm, a little old-fashioned.' },
+    newsreader: { name: 'Newsreader', w: 400, why: 'Drawn for reading on screens, with sizes tuned for small and large text. Calm, editorial, like a good magazine.' },
+    source: { name: 'Source Serif 4', w: 400, why: 'Adobe’s open serif. Sturdy at small sizes, so labels and numbers stay crisp on the camera.' },
+    garamond: { name: 'EB Garamond', w: 400, why: 'A revival of Garamond. The softest and most literary of the four; small text runs light.' },
+  };
+  const key = new URLSearchParams(location.search).get('f') || 'caslon';
+  const F = FACES[key] || FACES.caslon;
+  document.documentElement.style.setProperty('--face', `'${F.name}'`);
+  document.title = 'Typeface · ' + F.name;
+  document.body.insertAdjacentHTML('afterbegin', `
+    <section class="paper">
+      <div class="meta fs" style="--px:12px">${F.name}</div>
+      <div class="word fs" style="--px:48px">Flicker</div>
+      <div class="line fs" style="--px:23px">Take photos that matter.</div>
+      <p class="body fs" style="--px:15px">Twelve frames a week, one stock. Your photos arrive every Monday at 8 am.</p>
+      <div class="ui row fs" style="--px:18px"><span>7 of 12</span><span>Monday</span></div>
+      <div class="small fs" style="--px:13px">Frame 5 · Day · Tuesday 1 December</div>
+      <div class="nums fs" style="--px:13px">0 1 2 3 4 5 6 7 8 9 · 8:00 · 1/15 · 11:59 pm</div>
+    </section>
+    <section class="ink">
+      <div class="line fs" style="--px:22px">6 · Day</div>
+      <div class="sub fs" style="--px:15px">Seven frames left. Develops Monday.</div>
+      <div class="ui row fs" style="--px:14px"><span>Library</span><span>Lab</span></div>
+      <p class="why fs" style="--px:13px">${F.why}</p>
+    </section>`);
+</script>
+</body>
+</html>

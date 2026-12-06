@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Counter · Flecker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* Flecker · Counter v1 (Dec 6): the frames left and the roll dots, held still. Noah, Dec 6: "it seems as though the
+     indicators for how much film you have shift slightly, including the dots that represent the amount of rolls you
+     have - lets make sure those are locked down". Each tile is the live camera (camera.html?lock=a|b), its corner
+     shown twice as large. ?v=a held where they are at 12 · ?v=b under the last figure */
+  * { font-style: normal !important; }
+  body { width: auto; min-height: 100vh; padding: var(--s-5) var(--s-5) 64px; }
+  .top { max-width: 760px; }
+  .ways { display: flex; gap: var(--s-4); margin-bottom: var(--s-4); font-size: var(--t-small); }
+  .ways a { color: var(--ink-3); min-height: 32px; }
+  .ways a:hover { color: var(--ink-2); }
+  .ways a[aria-current] { color: var(--ink-1); }
+  h1 { font-size: var(--t-large); font-weight: 400; line-height: 1.15; }
+  .lead { margin-top: var(--s-3); color: var(--ink-2); }
+  .notes { margin-top: var(--s-4); font-size: var(--t-small); color: var(--ink-2); display: grid; gap: var(--s-2); }
+  .notes b { font-weight: 400; color: var(--ink-1); }
+  section { margin-top: 48px; }
+  h2 { font-size: var(--t-body); font-weight: 400; }
+  h2 span { color: var(--ink-3); margin-left: var(--s-2); font-size: var(--t-small); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-3); }
+  .k { font-size: var(--t-small); color: var(--ink-2); max-width: 228px; min-height: 22px; }
+  /* the camera's lower right corner, x 288 to 402 and y 704 to 776, at twice the size */
+  .tile { position: relative; width: 228px; height: 144px; margin-top: var(--s-2); overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule); background: #000; }
+  .tile iframe { position: absolute; left: 0; top: 0; width: 402px; height: 874px; border: 0; transform-origin: 0 0; transform: translate(-576px, -1408px) scale(2); pointer-events: none; }
+  .tile .g { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(214, 210, 203, 0.18); pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="top">
+  <nav class="ways" id="ways" aria-label="The two ways"></nav>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="notes">
+    <p><b>What moved.</b> The figures are all one width, so 12, 11 and 10 already sit still. The dots were centered under the number, so when 10 became 9 they jumped about 7 points to the right, and when a bought roll added a dot, all of them moved over to make room. The top row is the camera as it is now.</p>
+    <p><b>Held still.</b> In both, the number keeps its right edge, and the dots stay on the same two points from the first frame to the last, through the second roll, and when a roll is bought. The faint lines are where the dots sit at 12.</p>
+    <p>The store app has the same jump, so whichever you choose goes to Technicals to match.</p>
+  </div>
+</div>
+<div id="rows"></div>
+<script>
+  const V = ['a', 'b'].includes(new URLSearchParams(location.search).get('v')) ? new URLSearchParams(location.search).get('v') : 'a';
+  const R = {
+    a: { title: 'Counter v1 · A, held where they are at 12', lead: 'The dots stay where they sit under 12 now, whatever the number. A single figure keeps to the right, so the dots sit a little left of it. A bought roll’s dot is added on the right.' },
+    b: { title: 'Counter v1 · B, under the last figure', lead: 'The dots line up with the number’s right edge, under its last figure, so they sit under 9 as well as under 12. A bought roll’s dot is added on the left, so the first roll’s dot is the one on the right.' },
+  }[V];
+  document.getElementById('title').textContent = R.title;
+  document.getElementById('lead').textContent = R.lead;
+  document.title = R.title + ' · Flecker';
+  document.getElementById('ways').innerHTML = [['a', 'A, held where they are at 12'], ['b', 'B, under the last figure']]
+    .map(([k, t]) => `<a href="?v=${k}"${k === V ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+
+  const steps = [['12 frames, the first roll', 'left=12'], ['10', 'left=10'], ['9', 'left=9'], ['1', 'left=1'], ['The second roll, 7 left', 'roll=2&left=7'], ['A roll bought, three dots', 'left=12&extra=1']];
+  const row = (name, note, lock) => `<section><h2>${name}<span>${note}</span></h2><div class="row">${steps.map(([k, q]) =>
+    `<div><p class="k">${k}</p><div class="tile" data-lock="${lock}"><iframe src="camera.html?${lock ? 'lock=' + lock + '&' : ''}${q}" title="${name}, ${k}" scrolling="no" tabindex="-1"></iframe></div></div>`).join('')}</div></section>`;
+  document.getElementById('rows').innerHTML = row('Now', 'the camera as it is', '') + row(V === 'a' ? 'A, held where they are at 12' : 'B, under the last figure', 'locked', V);
+
+  // a faint line through each dot as it sits at 12, drawn across every tile of its row
+  const frames = [...document.querySelectorAll('.tile iframe')];
+  Promise.all(frames.map((f) => new Promise((r) => f.addEventListener('load', () => setTimeout(r, 300), { once: true })))).then(() => {
+    document.querySelectorAll('section').forEach((sec) => {
+      const tiles = [...sec.querySelectorAll('.tile')];
+      const xs = [...tiles[0].querySelector('iframe').contentDocument.querySelectorAll('#count .dots i')].map((i) => { const b = i.getBoundingClientRect(); return (b.left + b.width / 2 - 288) * 2; });
+      tiles.forEach((t) => xs.forEach((x) => t.insertAdjacentHTML('beforeend', `<i class="g" style="left:${x.toFixed(1)}px"></i>`)));
+    });
+  });
+</script>
+</body>
+</html>

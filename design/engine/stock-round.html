@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=1440"><title>Stock round, Dec 2</title>
+<style>
+:root{--paper:#1D1D1F;--ink:#F5F5F7;--ink2:#A1A1A6;--ink3:#86868B;--rule:#38383A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font:300 15px/1.5 -apple-system,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-style:normal}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+main{width:1440px;padding:72px 80px 96px}
+.kicker{color:var(--ink3);font-size:15px;margin-bottom:10px}
+h1{font-weight:300;font-size:44px;letter-spacing:-.02em;line-height:1.1}
+.lede{color:var(--ink2);font-size:18px;max-width:860px;margin-top:16px}
+.small{font-size:15px;color:var(--ink3);margin-top:10px;max-width:860px}
+.frames{display:flex;gap:8px;margin-top:40px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.frames button{all:unset;cursor:pointer;width:160px}
+.frames img{width:160px;height:120px;object-fit:cover;display:block;opacity:.55}
+.frames span{display:block;font-size:12px;color:var(--ink3);margin-top:6px}
+.frames button.on img{opacity:1;outline:1px solid var(--ink);outline-offset:2px}
+.frames button.on span{color:var(--ink)}
+.bar{display:flex;align-items:baseline;gap:20px;margin-top:28px}
+.bar .t{font-size:22px}
+.bar .g{color:var(--ink3)}
+.bar .sp{margin-left:auto}
+.seg{display:flex;border:1px solid var(--rule)}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;color:var(--ink2);font-size:13px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.view{margin-top:20px;position:relative;width:1200px;height:900px;background:#000;user-select:none}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view .ref{opacity:0}
+.view.hold .ref{opacity:1}
+.cap{display:flex;justify-content:space-between;width:1200px;margin-top:10px;font-size:13px;color:var(--ink3)}
+.notes{margin-top:64px;display:grid;grid-template-columns:320px 1fr;gap:32px 64px;border-top:1px solid var(--rule);padding-top:40px}
+.notes h2{font-weight:300;font-size:24px;line-height:1.2}
+.notes p{color:var(--ink2);max-width:740px}
+.notes p+p{margin-top:10px}
+.notes b{font-weight:300;color:var(--ink)}
+table{border-collapse:collapse;font-size:14px;color:var(--ink2)}
+td,th{padding:6px 28px 6px 0;text-align:left;font-weight:300;border-bottom:1px solid var(--rule)}
+th{color:var(--ink3);font-size:12px}
+td.now{color:var(--ink)}
+</style></head><body><main>
+<p class="kicker" id="kicker"></p>
+<h1 id="title"></h1>
+<p class="lede" id="lede"></p>
+<p class="small" id="hint"></p>
+<div class="frames" id="frames"></div>
+<div class="bar"><span class="t" id="ftitle"></span><span class="g" id="fsub"></span><span class="sp"></span><div class="seg" id="seg"></div></div>
+<div class="view" id="view"><img id="main" alt=""><img class="ref" id="ref" alt=""></div>
+<div class="cap"><span id="cap"></span><span id="holdcap"></span></div>
+<section class="notes" id="notes"></section>
+</main>
+<script>
+// One page for every option in the Dec 2 stock round: ?stock=digi&pick=a, or ?stock=highlights&pick=full.
+const q = new URLSearchParams(location.search);
+const LAB = '../../lab/v5/';
+const FRAMES = [
+  { stem: '0004-0031D1F8', n: 4, note: 'portrait, shot at 0' },
+  { stem: '0011-52B8DE4C', n: 11, note: 'people, shot at +1' },
+  { stem: '0012-4799EDA8', n: 12, note: 'people, shot at −1' },
+  { stem: '0001-CEDC2BFA', n: 1, note: 'shelves and ceiling lights' },
+];
+const HFRAMES = [
+  { stem: '0001-CEDC2BFA', n: 1, note: 'lights at 3.4× white' },
+  { stem: '0011-52B8DE4C', n: 11, note: 'walls at 3.9× white' },
+  { stem: '0004-0031D1F8', n: 4, note: 'portrait' },
+  { stem: '0005-72A47A22', n: 5, note: 'shelves, shot at −⅔' },
+];
+const ROUNDS = {
+  digi: { name: 'Color', v2: 'digi', why: 'Skin under warm light ran hot: on frame 4 your face measured hue 11° (red) at saturation 0.84. Blush renders the same skin at 17° and 0.68. Color’s curve also crushed blacks to 0, which turned shadowed skin and hair a deep red-brown.',
+    picks: {
+      a: { id: 'digi-3a', label: 'A · calm skin', lede: 'Skin hues are calmed by a quarter and turned 7° toward yellow. Every other colour keeps Color’s punch. Blacks lift a touch so shadowed skin stops going red-brown.',
+        rows: [['Skin colour', '×1', '×0.75 at the centre'], ['Skin hue turn', '0°', '+7° (toward yellow)'], ['Skin hues affected', 'none', '14° ± 32°'], ['Black point', '0', '0.012'], ['Shadow contrast', '1.00', '0.92']],
+        result: 'Frame 4, your face: hue 11° → 18°, saturation 0.84 → 0.74.' },
+      b: { id: 'digi-3b', label: 'B · rosy skin', lede: 'Skin calmed by a fifth and turned 5° toward pink: the rosy skin of an early-2000s CCD compact. The same black lift as A.',
+        rows: [['Skin colour', '×1', '×0.82 at the centre'], ['Skin hue turn', '0°', '−5° (toward pink)'], ['Skin hues affected', 'none', '14° ± 32°'], ['Black point', '0', '0.012'], ['Shadow contrast', '1.00', '0.92']],
+        result: 'Frame 4, your face: hue 11° → 7°, saturation 0.84 → 0.72.' },
+    } },
+  mono: { name: 'Mono', v2: 'mono', why: 'Mono read grey and milky: blacks never got deep and the glow didn’t show. The desk task was “deeper blacks, more glow”.',
+    picks: {
+      a: { id: 'mono-3a', label: 'A · deeper blacks', lede: 'Deeper blacks and more shadow contrast, the midpoint left where it was. Glow nearly doubles and gathers on the brightest things.',
+        rows: [['Black point', '0.025', '0.010'], ['Shadow contrast', '1.10', '1.30'], ['Glow', '0.17', '0.30'], ['Glow starts at', '0.58', '0.62'], ['Glow size', '0.020', '0.020']], result: '' },
+      b: { id: 'mono-3b', label: 'B · print and glow', lede: 'A richer print: near-true blacks, more contrast at both ends, brighter midtones, and a strong, slightly wider glow on bright walls and windows.',
+        rows: [['Black point', '0.025', '0.004'], ['Shadow contrast', '1.10', '1.45'], ['Highlight contrast', '0.70', '0.78'], ['Midpoint (stops)', '0.30', '0.18'], ['Glow', '0.17', '0.42'], ['Glow starts at', '0.58', '0.66'], ['Glow size', '0.020', '0.024']], result: '' },
+    } },
+  day: { name: 'Blush', v2: 'day', why: 'Under the library’s warm-white lights Blush reads beige. The open question from Dec 2: your phone tuning, or cleaner whites?',
+    picks: {
+      a: { id: 'day-3a', label: 'A · your tuning', lede: 'Your Blush tuning from the phone, Dec 2: darker and warmer, keeping a little less of the iPhone’s white balance.',
+        rows: [['Exposure', '+0.30', '−0.10'], ['Warmth', '0.22', '0.39'], ['Tint', '0.02', '0.05'], ['iPhone white balance kept', '55%', '50%']], result: '' },
+      b: { id: 'day-3b', label: 'B · cleaner whites', lede: 'Blush v2 with more of the iPhone’s white balance kept, so warm room light is mostly corrected. Blush’s own warmth stays.',
+        rows: [['iPhone white balance kept', '55%', '80%'], ['Warmth', '0.22', '0.22'], ['Exposure', '+0.30', '+0.30']], result: '' },
+    } },
+};
+const HIGHLIGHTS = {
+  clip: { label: 'A · clipped', lede: 'The RAW decode as it was until Dec 2. Core Image stopped it at white, so walls, ceiling and lights all flatten to one tone at 1.0. The film shoulder had nothing to roll off and light had nothing to spill from.' },
+  full: { label: 'B · full range', lede: 'The RAW keeps its highlights above white: up to about 2.3 stops on these frames. Midtones don’t move. Whites come out cleaner, bright walls get their texture back, and the glow and halation have real light to work with.' },
+};
+
+const stock = q.get('stock') || 'digi', pick = q.get('pick') || 'a';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+let frames, fi = 0, si = 0, src, ref, refName, segItems = [], title;
+
+if (stock === 'highlights') {
+  const h = HIGHLIGHTS[pick] || HIGHLIGHTS.full, other = pick === 'clip' ? 'full' : 'clip';
+  title = 'RAW highlights · ' + h.label;
+  $('kicker').textContent = 'Stock round, Dec 2 · the decode under every stock';
+  $('lede').textContent = h.lede;
+  $('hint').textContent = 'Pick a frame and a stock. Hold the photo (or press space) to see the other way.';
+  frames = HFRAMES;
+  segItems = [['day', 'Blush'], ['mono', 'Mono'], ['digi', 'Color']];
+  src = (f, s) => `${LAB}highlights/${pick}/${f.stem}__${s}.jpg`;
+  ref = (f, s) => `${LAB}highlights/${other}/${f.stem}__${s}.jpg`;
+  refName = HIGHLIGHTS[other].label;
+  $('notes').innerHTML = `<h2>What changed</h2><div><p><b>The decode now asks Core Image for its full range</b> (extended dynamic range 2). Measured on frame 1: the brightest 5% of the frame was stuck at 1.0; now it runs 1.2 to 3.4. Frame 11, shot at +1: walls at 3.9.</p><p><b>Midtones are the same.</b> Frame 1 in Blush: the middle of the frame measures 97 of 255 either way. Only the top 1% brightens, 204 → 212 (frame 11: 185 → 215).</p><p><b>It’s on in the engine now, and every stock option in this round uses it.</b> It isn’t on your phone yet. Flicker Lab gets it with the stocks you choose, so the grain test you’re shooting isn’t disturbed.</p></div><h2>Still faint</h2><div><p><b>Glow around small lights.</b> The sensor clips the ceiling lights at about 3.4× white, so the engine can’t tell they were really 50 or 100 times brighter than the walls. A next step could treat clipped lights as much brighter, for glow and halation only.</p></div>`;
+} else {
+  const r = ROUNDS[stock] || ROUNDS.digi, p = r.picks[pick] || r.picks.a;
+  title = `${r.name} · ${p.label}`;
+  $('kicker').textContent = `Stock round, Dec 2 · ${r.name} v3, option ${pick.toUpperCase()}`;
+  $('lede').textContent = p.lede;
+  $('hint').textContent = `Pick a frame. Hold the photo (or press space) to compare. Developed from the RAW with the full highlight range and the exposure model.`;
+  frames = FRAMES;
+  segItems = [['v2', `${r.name} v2`], ['iphone', 'iPhone']];
+  src = (f) => `${LAB}${stock}/${f.stem}__${p.id}.jpg`;
+  ref = (f, s) => s === 'iphone' ? `${LAB}apple/${f.stem}.jpg` : `${LAB}${stock}/${f.stem}__${r.v2}.jpg`;
+  const rows = p.rows.map(([k, a, b]) => `<tr><td>${esc(k)}</td><td>${esc(a)}</td><td class="now">${esc(b)}</td></tr>`).join('');
+  $('notes').innerHTML = `<h2>Why</h2><div><p>${esc(r.why)}</p></div><h2>What changes</h2><div><table><tr><th></th><th>v2</th><th>${esc(p.label)}</th></tr>${rows}</table>${p.result ? `<p style="margin-top:14px">${esc(p.result)}</p>` : ''}</div><h2>Choosing</h2><div><p>Approve the option you want on the desk. It becomes ${esc(r.name)} v3 in the engine and on the phone. Nothing changes until you choose.</p></div>`;
+}
+document.title = title;
+$('title').textContent = title;
+$('frames').innerHTML = frames.map((f, i) => `<button data-i="${i}"><img src="${src(f, segItems[0][0])}" alt=""><span>Frame ${f.n} · ${esc(f.note)}</span></button>`).join('');
+$('seg').innerHTML = segItems.map(([v, l], i) => `<button data-i="${i}">${esc(l)}</button>`).join('');
+function draw() {
+  const f = frames[fi], s = segItems[si][0];
+  $('main').src = src(f, s);
+  $('ref').src = ref(f, s);
+  $('ftitle').textContent = `Frame ${f.n}`;
+  $('fsub').textContent = f.note;
+  $('cap').textContent = title + (stock === 'highlights' ? ` · ${segItems[si][1]}` : '');
+  $('holdcap').textContent = 'Hold to see ' + (stock === 'highlights' ? refName : segItems[si][1]);
+  document.querySelectorAll('#frames button').forEach((b, i) => b.classList.toggle('on', i === fi));
+  document.querySelectorAll('#seg button').forEach((b, i) => b.classList.toggle('on', i === si));
+}
+$('frames').onclick = (e) => { const b = e.target.closest('button'); if (b) { fi = +b.dataset.i; draw(); } };
+$('seg').onclick = (e) => { const b = e.target.closest('button'); if (b) { si = +b.dataset.i; draw(); } };
+const hold = (on) => $('view').classList.toggle('hold', on);
+$('view').addEventListener('pointerdown', () => hold(true));
+addEventListener('pointerup', () => hold(false));
+addEventListener('keydown', (e) => {
+  if (e.key === ' ') { e.preventDefault(); hold(true); }
+  if (e.key === 'ArrowRight') { fi = (fi + 1) % frames.length; draw(); }
+  if (e.key === 'ArrowLeft') { fi = (fi + frames.length - 1) % frames.length; draw(); }
+});
+addEventListener('keyup', (e) => { if (e.key === ' ') hold(false); });
+draw();
+</script></body></html>

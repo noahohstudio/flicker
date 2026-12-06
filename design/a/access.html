@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera access · Flicker A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* a plate with its caption set beside it, the way a monograph does it */
+  .side { display: grid; grid-template-columns: 192px 1fr; gap: 18px; align-items: end;
+          margin: auto var(--m) 0; }
+  .side img { width: 192px; height: 256px; object-fit: cover; object-position: 50% 30%;
+              border-radius: var(--corner); filter: saturate(0.82) contrast(0.94) brightness(1.03); }
+  .side figcaption { display: block; margin: 0 0 2px; color: var(--ink-2); max-width: 15ch; }
+  .text { margin-top: 44px; }
+  .text .body { margin-top: 16px; max-width: 33ch; }
+  .btn { margin-top: 52px; margin-bottom: 26px; }
+</style>
+</head>
+<body>
+<main class="pg bare">
+  <div class="sb" aria-hidden="true"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.3 10.3 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.7.5 3.6 1.4L12.8 6A6.9 6.9 0 0 0 8 4c-1.9 0-3.6.8-4.8 2l1.2 1.1c.9-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.7 0-1.3.3-1.8.7L8 11.5l1.8-1.8c-.5-.4-1.1-.7-1.8-.7Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.4"/><path d="M25 4.4v4.2c.8-.3 1.4-1.1 1.4-2.1S25.8 4.7 25 4.4Z" opacity=".45"/></svg></span></div>
+
+  <figure class="side">
+    <img src="../photos/portrait__digi.jpg" alt="The plain scene in the viewfinder: a friend at home">
+    <figcaption class="cap">The viewfinder shows the scene as it is. The stock appears on Monday.</figcaption>
+  </figure>
+
+  <div class="wrap text">
+    <h1 class="h1">Flicker needs your camera.</h1>
+    <p class="body">It’s how you shoot your roll. Flicker uses the rear camera, and only while the app is open. Your iPhone will ask you next.</p>
+  </div>
+
+  <a class="btn" href="load.html">Allow camera</a>
+</main>
+</body>
+</html>

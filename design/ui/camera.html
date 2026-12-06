@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera · Flicker round 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* Flicker · UI round 3: the camera, built from the library (Noah, Dec 3: "A simple photo view that rings slightly
+     of an analog camera, but doesn't differ too far from a traditional camera app. Lets have this be defined by how
+     the library looks"). B · Darkroom's camera, with the library's type, ground and week.
+     ?v=a  words: the roll along the frame's edge, Library as a word
+     ?v=b  last roll: a small print of last week's roll at the bottom left, as in the Camera app, and a frame counter
+     ?v=c  the week: the library's line for this week under the frame
+     v4, from Noah's note on v3 · B (Dec 3): "is this for rolls? Lets move this to the bottom. Lets also make sure for
+     now, you can only do one roll per week. You can swap between them when you begin shooting". The film moves to the
+     bottom and can change until the first frame, then stays until Monday. ?s=start (12 left, the default) or ?s=during.
+     ?v=g  the three films in a row under the shutter, as the Camera app shows its modes
+     ?v=h  the film as one word under the shutter; a sheet with the three films
+     v5, from Noah's note on v4 · B (Dec 3): "this is super helpful, maybe it even becomes the shoot button until the
+     user has decided on a film?" No film is chosen when the week starts; until one is, the shutter opens the sheet.
+     ?v=i  the shutter is an empty ring, "Choose your film" under it; choosing a film fills it
+     ?v=j  a "Choose your film" button where the shutter sits; choosing a film turns it into the shutter
+     v6, on v5 · A (Noah, Dec 3: "empty shutter"), from his notes on it: "love the empty shutter, but the copy and way
+     of showing the film types need to be edited - it needs to be much more concise, and just a line, not a whole
+     hierarchy" and "lets move all settings into library". No sheet and no settings dots: the films are one line.
+     ?v=k  the line is there from the start, under the empty shutter; tap a film and the shutter fills
+     ?v=l  "Choose your film" under the empty shutter; tap it, or the shutter, and it becomes the line
+     v7, from Noah's note on v6 · B (Dec 3): "i liked the shelf that appeared, i just want the copy within to be much
+     simpler. Name, and very short description on what the photos look like". v5 · A's sheet comes back with one line
+     per film, its name and a few words on how the photos look; no title, no explanation; no settings dots.
+     ?v=m
+     Two rolls (Dec 5), on v7 · A: two rolls of 12 a week, each with its own film (Noah, Dec 5: "let's give them a pair
+     of 12"). Two dots under the 12, one going blank as each roll is used (Noah, Dec 5: "Maybe 2 dots under the 12, and
+     then one goes blank after you use it, and the other goes blank after you use that one"), and a tap on the 12 for
+     the frames and rolls left (Noah, Dec 5: "Maybe a small chip appears when you click 12 and it describes how many
+     shots you have left and then how many rolls you have left"). The first roll's twelfth frame empties the shutter
+     for the second roll's film, the way the week starts.
+     ?rolls=a  under the 12, as you said: a used roll's dot is an empty ring; the chip rises above the 12
+     ?rolls=b  faint: a used roll's dot fades; the chip sits on the viewfinder, by its corner
+     ?rolls=c  in the edge print: a used roll's dot is an empty ring; the words take the place of Develops Monday
+     ?roll=1|2 the roll you're on, ?left= its frames left, ?film= its film, ?chip=open keeps the chip open
+     B was chosen (Noah, Dec 5: "B, faint"): with no ?v, and in Play, the camera has two rolls and B's counter. */
+  .tools { position: absolute; top: 54px; right: calc(var(--edge) - 12px); height: 38px; display: flex; align-items: center; }
+  .tools a { display: flex; align-items: center; justify-content: center; width: 44px; height: 38px; color: var(--ink-3); }
+  .vf { position: absolute; top: 92px; left: 0; width: 402px; height: 536px; overflow: hidden; background: #000; }
+  .vf > img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.94) sepia(0.05); }
+  .vf.shot > img { opacity: 0; }
+  .edge { position: absolute; left: var(--edge); right: var(--edge); display: flex; justify-content: space-between; align-items: baseline; font-size: var(--t-small); color: var(--ink-2); white-space: nowrap; }
+  .edge .hi { color: var(--ink-1); }
+  .deck { position: absolute; left: var(--edge); right: var(--edge); height: 80px; display: flex; align-items: center; justify-content: space-between; }
+  .deck .side { width: 96px; display: flex; align-items: center; min-height: 44px; font-size: var(--t-body); color: var(--ink-2); }
+  .deck .side.r { justify-content: flex-end; }
+  .shutter { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(214, 210, 203, 0.62); }
+  .shutter::after { content: ""; width: 63px; height: 63px; border-radius: 50%; background: var(--ink-1); transition: transform var(--quick) var(--ease-move); }
+  .shutter.press::after { transform: scale(0.9); }
+  .last { display: block; width: 46px; height: 46px; overflow: hidden; border: 1px solid #2b2926; }
+  .last img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08) sepia(0.07); }
+  .counter { font-size: var(--t-body); color: var(--ink-1); }
+  .counter span { font-size: var(--t-small); color: var(--ink-2); margin-left: 4px; }
+  .wk { position: absolute; left: var(--edge); right: var(--edge); }
+  .wk .line { display: block; margin-top: 10px; }
+  .wk .ends { display: flex; justify-content: space-between; margin-top: 4px; }
+  .page { transition: none; }
+  .vf.out > img { filter: brightness(0.16) saturate(0.5) blur(9px); transform: scale(1.06); }
+  .vf .msg { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 var(--edge); }
+  .msg .big-line { font-size: var(--t-large); line-height: 1.15; }
+  .msg .mid { margin-top: var(--s-2); color: var(--ink-2); }
+  .msg .small { margin-top: var(--s-3); font-size: var(--t-small); }
+  .msg .pill { display: inline-flex; align-items: center; height: 48px; padding: 0 var(--s-4); margin-top: var(--s-4); border-radius: 24px; background: rgba(214, 210, 203, 0.14); color: var(--ink-1); }
+  .msg .ask-link { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; margin-top: var(--s-2); color: var(--ink-2); }
+  .msg .quiet-link { margin-top: var(--s-4); font-size: var(--t-small); color: var(--ink-2); }
+  .out ~ .deck .shutter, .page:has(.vf.out) .shutter { opacity: 0.3; pointer-events: none; }
+  .libicon { color: var(--ink-2); padding-left: 2px; }
+  .shutter { position: relative; transition: width var(--move) var(--ease-move), height var(--move) var(--ease-move), border-radius var(--move) var(--ease-move), background-color var(--move) var(--ease-fade), border-color var(--move) var(--ease-fade); }
+  .shutter.empty::after, .shutter.pill::after { transform: scale(0); }
+  .shutter.fill::after { transition: transform var(--move) var(--ease-move) var(--quick); }
+  .shutter.pill { width: 164px; height: 52px; border-radius: 26px; border-color: transparent; background-color: rgba(214, 210, 203, 0.14); }
+  .shutter .pl { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--t-body); color: var(--ink-1); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--quick) var(--ease-fade); }
+  .shutter.pill .pl { opacity: 1; }
+  .filmword.wait { opacity: 0; pointer-events: none; }
+  .filmword { transition: opacity var(--fade) var(--ease-fade); }
+  .films { position: absolute; left: 0; right: 0; top: 796px; display: flex; justify-content: center; gap: var(--s-5); }
+  .films button { min-height: 44px; font-size: var(--t-body); color: var(--ink-3); transform: translateX(0); transition: color var(--quick) linear, opacity var(--fade) var(--ease-fade), transform var(--move) var(--ease-move); }
+  .films button.on { color: var(--ink-1); }
+  .fsheet.s7 { padding-top: var(--s-3); }
+  .fsheet.s7 .opt { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); min-height: 52px; }
+  .fsheet.s7 .opt:first-of-type { margin-top: 0; border-top: 0; }
+  .fsheet.s7 .opt:last-of-type { border-bottom: 0; }
+  .fsheet.s7 .opt .n::after { content: none; }
+  .fsheet.s7 .opt .d { display: inline; }
+  .films { transition: opacity var(--fade) var(--ease-fade); }
+  .films.none button { color: var(--ink-2); }
+  .films.hint button { color: var(--ink-1); }
+  .films.away { opacity: 0; pointer-events: none; }
+  .films.solo button:not(.on) { opacity: 0; pointer-events: none; }
+  .films.solo button.on { transform: translateX(var(--dx, 0px)); }
+  .fask { position: absolute; left: 0; right: 0; top: 796px; height: 44px; display: flex; justify-content: center; align-items: center; font-size: var(--t-body); color: var(--ink-1); transition: opacity var(--fade) var(--ease-fade); }
+  .fask.gone { opacity: 0; pointer-events: none; }
+  .films.locked button { pointer-events: none; }
+  .films.locked button:not(.on) { opacity: 0; }
+  .films.locked button.on { transform: translateX(var(--dx, 0px)); }
+  .filmword { position: absolute; left: 0; right: 0; top: 796px; height: 44px; display: flex; justify-content: center; align-items: center; font-size: var(--t-body); color: var(--ink-1); }
+  .filmword svg { width: 12px; margin-left: var(--s-2); flex: none; color: var(--ink-3); transition: opacity var(--fade) var(--ease-fade), width var(--move) var(--ease-move), margin var(--move) var(--ease-move); }
+  .filmword.locked { pointer-events: none; }
+  /* once you start shooting the film can't change: the arrow goes and the name settles in the centre (Noah, Dec 3:
+     "Make sure the chosen film at the bottom is centered" and "as soon as you start shooting") */
+  .filmword.locked svg { opacity: 0; width: 0; margin-left: 0; }
+  .fscrim { position: absolute; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity var(--move) linear; }
+  .fscrim.open { opacity: 1; pointer-events: auto; }
+  .fsheet { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s-5) var(--edge) 48px; background: #0c0c0b; border-top: 1px solid var(--rule); transform: translateY(100%); transition: transform var(--move) var(--ease-move); }
+  .fscrim.open .fsheet { transform: none; }
+  .fsheet .q { font-size: var(--t-body); }
+  .fsheet .why { margin-top: var(--s-1); font-size: var(--t-small); color: var(--ink-2); }
+  .fsheet .opt { display: block; width: 100%; text-align: left; padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); }
+  .fsheet .opt:first-of-type { margin-top: var(--s-4); border-top: 1px solid var(--rule); }
+  .opt .n { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--t-body); color: var(--ink-2); }
+  .opt.on .n { color: var(--ink-1); }
+  .opt.on .n::after { content: "Chosen"; font-size: var(--t-small); color: var(--ink-2); }
+  .opt .d { display: block; font-size: var(--t-small); color: var(--ink-3); }
+  /* two rolls: the dots sit under the number, so the number stays where it was */
+  .count { cursor: pointer; }
+  .count .num { position: relative; display: inline-block; }
+  .count .num .big { padding-right: 0; }
+  .count .dots { position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); display: flex; gap: 6px; }
+  .count .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-1); transition: background-color var(--fade) var(--ease-fade), box-shadow var(--fade) var(--ease-fade); }
+  .count .dots i.used { background: transparent; box-shadow: inset 0 0 0 1px var(--ink-3); }
+  .rb .count .dots i.used { background: #3a3834; box-shadow: none; }
+  /* Counter v1 (Dec 6), ?lock=a|b: the number and the dots never move (Noah, Dec 6: "it seems as though the indicators
+     for how much film you have shift slightly, including the dots that represent the amount of rolls you have - lets make
+     sure those are locked down"). The figures are already one width, so 12 to 10 stays still; what moved was the dots,
+     centered under the number, jumping when 10 became 9, and every dot moving over when a bought roll added one.
+     A holds them where they are at 12: the number keeps a two-figure box and its right edge, and the dots start at the
+     same place, a new roll's dot added on the right. B lines them up under the number's right edge instead, a new
+     roll's dot added on the left, so the first roll's dot is the right one. */
+  .count.lock-a .num::before { content: "00"; display: block; height: 0; overflow: hidden; visibility: hidden; font-size: var(--t-large); line-height: 1; letter-spacing: -0.01em; }
+  .count.lock-a .num { text-align: right; }
+  .count.lock-a .dots { transform: translateX(-8px); }
+  .count.lock-b .dots { left: auto; right: 0; transform: none; flex-direction: row-reverse; }
+  .chip { position: absolute; z-index: 20; right: var(--edge); bottom: 156px; padding: var(--s-2) var(--s-3); border-radius: 14px; background: #1c1b19; font-size: var(--t-small); line-height: 1.3; text-align: right; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity var(--quick) var(--ease-fade), transform var(--quick) var(--ease-move); }
+  .chip span { display: block; white-space: nowrap; }
+  .chip .dim { color: var(--ink-2); }
+  .chip.open { opacity: 1; transform: none; }
+  .rb .chip { right: var(--s-3); bottom: 258px; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .rb .chip .dim { color: #b3afa8; }
+  .edge.ec { height: 21px; }
+  .edge.ec .e1, .edge.ec .e2 { position: absolute; left: 0; right: 0; top: 0; transition: opacity var(--quick) var(--ease-fade); }
+  .edge.ec .e2 { display: flex; justify-content: space-between; opacity: 0; color: var(--ink-1); }
+  .edge.ec .e2 .dim { color: var(--ink-2); }
+  .edge.ec.open .e1 { opacity: 0; }
+  .edge.ec.open .e2 { opacity: 1; }
+  .deck .big { font-size: var(--t-large); line-height: 1; color: var(--ink-1); font-weight: 400; letter-spacing: -0.01em; padding-right: 2px; }
+</style>
+</head>
+<body class="fixed">
+<script src="data.js"></script>
+<script src="play-state.js"></script>
+<script src="buy.js"></script>
+<script>
+  // inside play.html the camera runs on the real roll: the film you chose, the frames you've taken (play-state.js)
+  const PLAY = window.PLAY;
+  // in play, and on the Purchases board, the two purchases open over the camera and close back onto it (buy.js)
+  const BUY = window.BUY, Q = new URLSearchParams(location.search);
+  // Two rolls a week (Dec 5), ?rolls=a|b|c: ?roll=1|2 the roll you're on. B is chosen (Noah, Dec 5: "B, faint"), so the
+  // chosen camera (no ?v) and Play have it; the older versions on the desk name their ?v and stay as they were
+  const TWO = PLAY ? 'b' : ['a', 'b', 'c'].includes(Q.get('rolls')) ? Q.get('rolls') : !Q.has('v') && !BUY ? 'b' : '', STAY = Q.get('chip') === 'open';
+  // in Play, the roll you're on and how many this week: two, and one more for each roll bought or loaded on a voucher
+  let roll = PLAY ? PLAY.roll : TWO && Q.get('roll') === '2' ? 2 : 1, rolls = PLAY ? PLAY.rolls : 2 + Math.max(0, Math.min(3, +Q.get('extra') || 0));
+  // Counter v1 (Dec 6): ?lock=a|b holds the number and the dots still; ?extra=1 shows a bought roll's dot
+  const LOCK = ['a', 'b'].includes(Q.get('lock')) ? Q.get('lock') : '';
+  // with no ?v, the camera is the chosen one, Camera v9 · A (Noah, Dec 4: "Update everything so that we have the latest
+  // version running for every screen"); every older version on the desk names its own ?v
+  const v = PLAY ? 'm' : ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm'].includes(new URLSearchParams(location.search).get('v')) ? new URLSearchParams(location.search).get('v') : 'm';
+  // ?v=d  B with a library icon in place of last week's print (Noah, Dec 3: "replace with a library icon")
+  const LIB_ICON = `<svg width="27" height="23" viewBox="0 0 27 23" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><rect x="2.6" y="6.6" width="17.8" height="13.8" rx="1.6"/><path d="M6.6 3.4h15.8c1.1 0 2 .9 2 2v11.4"/></svg>`;
+  const LIB = 'library.html?from=' + v;
+  const m = MOMENTS.during;
+  // out of film (Noah, Dec 3: "we need a screen for when you have no more film left, or when you have a voucher for an
+  // extra"). ?out=none: all 12 taken. ?out=voucher: all 12 taken, and a voucher for one more roll.
+  const OUT = PLAY ? (PLAY.left === 0 ? (PLAY.voucher ? 'voucher' : 'none') : '') : TWO ? (roll === 2 && Q.get('left') === '0' ? 'none' : '') : PLAY ? (PLAY.left === 0 ? (PLAY.voucher ? 'voucher' : 'none') : '') : ['none', 'voucher'].includes(new URLSearchParams(location.search).get('out')) ? new URLSearchParams(location.search).get('out') : '';
+  const V7 = v === 'm', V5 = v === 'i' || v === 'j', SHEET = v === 'h' || V5 || V7, V6 = v === 'k' || v === 'l';
+  const V4 = v === 'g' || v === 'h' || V5 || V6 || V7, S = PLAY ? (PLAY.film ? 'during' : 'start') : new URLSearchParams(location.search).get('s') === 'during' ? 'during' : 'start';
+  // ?left=12: the board's camera just after one more roll is loaded, the film kept
+  let left = PLAY ? PLAY.left : TWO ? (Q.has('left') ? Math.max(0, Math.min(12, +Q.get('left') || 0)) : 12) : OUT ? 0 : BUY && Q.has('left') ? +Q.get('left') : (V4 && S === 'start') ? 12 : 7;
+  // one roll a week: the film can change until the first frame, then it stays until Monday
+  // the films are Blush, Mono and Color (Noah, Dec 3: "Why don't we make digi color, and make color blush or something", then "Blush")
+  const FILMS = ['Blush', 'Mono', 'Color'];
+  const SHORT = { Blush: 'Warm, glowing highlights', Mono: 'Black and white, soft grain', Color: 'Punchy and crisp, little grain' };
+  const DESC = { Blush: 'For every day. Warm, gentle, glowing highlights.', Mono: 'Black and white. Soft, grainy, a warm print.', Color: 'Punchy, vivid, crisp, little grain.' };
+  // Camera v8 (Noah, Dec 3: "can we rename digicam to something more in the realm of film?"): ?name=slide|chrome|flash
+  // tries a film name for Digi, with the same few words for each so only the name changes. ?sheet=open shows the sheet
+  const NAME = { slide: 'Slide', chrome: 'Chrome', flash: 'Flash' }[new URLSearchParams(location.search).get('name')];
+  if (NAME) { FILMS.splice(0, 3, 'Color', 'Mono', NAME); SHORT.Color = 'Warm, glowing highlights'; SHORT[NAME] = 'Punchy and crisp, little grain'; }
+  // Camera v9 (Noah, Dec 3: "Why don't we make digi color, and make color blush or something"): Digi's look is Color,
+  // and the warm film takes a new name, ?warm=blush|glow|halo. The words stay with the look, not the name
+  const WARM = { blush: 'Blush', glow: 'Glow', halo: 'Halo' }[new URLSearchParams(location.search).get('warm')];
+  if (WARM) { FILMS.splice(0, 3, WARM, 'Mono', 'Color'); SHORT[WARM] = 'Warm, glowing highlights'; SHORT.Color = 'Punchy and crisp, little grain'; }
+  let film = PLAY ? PLAY.film : TWO ? (FILMS.includes(Q.get('film')) ? Q.get('film') : left < 12 ? THIS_WEEK.stock : null) : (V5 || V6 || V7) && S === 'start' ? null : THIS_WEEK.stock, locked = PLAY ? PLAY.filmLocked : (BUY && Q.has('left')) || left < 12, lockFilm = () => {}, nudge = () => {};
+  // Out of film v2 (Noah, Dec 3): "the captions are redundant. The only caption should be if they user needs one more,
+  // with an option to tap into that"; "vouchers are also time-sensitive, with maybe a week expiry date?"
+  const MSG2 = {
+    none: `<p class="big-line">That’s the roll.</p><a class="ask-link" href="${BUY ? '#' : '../b/more.html'}">Need one more roll?<svg width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg></a>`,
+    voucher: `<p class="big-line">That’s the roll.</p><p class="mid" style="text-wrap:balance">A voucher for one more roll, until ${PLAY?.voucherDay || 'Thursday 10 December'}.</p>
+      <a class="pill" href="${BUY ? '#' : '../b/load.html'}">Load one more roll</a>`,
+  };
+  const MSG = {
+    none: `<p class="big-line">That’s the roll.</p><p class="mid">All 12 taken. They develop Monday at 8 am.</p>
+      <a class="quiet-link" href="../b/more.html">One more roll</a>`,
+    voucher: `<p class="big-line">That’s the roll.</p><p class="mid">You have a voucher for one more roll.</p>
+      <a class="pill" href="../b/load.html">Load one more roll</a><p class="dim small">Or wait for Monday at 8 am.</p>`,
+  };
+
+  const SB = `<div class="sb"><span class="t">8:14</span><span class="i"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M8 11.6 10.4 9a3.4 3.4 0 0 0-4.8 0Z"/><path d="M8 5.6c1.6 0 3 .6 4.1 1.6l1.3-1.4A7.7 7.7 0 0 0 8 3.6c-2.1 0-4 .8-5.4 2.2l1.3 1.4C5 6.2 6.4 5.6 8 5.6Z"/><path d="M8 2c2.6 0 5 1 6.7 2.7L16 3.3A11.3 11.3 0 0 0 8 0C4.9 0 2.1 1.3 0 3.3l1.3 1.4A9.4 9.4 0 0 1 8 2Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="16" height="9" rx="2.1" fill="currentColor"/><path d="M25 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1Z" fill="currentColor" fill-opacity=".45"/></svg></span></div>`;
+
+  // the library's line for this week: Monday to Monday, a mark for each frame where it was taken
+  const L = 362, X = (h) => (h / 168) * L;
+  const shots = THIS_WEEK.frames.slice(0, 5).map((fr) => fr[4]);
+  const line = () => `<svg class="line" width="${L}" height="22" viewBox="0 0 ${L} 22" aria-hidden="true">
+    <line x1="0" y1="17" x2="${L}" y2="17" stroke="#33312e"/><line x1="0" y1="17" x2="${X(m.now).toFixed(1)}" y2="17" stroke="#8f8b84"/>
+    ${shots.map((h) => `<line x1="${X(h).toFixed(1)}" y1="2" x2="${X(h).toFixed(1)}" y2="12" stroke="#d6d2cb" stroke-width="1.2"/>`).join('')}
+    <circle cx="${X(m.now).toFixed(1)}" cy="17" r="2.5" fill="#d6d2cb"/></svg>`;
+
+  const shutter = `<a class="shutter" id="shutter" href="#" aria-label="Take a photo"></a>`;
+  // the film as one word under the shutter, and the sheet with the three films (v4 · B on)
+  const filmword = (text, extra) => `<button type="button" class="filmword${locked ? ' locked' : ''}${extra}" id="filmword" aria-label="This week’s film"><span id="filmname">${text}</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 6.5 6 1.5l5 5"/></svg></button>`;
+  const sheet = `<div class="fscrim" id="fscrim"><div class="fsheet" role="dialog" aria-label="Choose this week’s film">
+          <p class="q">This week’s film</p><p class="why">One film for all 12 frames. You can change it until your first frame.</p>
+          ${FILMS.map((f) => `<button type="button" class="opt${f === film ? ' on' : ''}" data-film="${f}"><span class="n">${f}</span><span class="d">${DESC[f]}</span></button>`).join('')}
+        </div></div>`;
+  // v6: the films as one line of names
+  const filmRow = (extra) => `<div class="films${film ? '' : ' none'}${locked ? ' locked' : ''}${extra}" id="films" role="radiogroup" aria-label="This week’s film">${FILMS.map((f) => `<button type="button" role="radio" data-film="${f}" class="${f === film ? 'on' : ''}" aria-checked="${f === film}">${f}</button>`).join('')}</div>`;
+  const emptyShutter = () => (film ? shutter : shutter.replace('class="shutter"', 'class="shutter empty"').replace('Take a photo', 'Choose your film'));
+  // two rolls: what the chip says, in words, numbers as numbers
+  const chipWords = () => OUT || (roll >= rolls && left === 0) ? ['No frames left', rolls === 2 ? 'Both rolls taken' : `All ${rolls} rolls taken`] : [
+    left === 12 ? '12 frames on this roll' : left === 1 ? '1 frame left on this roll' : `${left} frames left on this roll`,
+    roll >= rolls ? 'Your last roll this week' : `${rolls - roll} more roll${rolls - roll === 1 ? '' : 's'} after this`];
+  // a dot for each roll this week, a used roll's dot faint. A roll bought or loaded on a voucher adds a dot: a stand-in
+  // until that's decided [?]
+  const dotsHTML = () => Array.from({ length: rolls }, (_, i) => `<i${i < roll - 1 || OUT ? ' class="used"' : ''}></i>`).join('');
+  const count = () => `<button type="button" class="side r count${LOCK ? ' lock-' + LOCK : ''}" id="count" aria-label="${chipWords().join(', ')}"><span class="num"><span class="big left-n" id="left">${left}</span><span class="dots" aria-hidden="true">${dotsHTML()}</span></span></button>`;
+  const deck6 = () => `<div class="deck" style="top:700px"><a class="side libicon" href="${LIB}" aria-label="Library">${LIB_ICON}</a>${emptyShutter()}${TWO ? count() : `<span class="side r big left-n" id="left" aria-label="Frames left">${left}</span>`}</div>`;
+  const edgeM = TWO === 'c' ? `<div class="edge ec" id="chip" style="top:642px" role="status"><span class="dim e1">Develops Monday at 8 am</span><span class="e2"><span id="chip1"></span><span class="dim" id="chip2"></span></span></div>`
+    : `<div class="edge" style="top:642px"><span class="dim">Develops Monday at 8 am</span></div>`;
+  const chipM = TWO && TWO !== 'c' ? `<div class="chip" id="chip" role="status"><span id="chip1"></span><span class="dim" id="chip2"></span></div>` : '';
+  const sheet7 = `<div class="fscrim" id="fscrim"><div class="fsheet s7" role="dialog" aria-label="Choose this week’s film">
+          ${FILMS.map((f) => `<button type="button" class="opt${f === film ? ' on' : ''}" data-film="${f}"><span class="n">${f}</span><span class="d">${SHORT[f]}</span></button>`).join('')}
+        </div></div>`;
+  const below = {
+    a: `<div class="edge" style="top:642px"><span class="hi">${THIS_WEEK.stock}</span><span class="dim">Develops Monday</span><span><span class="hi" id="left">${left}</span> of 12 left</span></div>
+        <div class="deck" style="top:700px"><span class="side"></span>${shutter}<a class="side r" href="${LIB}">Library</a></div>`,
+    b: `<div class="edge" style="top:642px"><span class="hi">${THIS_WEEK.stock}</span><span class="dim">Develops Monday</span></div>
+        <div class="deck" style="top:700px"><a class="side" href="${LIB}" aria-label="Library"><span class="last"><img src="../photos/lab/lab48__day.jpg" alt=""></span></a>${shutter}<span class="side r counter"><b id="left" style="font-weight:400">${left}</b><span>left</span></span></div>`,
+    d: `<div class="edge" style="top:642px"><span class="hi">${THIS_WEEK.stock}</span><span class="dim">Develops Monday</span></div>
+        <div class="deck" style="top:700px"><a class="side libicon" href="${LIB}" aria-label="Library">${LIB_ICON}</a>${shutter}<span class="side r counter"><b id="left" style="font-weight:400">${left}</b><span>left</span></span></div>`,
+    // v3, from Noah's notes on B (Dec 3): "I want more elements from V2 A here"; the frames left "should be bigger and
+    // more noticeable"; ""Left" isn't even necessary, just a big number?"
+    // ?v=e  A's edge print in full (the film, Develops Monday, 7 of 12 left), the library icon, a big number
+    // ?v=f  the big number says how many are left, so the edge print keeps the film and Develops Monday
+    e: `<div class="edge" style="top:642px"><span class="hi">${THIS_WEEK.stock}</span><span class="dim">Develops Monday</span><span><span class="hi left-n">${left}</span> of 12 left</span></div>
+        <div class="deck" style="top:700px"><a class="side libicon" href="${LIB}" aria-label="Library">${LIB_ICON}</a>${shutter}<span class="side r big left-n" id="left" aria-label="Frames left">${left}</span></div>`,
+    f: `<div class="edge" style="top:642px"><span class="hi">${THIS_WEEK.stock}</span><span class="dim">Develops Monday</span></div>
+        <div class="deck" style="top:700px"><a class="side libicon" href="${LIB}" aria-label="Library">${LIB_ICON}</a>${shutter}<span class="side r big left-n" id="left" aria-label="Frames left">${left}</span></div>`,
+    g: `<div class="edge" style="top:642px"><span class="dim">Develops Monday at 8 am</span></div>
+        <div class="deck" style="top:700px"><a class="side libicon" href="${LIB}" aria-label="Library">${LIB_ICON}</a>${shutter}<span class="side r big left-n" id="left" aria-label="Frames left">${left}</span></div>
+        <div class="films${locked ? ' locked' : ''}" id="films" role="radiogroup" aria-label="This week’s film">${FILMS.map((f) => `<button type="button" role="radio" data-film="${f}" class="${f === film ? 'on' : ''}" aria-checked="${f === film}">${f}</button>`).join('')}</div>`,
+    h: `<div class="edge" style="top:642px"><span class="dim">Develops Monday at 8 am</span></div>
+        <div class="deck" style="top:700px"><a class="side libicon" href="${LIB}" aria-label="Library">${LIB_ICON}</a>${shutter}<span class="side r big left-n" id="left" aria-label="Frames left">${left}</span></div>
+        ${filmword(film ? film + ' film' : 'Choose your film', '')}${sheet}`,
+    i: `<div class="edge" style="top:642px"><span class="dim">Develops Monday at 8 am</span></div>
+        <div class="deck" style="top:700px"><a class="side libicon" href="${LIB}" aria-label="Library">${LIB_ICON}</a>${film ? shutter : shutter.replace('class="shutter"', 'class="shutter empty"').replace('Take a photo', 'Choose your film')}<span class="side r big left-n" id="left" aria-label="Frames left">${left}</span></div>
+        ${filmword(film ? film + ' film' : 'Choose your film', '')}${sheet}`,
+    j: `<div class="edge" style="top:642px"><span class="dim">Develops Monday at 8 am</span></div>
+        <div class="deck" style="top:700px"><a class="side libicon" href="${LIB}" aria-label="Library">${LIB_ICON}</a>${film ? shutter : shutter.replace('class="shutter"', 'class="shutter pill"').replace('Take a photo', 'Choose your film').replace('></a>', '><span class="pl">Choose your film</span></a>')}<span class="side r big left-n" id="left" aria-label="Frames left">${left}</span></div>
+        ${filmword(film ? film + ' film' : '', film ? '' : ' wait')}${sheet}`,
+    k: `<div class="edge" style="top:642px"><span class="dim">Develops Monday at 8 am</span></div>
+        ${deck6()}
+        ${filmRow('')}`,
+    l: `<div class="edge" style="top:642px"><span class="dim">Develops Monday at 8 am</span></div>
+        ${deck6()}
+        ${film ? '' : '<button type="button" class="fask" id="fask">Choose your film</button>'}${filmRow(film ? '' : ' away')}`,
+    m: `${edgeM}
+        ${deck6()}
+        ${filmword(film ? film + ' film' : 'Choose your film', '')}${sheet7}${chipM}`,
+    c: `<div class="wk" style="top:640px"><div class="edge" style="position:static"><span class="hi">${THIS_WEEK.stock}</span><span><span class="hi" id="left">${left}</span> of 12 left</span></div>
+        <div id="line">${line()}</div><div class="ends xs dim"><span>${THIS_WEEK.from}</span><span>Develops ${THIS_WEEK.to}</span></div></div>
+        <div class="deck" style="top:728px"><span class="side"></span>${shutter}<a class="side r" href="${LIB}">Library</a></div>`,
+  };
+
+  document.body.insertAdjacentHTML('afterbegin', `${SB}<div class="page${TWO ? ' r' + TWO : ''}" id="page">
+    ${V6 || V7 ? '' : `<div class="tools"><a href="../b/settings.html" aria-label="Settings"><svg width="20" height="4" viewBox="0 0 20 4" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.6"/><circle cx="10" cy="2" r="1.6"/><circle cx="18" cy="2" r="1.6"/></svg></a></div>`}
+    <div class="vf${OUT ? ' out' : ''}" id="vf"><img src="../photos/lab/live.jpg" alt="Viewfinder: a man in a leather coat crossing a plaza under autumn trees">${OUT ? `<div class="msg">${(V4 ? MSG2 : MSG)[OUT]}</div>` : ''}</div>
+    ${below[v]}
+  </div>`);
+
+  // the shutter: the frame blinks, one fewer left (and in the week, a new mark where you are)
+  const vf = document.getElementById('vf'), s = document.getElementById('shutter'), n = document.getElementById('left');
+  // Out of film v2 now comes on its own: the twelfth frame dims the viewfinder and brings in the one caption, on the
+  // Fade (Noah, Dec 4: "Update everything so that we have the latest version running for every screen")
+  const outOfFilm = () => {
+    vf.querySelector('img').style.transition = 'filter var(--fade) var(--ease-fade), transform var(--fade) var(--ease-fade)';
+    s.style.transition = getComputedStyle(s).transition + ', opacity var(--fade) var(--ease-fade)';
+    vf.classList.add('out');
+    vf.insertAdjacentHTML('beforeend', `<div class="msg" style="opacity:0;transition:opacity var(--fade) var(--ease-fade)">${(V4 ? MSG2 : MSG)[PLAY?.voucher ? 'voucher' : 'none']}</div>`);
+    requestAnimationFrame(() => requestAnimationFrame(() => { vf.querySelector('.msg').style.opacity = '1'; }));
+  };
+  s.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (SHEET && !film) { document.getElementById('fscrim').classList.add('open'); return; }
+    if (V6 && !film) { nudge(); return; }
+    if (left <= 0) return;
+    vf.classList.add('shot'); s.classList.add('press');
+    setTimeout(() => { vf.classList.remove('shot'); s.classList.remove('press'); }, 80);
+    left -= 1; n.textContent = left; document.querySelectorAll('.left-n').forEach((el) => { el.textContent = left; });
+    PLAY?.shoot();
+    if (V4 && !locked) { locked = true; lockFilm(); }
+    if (left === 0 && TWO) document.querySelectorAll('#count .dots i')[roll - 1].classList.add('used');   // that roll's dot goes blank
+    if (left === 0) setTimeout(TWO && roll < rolls ? nextRoll : outOfFilm, 120);   // after the frame's blink
+    if (TWO) words();
+    if (v === 'c') { shots.push(m.now + (7 - left) * 0.6); document.getElementById('line').innerHTML = line(); }
+  });
+
+  // two rolls: the first roll's twelfth frame. Its dot has gone blank; the counter comes back to 12 and the shutter
+  // empties for the second roll's film, the way the week starts. Tap the 12 for the frames and rolls left
+  let words = () => {}, nextRoll = () => {};
+  if (TWO) {
+    const cnt = document.getElementById('count'), chip = document.getElementById('chip');
+    let timer = 0;
+    words = () => {
+      const [a, b] = chipWords();
+      document.getElementById('chip1').textContent = a; document.getElementById('chip2').textContent = b;
+      cnt.setAttribute('aria-label', a + ', ' + b.charAt(0).toLowerCase() + b.slice(1));
+    };
+    const show = (on) => { clearTimeout(timer); words(); chip.classList.toggle('open', on); if (on && !STAY) timer = setTimeout(() => chip.classList.remove('open'), 4000); };
+    cnt.addEventListener('click', (e) => { e.stopPropagation(); show(STAY || !chip.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (!STAY && !e.target.closest('#count')) chip.classList.remove('open'); });
+    words(); if (STAY) show(true);
+    nextRoll = () => setTimeout(() => {
+      roll += 1; left = 12; film = null; locked = false;
+      n.style.transition = 'opacity var(--quick) var(--ease-fade)'; n.style.opacity = '0';
+      setTimeout(() => { n.textContent = left; n.style.opacity = ''; words(); }, 200);
+      s.classList.add('empty'); s.setAttribute('aria-label', 'Choose your film');
+      const word = document.getElementById('filmword');
+      word.classList.remove('locked'); word.removeAttribute('aria-disabled'); document.getElementById('filmname').textContent = 'Choose your film';
+      document.querySelectorAll('#fscrim .opt').forEach((x) => x.classList.remove('on'));
+    }, 500);
+  }
+
+  // v6: the films as one line. Choosing one fills the shutter; it can change until the first frame, then the others go
+  if (V6) {
+    const row = document.getElementById('films'), ask = document.getElementById('fask');
+    const centre = () => { const on = row.querySelector('.on'); on.style.setProperty('--dx', (row.offsetWidth / 2 - (on.offsetLeft + on.offsetWidth / 2)).toFixed(1) + 'px'); };
+    const pick = () => { ask?.classList.add('gone'); row.classList.remove('away', 'solo'); };
+    row.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || locked) return;
+      if (row.classList.contains('solo')) { pick(); return; }   // v6 · B: tap the film to see all three again
+      const first = !film;
+      film = b.dataset.film; row.classList.remove('none');
+      row.querySelectorAll('button').forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-checked', o === b); });
+      if (first) { s.classList.add('fill'); s.classList.remove('empty'); s.setAttribute('aria-label', 'Take a photo'); setTimeout(() => s.classList.remove('fill'), 700); }
+      if (v === 'l') { centre(); row.classList.add('solo'); }
+    });
+    ask?.addEventListener('click', pick);
+    nudge = () => { if (v === 'l') pick(); else { row.classList.add('hint'); setTimeout(() => row.classList.remove('hint'), 500); } };
+    lockFilm = () => { centre(); row.classList.remove('solo'); row.classList.add('locked'); };
+    if (locked) document.fonts.ready.then(() => { const on = row.querySelector('.on'); on.style.transition = 'none'; centre(); requestAnimationFrame(() => requestAnimationFrame(() => { on.style.transition = ''; })); });
+  }
+
+  // v4 · A: tap a film to choose it; the first frame keeps it and the others go
+  if (v === 'g') {
+    const row = document.getElementById('films');
+    const centre = () => { const on = row.querySelector('.on'); on.style.setProperty('--dx', (row.offsetWidth / 2 - (on.offsetLeft + on.offsetWidth / 2)).toFixed(1) + 'px'); };
+    row.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || locked) return;
+      film = b.dataset.film;
+      row.querySelectorAll('button').forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-checked', o === b); });
+    });
+    lockFilm = () => { centre(); row.classList.add('locked'); };
+    if (locked) document.fonts.ready.then(() => { const on = row.querySelector('.on'); on.style.transition = 'none'; centre(); requestAnimationFrame(() => requestAnimationFrame(() => { on.style.transition = ''; })); });
+  }
+  // v4 · B: tap the word for a sheet with the three films, until the first frame
+  // v5: until a film is chosen the shutter opens the sheet; choosing one loads it
+  if (SHEET) {
+    const word = document.getElementById('filmword'), sc = document.getElementById('fscrim');
+    word.addEventListener('click', () => { if (!locked) sc.classList.add('open'); });
+    sc.addEventListener('click', (e) => {
+      const o = e.target.closest('.opt');
+      if (o) {
+        const first = !film;
+        film = o.dataset.film; sc.querySelectorAll('.opt').forEach((x) => x.classList.toggle('on', x === o)); document.getElementById('filmname').textContent = film + ' film';
+        PLAY?.setFilm(film);
+        if (first && (V5 || V7)) {
+          s.classList.add('fill'); s.classList.remove('empty', 'pill'); s.setAttribute('aria-label', 'Take a photo');
+          word.classList.remove('wait');
+          setTimeout(() => s.classList.remove('fill'), 700);
+        }
+      }
+      if (o || e.target === sc) sc.classList.remove('open');
+    });
+    lockFilm = () => { word.classList.add('locked'); word.setAttribute('aria-disabled', 'true'); };
+  }
+
+  if (SHEET && new URLSearchParams(location.search).get('sheet') === 'open') document.getElementById('fscrim').classList.add('open');
+
+  // One more roll, from Out of film: Need one more roll? (bought, $1.99) or Load one more roll (a voucher). It opens over
+  // the camera and closes back onto it; bought, the viewfinder lights up again where you are, with 12 more frames
+  const relight = (k) => {
+    const msg = vf.querySelector('.msg'), img = vf.querySelector('img');
+    img.style.transition = 'filter var(--fade) var(--ease-fade), transform var(--fade) var(--ease-fade)';
+    s.style.transition = getComputedStyle(s).transition + ', opacity var(--fade) var(--ease-fade)';
+    if (msg) { msg.style.transition = 'opacity var(--quick) var(--ease-fade)'; msg.style.opacity = '0'; setTimeout(() => msg.remove(), 240); }
+    vf.classList.remove('out');
+    // two rolls: the roll bought or loaded is one more roll this week, with a dot of its own, on the same film
+    // it keeps the film, which can change until its first frame, as every roll's can
+    if (TWO) {
+      rolls += 1; roll = rolls; document.querySelector('#count .dots').insertAdjacentHTML('beforeend', '<i></i>');
+      locked = false; const w = document.getElementById('filmword'); w?.classList.remove('locked'); w?.removeAttribute('aria-disabled');
+    }
+    left = k; n.textContent = left; document.querySelectorAll('.left-n').forEach((el) => { el.textContent = left; });
+    words();
+  };
+  if (BUY) {
+    vf.addEventListener('click', (e) => {
+      const a = e.target.closest('.ask-link, .msg .pill'); if (!a) return;
+      e.preventDefault();
+      const voucher = a.classList.contains('pill');
+      BUY.roll({ film: film || THIS_WEEK.stock, voucher, until: PLAY?.voucherDay || 'Thursday 10 December', anchor: a,
+        done: () => { if (voucher) PLAY?.useVoucher(); else PLAY?.oneMore(); relight(12); } });
+    });
+    if (BUY.step) document.fonts.ready.then(() => document.querySelector('.ask-link, .msg .pill')?.click());
+  }
+
+  // swipe left for the library, the way a swipe right in the library comes back here
+  let sx = 0, sy = 0;
+  addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+  addEventListener('pointerup', (e) => {
+    if (e.target.closest && e.target.closest('.films, .fscrim, .fask, .buy')) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (dx < -90 && Math.abs(dy) < -dx) location.href = LIB;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>How Monday works · Flicker A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .intro { padding-top: 34px; }
+  .intro .lede { margin-top: 14px; max-width: 32ch; }
+
+  /* the week, set like a page of a diary: frames as they get used, then the photos */
+  .week { list-style: none; margin-top: 34px; }
+  .week li { display: grid; grid-template-columns: 124px 1fr; align-items: start; padding: 7px 0; }
+  .week .d { font-size: var(--t-body); line-height: 1.25; }
+  .week .n { display: block; font-size: var(--t-cap); font-style: normal; color: var(--ink-2); margin-top: 2px; opacity: var(--ui); }
+  .f { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 2px; }
+  .f i { width: 20px; height: 27px; border: 1px solid var(--ink); opacity: calc(var(--ui) * 0.8); }
+  .week li.lab { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .f.out { max-width: calc(6 * 20px + 5 * 5px); }
+  .f.out img { width: 20px; height: 27px; object-fit: cover; border-radius: min(var(--corner), 3px); }
+  .btn { margin-top: auto; margin-bottom: 26px; }
+</style>
+</head>
+<body>
+<main class="pg bare">
+  <div class="sb" aria-hidden="true"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.2A10.3 10.3 0 0 0 8 .6C5.2.6 2.7 1.7.8 3.5L2 4.7a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.7.5 3.6 1.4L12.8 6A6.9 6.9 0 0 0 8 4c-1.9 0-3.6.8-4.8 2l1.2 1.1c.9-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.7 0-1.3.3-1.8.7L8 11.5l1.8-1.8c-.5-.4-1.1-.7-1.8-.7Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.4"/><path d="M25 4.4v4.2c.8-.3 1.4-1.1 1.4-2.1S25.8 4.7 25 4.4Z" opacity=".45"/></svg></span></div>
+
+  <div class="wrap intro">
+    <h1 class="h1">One roll a week.</h1>
+    <p class="lede">Twelve frames to use whenever something matters. No previews. Your photos arrive Monday at 8 am.</p>
+  </div>
+
+  <ol class="week wrap" aria-label="A week with Flicker">
+    <li><span class="d">Monday<span class="n">A fresh roll loads</span></span><span class="f"><i></i></span></li>
+    <li><span class="d">Tuesday</span><span class="f"><i></i><i></i></span></li>
+    <li><span class="d">Wednesday</span><span class="f"><i></i></span></li>
+    <li><span class="d">Thursday</span><span class="f"></span></li>
+    <li><span class="d">Friday</span><span class="f"><i></i><i></i><i></i></span></li>
+    <li><span class="d">Saturday</span><span class="f"><i></i><i></i><i></i><i></i></span></li>
+    <li><span class="d">Sunday</span><span class="f"><i></i></span></li>
+    <li class="lab"><span class="d">Monday, 8 am<span class="n">Your photos arrive</span></span>
+      <span class="f out">
+        <img src="../photos/ref03.jpg" alt=""><img src="../photos/ref05.jpg" alt=""><img src="../photos/nest__day.jpg" alt=""><img src="../photos/ref01.jpg" alt=""><img src="../photos/ref10.jpg" alt=""><img src="../photos/portrait__day.jpg" alt="">
+        <img src="../photos/ref08.jpg" alt=""><img src="../photos/ref02.jpg" alt=""><img class="day" src="../photos/ref07.jpg" alt=""><img src="../photos/ref05.jpg" alt="" style="object-position:20% 50%"><img src="../photos/ref03.jpg" alt="" style="object-position:85% 50%"><img src="../photos/ref01.jpg" alt="" style="object-position:90% 50%">
+      </span>
+    </li>
+  </ol>
+
+  <a class="btn" href="access.html">Continue</a>
+</main>
+</body>
+</html>

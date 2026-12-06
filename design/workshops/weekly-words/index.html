@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The weekly page, in our videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Three ways the videos can speak about the weekly page, to test against each other once it's built. Dec 5 2026.
+     Noah, Dec 5: "Maybe this is something we A/B test". Only our own photographs. Never italics (Noah, Dec 2).
+     ?v=a|b|c marks one way. Same look as ../formats/. */
+  :root { --bg: #0b0b0b; --line: #222; --dim: #77756f; --mid: #a6a49d; --text: #ecebe6; --gold: #d9c58a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font: 12px/1.45 -apple-system, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: antialiased; font-synthesis: none; }
+  .serif { font-family: 'EB Garamond', serif; font-feature-settings: 'lnum' 1; }
+
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px; background: rgba(11,11,11,.94); border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 12px; font-weight: 500; margin-right: auto; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .bar a { color: var(--dim); text-decoration: none; }
+  .bar a.on { color: var(--gold); }
+
+  .intro { padding: 26px 24px 22px; max-width: 820px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .intro b { color: var(--text); font-weight: 500; }
+  .intro p + p { margin-top: 10px; }
+  .intro ul { padding-left: 18px; margin-top: 6px; }
+  .intro li { margin-top: 3px; }
+
+  .way { border-top: 1px solid var(--line); padding: 28px 24px 34px; scroll-margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 36px; align-items: start; }
+  .way.on { background: #0f0e0c; box-shadow: inset 0 2px 0 var(--gold); }
+  .tag { color: var(--dim); font-size: 11px; letter-spacing: .02em; }
+  .way.on .tag { color: var(--gold); }
+  .name { font-size: 28px; line-height: 1.1; margin-top: 8px; }
+  .what { margin-top: 10px; color: var(--mid); font-size: 15px; line-height: 1.45; max-width: 560px; }
+  .facts { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 14px; font-size: 12px; color: var(--mid); margin-top: 20px; max-width: 620px; }
+  .facts dt { color: var(--dim); }
+  .facts dd .serif { color: var(--text); font-size: 15px; }
+
+  .strip { display: flex; gap: 14px; }
+  .shot { flex: none; width: 176px; }
+  .frame { position: relative; width: 176px; aspect-ratio: 9 / 16; background: #000; border-radius: 4px; overflow: hidden; border: 1px solid #1c1c1c; }
+  .frame .txt { position: absolute; left: 12px; right: 12px; font-family: 'EB Garamond', serif; color: #f2f0eb; text-align: center; font-size: 15px; line-height: 1.25; }
+  .frame .mid { top: 50%; transform: translateY(-50%); font-size: 18px; }
+  .frame .small { font-size: 13px; color: rgba(242,240,235,.8); }
+  .frame .sheet { position: absolute; left: 10px; right: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .frame .sheet i { display: block; aspect-ratio: 4 / 3; background: center / cover no-repeat; }
+  .frame .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .frame .three i { display: block; aspect-ratio: 3 / 4; background: center / cover no-repeat; }
+  /* the beat: photographs, then words, stacked, all clear of the bottom fifth */
+  .frame.stack { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 8% 12px 22%; }
+  .frame.stack .txt, .frame.stack .sheet { position: static; left: auto; right: auto; }
+  .frame.stack .sheet, .frame.stack .three { width: 100%; }
+  .frame.stack .txt + .txt { margin-top: -4px; }
+  .note { margin-top: 9px; font-size: 11px; color: var(--dim); line-height: 1.45; }
+  .note b { color: var(--mid); font-weight: 500; }
+
+  .plan { border-top: 1px solid var(--line); padding: 26px 24px 60px; max-width: 820px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .plan h2 { font-size: 12px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+  .plan ul { padding-left: 18px; }
+  .plan li { margin-top: 4px; }
+  .plan h2 + ul, .plan table { margin-bottom: 18px; }
+  .plan table { border-collapse: collapse; font-size: 12px; }
+  .plan th, .plan td { text-align: left; padding: 5px 18px 5px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .plan th { color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>The weekly page, in our videos <span>· three ways to say it, to test · December 5</span></h1>
+  <a href="?v=a" data-v="a">A</a><a href="?v=b" data-v="b">B</a><a href="?v=c" data-v="c">C</a><a href="?">All</a>
+</div>
+
+<div class="intro">
+  <p><b>Taking part, winning, or both.</b> Noah, December 5: "Maybe this is something we A/B test, you know,
+  advertising kind of these submissions as taking part of a weekly photo competition or just, you know, having a
+  chance to win at something and have your photos showcased. Maybe a bit of both, maybe just one. Let's figure it
+  out."</p>
+  <p>Each way is one beat near the end of a video, just before the pre-order card, and the first line of its caption.
+  The rest of the video stays as its format has it. What all three may say, from
+  <span class="serif">marketing/facts.md</span>:</p>
+  <ul>
+    <li>Each week you can send 1 to 3 frames from the rolls that just developed, Monday to Thursday (Noah, December 5:
+    "lets do 1-3 per week"). The limit holds whatever you buy. How choosing and sending looks is still being designed,
+    so the words stay general about it.</li>
+    <li>The week's top three are shown the next Monday. Where they're shown is still open [?], and so is anything
+    winning gives beyond being shown [?].</li>
+    <li>It's free to enter, and no purchase ever helps anyone win (Noah, December 4: "Yes, keep it free").</li>
+  </ul>
+</div>
+
+<section class="way" id="a" data-v="a">
+  <div>
+    <div class="tag">A · take part</div>
+    <div class="name serif">A weekly photo competition</div>
+    <div class="what serif">Belonging. Everyone with a roll is in it together, every week. The closest to the shared
+    Monday.</div>
+    <dl class="facts">
+      <dt>On screen</dt><dd><span class="serif">Every week, a photo competition. Free to enter.</span></dd>
+      <dt>Caption</dt><dd><span class="serif">Each week, everyone can send up to three frames from their rolls to the weekly
+      page. Free to enter.</span></dd>
+      <dt>Picture</dt><dd>Many photographs at once, everyone's week</dd>
+      <dt>Tests</dt><dd>Does being part of something make people want in?</dd>
+      <dt>Mind</dt><dd>"Competition" makes it a contest, so the official rules have to be in the app (they do
+      anyway, Apple's 5.3.2).</dd>
+    </dl>
+  </div>
+  <div class="strip">
+    <div class="shot"><div class="frame stack"><div class="sheet" id="sheetA"></div><div class="txt" style="font-size:18px">Every week, a photo competition.</div><div class="txt small">Free to enter.</div></div><div class="note"><b>The beat.</b> About 2 seconds.</div></div>
+    <div class="shot"><div class="frame"><div class="txt mid">Flecker</div><div class="txt small" style="top:60%">Pre-order on the App Store</div></div><div class="note"><b>Then the end card.</b> The link once it exists.</div></div>
+  </div>
+</section>
+
+<section class="way" id="b" data-v="b">
+  <div>
+    <div class="tag">B · win</div>
+    <div class="name serif">Win the week</div>
+    <div class="what serif">Stakes. Three photographs are picked every Monday and shown to everyone. Being seen is
+    the prize.</div>
+    <dl class="facts">
+      <dt>On screen</dt><dd><span class="serif">Every Monday, three photographs win the week. Yours could be
+      one.</span></dd>
+      <dt>Caption</dt><dd><span class="serif">Send up to three frames from your rolls. On Monday, the week's top three are shown
+      on the weekly page [?: where].</span></dd>
+      <dt>Picture</dt><dd>The three photographs, side by side</dd>
+      <dt>Tests</dt><dd>Does the chance to be picked and shown make people want in?</dd>
+      <dt>Mind</dt><dd>Picks are made by people, on merit, not drawn. "Yours could be one" says what happens; "a
+      chance to win" alone could read like a draw. No prize named until it's decided.</dd>
+    </dl>
+  </div>
+  <div class="strip">
+    <div class="shot"><div class="frame stack"><div class="three" id="threeB"></div><div class="txt" style="font-size:18px">Every Monday, three photographs win the week.</div><div class="txt small">Yours could be one.</div></div><div class="note"><b>The beat.</b> About 2 seconds.</div></div>
+    <div class="shot"><div class="frame"><div class="txt mid">Flecker</div><div class="txt small" style="top:60%">Pre-order on the App Store</div></div><div class="note"><b>Then the end card.</b></div></div>
+  </div>
+</section>
+
+<section class="way" id="c" data-v="c">
+  <div>
+    <div class="tag">C · both</div>
+    <div class="name serif">Take part, and maybe win</div>
+    <div class="what serif">The ritual first, the stakes as the payoff. Everyone's week, then the three that are
+    shown.</div>
+    <dl class="facts">
+      <dt>On screen</dt><dd><span class="serif">A photo competition, every week. Free to enter.</span> Then:
+      <span class="serif">On Monday, the best three are shown.</span></dd>
+      <dt>Caption</dt><dd><span class="serif">Each week, everyone can send up to three frames from their rolls. Free to enter.
+      On Monday, the week's top three are shown on the weekly page [?: where].</span></dd>
+      <dt>Picture</dt><dd>Many photographs, then three</dd>
+      <dt>Tests</dt><dd>Is the pair stronger than either alone?</dd>
+      <dt>Mind</dt><dd>Two lines take longer to read: about 3 seconds, not 2.</dd>
+    </dl>
+  </div>
+  <div class="strip">
+    <div class="shot"><div class="frame stack"><div class="sheet" id="sheetC"></div><div class="txt" style="font-size:18px">A photo competition, every week.</div><div class="txt small">Free to enter.</div></div><div class="note"><b>The beat, first half.</b></div></div>
+    <div class="shot"><div class="frame stack"><div class="three" id="threeC"></div><div class="txt" style="font-size:18px">On Monday, the best three are shown.</div></div><div class="note"><b>Second half.</b> About 3 seconds in all.</div></div>
+    <div class="shot"><div class="frame"><div class="txt mid">Flecker</div><div class="txt small" style="top:60%">Pre-order on the App Store</div></div><div class="note"><b>Then the end card.</b></div></div>
+  </div>
+</section>
+
+<div class="plan">
+  <h2>How the test runs</h2>
+  <ul>
+    <li>Only once the weekly page is in the approved app with its official rules, and <span class="serif">facts.md</span>
+    says so. Until then no post mentions it. During the pre-order the line says what the app will do, never that
+    anyone has won.</li>
+    <li>The way of saying it is the only thing compared. The videos keep changing in structure, so the three ways
+    rotate through the day's three formats: each way sits in each format once every three days.</li>
+    <li>Nine days, so each way runs three times in each format.</li>
+    <li>Judged first by pre-order taps, then by sends and comments per 1,000 views. Once the app is out, by how many
+    people send a frame that week.</li>
+    <li>A way needs a clear lead, about one and a half times the others, the same rule as the formats. If two are
+    close, both stay: a bit of both.</li>
+  </ul>
+  <table>
+    <tr><th></th><th>First format</th><th>Second format</th><th>Third format</th></tr>
+    <tr><td>Day 1, 4, 7</td><td>A · take part</td><td>B · win</td><td>C · both</td></tr>
+    <tr><td>Day 2, 5, 8</td><td>B · win</td><td>C · both</td><td>A · take part</td></tr>
+    <tr><td>Day 3, 6, 9</td><td>C · both</td><td>A · take part</td><td>B · win</td></tr>
+  </table>
+  <h2>Rules every way keeps</h2>
+  <ul>
+    <li>Free to enter, 1 to 3 frames a week whatever you buy. Never tie a roll, Develop early or the pre-order to being
+    picked, or suggest that buying gets more entries.</li>
+    <li>No prize named until it's decided. No winner shown until there is one, with their OK.</li>
+    <li>Only our own photographs stand in for the week's three until real ones exist.</li>
+    <li>EB Garamond, upright. Text clear of the bottom fifth and the right edge, where the buttons sit.</li>
+  </ul>
+</div>
+
+<script>
+  // everyone's week: twelve frames across the three films; the week's three: one of each
+  const many = ['14__day','10__mono','34__digi','41__day','43__digi','05__day','39__mono','37__day','12__digi','09__day','40__mono','27__digi'];
+  const three = ['37__day','12__digi','39__mono'];
+  const img = (n) => `<i style="background-image:url(../../photos/lab/lab${n}.jpg)"></i>`;
+  for (const id of ['sheetA', 'sheetC']) document.getElementById(id).innerHTML = many.map(img).join('');
+  for (const id of ['threeB', 'threeC']) document.getElementById(id).innerHTML = three.map(img).join('');
+  const v = new URLSearchParams(location.search).get('v');
+  document.querySelectorAll('[data-v]').forEach((el) => el.classList.toggle('on', el.dataset.v === v));
+  if (v) document.getElementById(v)?.scrollIntoView();
+</script>
+</body>
+</html>

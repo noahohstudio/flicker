@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera · Bare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="explore.css">
+<style>
+  .bare .vf { margin: 0 max(0px, calc(var(--photo-margin) - 20px)); }
+  .bare .vf .say { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: #f5f5f7; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7); }
+  .event { position: absolute; left: 0; right: 0; bottom: 172px; text-align: center; color: #f5f5f7; }
+  .controls { position: absolute; left: 0; right: 0; bottom: 76px; height: 70px; display: flex; justify-content: center; }
+  .side { position: absolute; top: 50%; transform: translateY(-50%); color: #6e6e73; }
+  .shutter { width: 70px; height: 70px; border-radius: 50%; border: 2px solid #f5f5f7; display: grid; place-items: center; }
+  .shutter i { width: 56px; height: 56px; border-radius: 50%; background: rgba(245, 245, 247, 0.92); display: block; }
+</style>
+</head>
+<body class="bare">
+<script>
+window.EXPLORATION = {
+  n: 5,
+  title: 'Bare',
+  idea: 'Nothing but the scene and the shutter. The number of frames left sits beside it, small. Words show up only when something happens: low light, the last frame. Exposure shows only when it isn\'t zero. Swipe right for the Library, left for the Lab.',
+  screen: (d) => {
+    return `<div class="phone">
+      <div class="top" style="padding-top:112px">
+        <div class="vf"><img src="${d.img}" alt="">${d.low ? `<div class="say ui" style="${fs(14)}">Low light. Hold still.</div>` : ''}</div>
+      </div>
+      ${d.left === 1 ? `<div class="event ui" style="${fs(15)}">Last frame</div>` : ''}
+      <div class="controls ui">
+        ${d.ev ? `<span class="side" style="right:calc(50% + 62px);${fs(13)};color:#a1a1a6">${ev(d.ev)}</span>` : ''}
+        <button class="shutter" aria-label="Shutter"><i></i></button>
+        <span class="side" style="left:calc(50% + 62px);${fs(13)}">${d.left}</span>
+      </div>
+    </div>`;
+  },
+};
+</script>
+<script src="explore.js"></script>
+</body>
+</html>

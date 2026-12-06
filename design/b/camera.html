@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera – Flicker B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="screen cam">
+<div class="tools ui"><a href="settings.html" aria-label="Settings"><svg width="20" height="4" viewBox="0 0 20 4" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.6"/><circle cx="10" cy="2" r="1.6"/><circle cx="18" cy="2" r="1.6"/></svg></a></div>
+<div class="spill" style="--src:url(../photos/ref03.jpg)"></div>
+<div class="vf" id="vf"><img src="../photos/ref03.jpg" alt="Viewfinder: three friends with long hair, from behind"></div>
+<div class="edge ui"><span>Day</span><span class="dim">Develops Monday</span><span><span class="hi" id="left">7</span> of 12 left</span></div>
+<div class="deck ui">
+  <a class="out" href="lab.html">Lab</a>
+  <a class="shutter" id="shutter" href="full.html" aria-label="Take a photo"></a>
+  <a class="out" href="library.html">Library</a>
+</div>
+</main>
+<script>
+  const vf = document.getElementById('vf'), n = document.getElementById('left'), s = document.getElementById('shutter');
+  let left = 7;
+  s.addEventListener('click', e => {
+    e.preventDefault();
+    if (left <= 0) return;
+    vf.classList.add('shot'); s.classList.add('press');
+    setTimeout(() => { vf.classList.remove('shot'); s.classList.remove('press'); }, 80);
+    left -= 1; n.textContent = left;
+    if (left === 0) setTimeout(() => { location.href = 'full.html'; }, 900);
+  });
+</script>
+</body>
+</html>

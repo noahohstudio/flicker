@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera · Flicker C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="screen is-camera">
+
+<div class="cam">
+  <div class="window cam__window" id="win">
+    <img class="photo" src="../photos/ref03.jpg" alt="Viewfinder: four friends from behind, long hair in the evening light">
+    <div class="brightlines" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="curtain" id="curtain"></div>
+  </div>
+  <div class="deck">
+    <div class="deck__row">
+      <div class="deck__col"><div class="counter" id="counter" role="img" aria-label="7 of 12 frames left"><div class="slot"><div class="counter__housing"><svg class="counter__face" viewBox="-38 -38 76 76" aria-hidden="true"><defs><clipPath id="cw-counter"><path d="M-18.93 -27.03A33 33 0 0 1 18.93 -27.03L10.04 -14.34A17.5 17.5 0 0 0 -10.04 -14.34Z"/></clipPath></defs><path class="cw-bg" d="M-18.93 -27.03A33 33 0 0 1 18.93 -27.03L10.04 -14.34A17.5 17.5 0 0 0 -10.04 -14.34Z"/><g clip-path="url(#cw-counter)"><g class="counter__disc" style="--n:7"><g transform="rotate(0)"><text x="0" y="-25.2" dy="3.6">0</text></g><g transform="rotate(26)"><text x="0" y="-25.2" dy="3.6">1</text></g><g transform="rotate(52)"><text x="0" y="-25.2" dy="3.6">2</text></g><g transform="rotate(78)"><text x="0" y="-25.2" dy="3.6">3</text></g><g transform="rotate(104)"><text x="0" y="-25.2" dy="3.6">4</text></g><g transform="rotate(130)"><text x="0" y="-25.2" dy="3.6">5</text></g><g transform="rotate(156)"><text x="0" y="-25.2" dy="3.6">6</text></g><g transform="rotate(182)"><text x="0" y="-25.2" dy="3.6">7</text></g><g transform="rotate(208)"><text x="0" y="-25.2" dy="3.6">8</text></g><g transform="rotate(234)"><text x="0" y="-25.2" dy="3.6">9</text></g><g transform="rotate(260)"><text x="0" y="-25.2" dy="3.6">10</text></g><g transform="rotate(286)"><text x="0" y="-25.2" dy="3.6">11</text></g><g transform="rotate(312)"><text x="0" y="-25.2" dy="3.6">12</text></g></g></g><path class="cw-edge" d="M-18.93 -27.03A33 33 0 0 1 18.93 -27.03L10.04 -14.34A17.5 17.5 0 0 0 -10.04 -14.34Z"/><path class="cw-index" d="M0 -33.6l-2.9 -3.6h5.8z"/><circle class="screw" r="6.2"/><path class="screw-slot" d="M-4.2 1.6L4.2 -1.6"/></svg></div></div><span class="engr engr--s counter__label">of 12 left</span></div></div>
+      <div class="deck__col"><div class="slot"><button class="shutter" id="shutter" aria-label="Take a photo"><span class="shutter__cap"></span></button></div></div>
+      <div class="deck__col memo"><div class="slot"><div class="memo__slot"><div class="tab tab--day"><b>Day</b><small>12</small></div></div></div><span class="engr engr--s">Develops Monday</span></div>
+    </div>
+  </div>
+  <nav class="exits"><a class="engr" href="library.html">Library</a><a class="engr" href="settings.html">Settings</a><a class="engr" href="lab.html">Lab</a></nav>
+</div>
+
+</main>
+<script>
+let left = 7;
+const disc = document.querySelector('.counter__disc');
+const ctr = document.getElementById('counter');
+const btn = document.getElementById('shutter');
+const curtain = document.getElementById('curtain');
+btn.addEventListener('click', () => {
+  if (left <= 0) return;
+  curtain.animate([{opacity: 0}, {opacity: 1, offset: .25}, {opacity: 0}], {duration: 170, easing: 'linear'});
+  left -= 1;
+  disc.style.setProperty('--n', left);
+  ctr.setAttribute('aria-label', left + ' of 12 frames left');
+  if (left === 0) { btn.disabled = true; setTimeout(() => location.href = 'full.html', 900); }
+});
+</script>
+</body>
+</html>

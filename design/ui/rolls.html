@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two rolls · Flecker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* Flecker · two rolls of 12 a week, Two rolls v1 (Dec 5). Noah, Dec 5: "let's give them a pair of 12. And let's find
+     a way where we can visualize that. Maybe 2 dots under the 12, and then one goes blank after you use it, and the
+     other goes blank after you use that one", then "Maybe a small chip appears when you click 12 and it describes how
+     many shots you have left and then how many rolls you have left". Each rendition walks the week in the chosen
+     camera (v9 · A), every phone live. ?v=a under the 12 · ?v=b faint · ?v=c in the edge print */
+  * { font-style: normal !important; }
+  body { width: auto; min-height: 100vh; padding: var(--s-5) var(--s-5) 64px; }
+  .top { max-width: 760px; }
+  h1 { font-size: var(--t-large); font-weight: 400; line-height: 1.15; }
+  .lead { margin-top: var(--s-3); color: var(--ink-2); }
+  .notes { margin-top: var(--s-4); font-size: var(--t-small); color: var(--ink-2); display: grid; gap: var(--s-2); }
+  .notes b { font-weight: 400; color: var(--ink-1); }
+  section { margin-top: 48px; }
+  .head { display: flex; align-items: baseline; gap: var(--s-4); }
+  .head h2 { font-size: var(--t-body); font-weight: 400; }
+  .head button { font-size: var(--t-small); color: var(--ink-3); min-height: 32px; }
+  .head button:hover { color: var(--ink-2); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-4); margin-top: var(--s-3); }
+  .step .k { font-size: var(--t-small); color: var(--ink-2); max-width: 281px; min-height: 42px; }
+  .step .k span { color: var(--ink-3); margin-right: var(--s-1); }
+  .phone { position: relative; width: 281px; height: 612px; margin-top: var(--s-2); border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); background: #000; }
+  .phone iframe { position: absolute; left: 0; top: 0; width: 402px; height: 874px; border: 0; transform: scale(0.7); transform-origin: 0 0; background: #000; }
+  /* the counter at full size, cropped from a live phone, so the dots can be judged as they'd be on the glass */
+  .near { position: relative; width: 402px; height: 210px; margin-top: var(--s-2); overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule); background: #000; }
+  .near iframe { position: absolute; left: 0; top: -580px; width: 402px; height: 874px; border: 0; background: #000; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="notes">
+    <p><b>The week.</b> Two rolls of 12, each with its own film. The film for a roll can change until its first frame. The first roll’s twelfth frame turns its dot blank, the counter comes back to 12 and the shutter empties, the way the week starts, so you choose the second roll’s film. Both rolls develop Monday at 8 am.</p>
+    <p><b>The words</b> are the same in all three, so only the look changes: “7 frames left on this roll” and “1 more roll after this”, then “Your last roll this week” on the second roll. You said shots; the app has said frames everywhere so far, so I kept frames. The chip goes after 4 seconds, or a tap anywhere else.</p>
+    <p><b>Still to come</b>, one at a time: Out of film after both rolls (it still says “That’s the roll.”), whether one more roll adds a third dot, and how the library names two rolls that develop on the same Monday.</p>
+    <p>Every phone is live: tap the 12, or the shutter.</p>
+  </div>
+</div>
+<div id="flows"></div>
+<script>
+  const V = ['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('v')) ? new URLSearchParams(location.search).get('v') : 'a';
+  const R = {
+    a: { title: 'Two rolls v1 · A, under the 12', lead: 'Your note as you wrote it: two dots under the 12. A used roll’s dot becomes an empty ring. Tap the 12 and a small chip rises just above it with the frames and rolls left.' },
+    b: { title: 'Two rolls v1 · B, faint', lead: 'The same two dots, but a used roll’s dot fades rather than emptying, so it reads as spent. The chip sits on the viewfinder, by its corner above the 12, where the Camera app puts its zoom buttons.' },
+    c: { title: 'Two rolls v1 · C, in the edge print', lead: 'The dots as in A. No chip of its own: tap the 12 and the edge print above the shutter, where it says Develops Monday at 8 am, says the frames and rolls left instead, then goes back.' },
+  }[V];
+  document.getElementById('title').textContent = R.title;
+  document.getElementById('lead').textContent = R.lead;
+  document.title = R.title + ' · Flecker';
+
+  const cam = (x) => `camera.html?v=m&warm=blush&rolls=${V}${x}`;
+  const flows = [
+    { name: 'The week', steps: [
+      ['Monday morning. 12 frames, two rolls, no film yet', cam('')],
+      ['The first roll, under way. Tap the 12', cam('&film=Blush&left=7&chip=open')],
+      ['One frame left. Tap the shutter', cam('&film=Blush&left=1')],
+      ['The second roll. Choose its film', cam('&roll=2')],
+      ['The second roll, under way', cam('&roll=2&film=Mono&left=5&chip=open')],
+      ['Both rolls taken', cam('&roll=2&film=Mono&left=0')],
+    ] },
+  ];
+  const near = [
+    ['Both rolls to come', cam('&film=Blush&left=7')],
+    ['One roll used', cam('&roll=2&film=Mono&left=5')],
+    ['Both used', cam('&roll=2&film=Mono&left=0')],
+  ];
+  document.getElementById('flows').innerHTML = flows.map((f, i) => `<section><div class="head"><h2>${f.name}</h2><button type="button" data-again="${i}">Start again</button></div>
+    <div class="row" id="row${i}">${f.steps.map(([k, src], n) => `<div class="step"><p class="k"><span>${n + 1}</span>${k}</p><div class="phone"><iframe src="${src}" title="${k}" scrolling="no" loading="lazy"></iframe></div></div>`).join('')}</div></section>`).join('')
+    + `<section><div class="head"><h2>The counter at full size</h2></div>
+    <div class="row">${near.map(([k, src]) => `<div class="step"><p class="k">${k}</p><div class="near"><iframe src="${src}" title="${k}" scrolling="no" loading="lazy"></iframe></div></div>`).join('')}</div></section>`;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-again]'); if (!b) return;
+    document.querySelectorAll(`#row${b.dataset.again} iframe`).forEach((f) => { f.src = f.src; });
+  });
+</script>
+</body>
+</html>

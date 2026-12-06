@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera · Ring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="explore.css">
+<style>
+  .ex-ring .phone { background: #0c0c0c; }
+  .ex-ring .vf { margin: 0 var(--photo-margin); }
+  .meta { margin: 18px var(--photo-margin) 0; }
+  .meta a { color: #8e8e93; width: 70px; }
+  .meta a.r { text-align: right; }
+  .meta .stock { font-family: 'Libre Caslon Display', Georgia, serif; color: #f5f5f7; }
+  .controls { position: absolute; left: 0; right: 0; bottom: 96px; height: 108px; padding: 0 40px; }
+  .side { width: 70px; text-align: center; }
+  .side .v { color: #f5f5f7; }
+  .side .k { color: #6e6e73; margin-top: 3px; }
+  .ring { position: relative; width: 108px; height: 108px; display: grid; place-items: center; }
+  .ring svg { position: absolute; inset: 0; }
+  .ring i { width: 72px; height: 72px; border-radius: 50%; background: #efeff1; display: block; }
+  .under { position: absolute; left: 0; right: 0; bottom: 58px; text-align: center; font-family: 'Libre Caslon Text', Georgia, serif; font-style: normal; color: #a1a1a6; }
+</style>
+</head>
+<body class="ex-ring">
+<script>
+window.EXPLORATION = {
+  n: 6,
+  title: 'Ring',
+  idea: 'The shutter is the roll. Twelve segments ring the button and one goes dark with every frame, so the thing you press is the thing that counts down. One line under it says what happens next.',
+  screen: (d) => {
+    const r = 51, c = 54;
+    let arcs = '';
+    for (let i = 0; i < 12; i++) {
+      const a0 = (-90 + i * 30 + 2.5) * Math.PI / 180, a1 = (-90 + i * 30 + 27.5) * Math.PI / 180;
+      const p = `M${(c + r * Math.cos(a0)).toFixed(2)} ${(c + r * Math.sin(a0)).toFixed(2)} A${r} ${r} 0 0 1 ${(c + r * Math.cos(a1)).toFixed(2)} ${(c + r * Math.sin(a1)).toFixed(2)}`;
+      arcs += `<path d="${p}" fill="none" stroke-width="3" stroke-linecap="round" stroke="${i + 1 < d.frame ? 'rgba(245,245,247,0.14)' : '#f5f5f7'}"/>`;
+    }
+    const under = d.low ? 'Low light. Grain will show. Keep shooting.' : d.left === 1 ? 'Last frame. Then Monday.' : 'Develops Monday';
+    return `<div class="phone">
+      <div class="top" style="padding-top:88px">
+        <div class="vf"><img src="${d.img}" alt=""></div>
+        <div class="meta row ui"><a href="#" style="${fs(13)}">Library</a><span class="stock" style="${fs(21)}">Day</span><a href="#" class="r" style="${fs(13)}">Lab</a></div>
+      </div>
+      <div class="controls row ui">
+        <div class="side"><div class="v" style="${fs(15)}">${ev(d.ev)}</div><div class="k" style="${fs(10)}">exposure</div></div>
+        <button class="shutter ring" aria-label="Shutter"><svg viewBox="0 0 108 108">${arcs}</svg><i></i></button>
+        <div class="side"><div class="v" style="${fs(15)}">${d.left}</div><div class="k" style="${fs(10)}">left</div></div>
+      </div>
+      <div class="under ui" style="${fs(15)}">${under}</div>
+    </div>`;
+  },
+};
+</script>
+<script src="explore.js"></script>
+</body>
+</html>

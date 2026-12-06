@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=402">
+<meta name="robots" content="noindex">
+<title>Camera · Twelve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="explore.css">
+<style>
+  .twelve .phone { background: #0a0a0a; }
+  .twelve .vf { margin: 0 var(--photo-margin); }
+  .meta { margin: 22px var(--photo-margin) 0; }
+  .meta .k { color: #f5f5f7; }
+  .meta .m { color: #8e8e93; }
+  .marks { margin: 14px var(--photo-margin) 0; display: flex; gap: 6px; }
+  .marks i { flex: 1; height: 3px; border-radius: 1.5px; background: rgba(245, 245, 247, 0.8); display: block; }
+  .marks i.spent { background: rgba(245, 245, 247, 0.16); }
+  .marks i.next { background: #fff; height: 5px; margin-top: -1px; }
+  .say { margin: 16px var(--photo-margin) 0; color: #a1a1a6; line-height: 1.4; }
+  .evbar { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); height: 140px; width: 40px; }
+  .evbar .line { position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.55); }
+  .evbar .zero { position: absolute; right: 0; top: 50%; width: 7px; height: 1px; background: rgba(255, 255, 255, 0.55); }
+  .evbar .dot { position: absolute; right: -3px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #fff; }
+  .evbar .v { position: absolute; right: 14px; margin-top: -9px; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); white-space: nowrap; }
+  .controls { position: absolute; left: 0; right: 0; bottom: 70px; height: 78px; padding: 0 32px; }
+  .controls a { color: #8e8e93; width: 70px; }
+  .controls a.r { text-align: right; }
+  .shutter { width: 74px; height: 74px; border-radius: 50%; border: 1.5px solid #f5f5f7; display: grid; place-items: center; }
+  .shutter i { width: 62px; height: 62px; border-radius: 50%; background: #f5f5f7; display: block; }
+</style>
+</head>
+<body class="twelve">
+<script>
+window.EXPLORATION = {
+  n: 3,
+  title: 'Twelve',
+  idea: 'The roll is twelve marks. Spent ones fade, the next one is brighter. No number to read. Exposure lives on the viewfinder (drag up or down) and only shows when it isn\'t zero.',
+  screen: (d) => {
+    let marks = '';
+    for (let i = 1; i <= 12; i++) marks += `<i class="${i < d.frame ? 'spent' : i === d.frame ? 'next' : ''}"></i>`;
+    const y = 50 - (d.ev / 2) * 50;
+    const evbar = d.ev ? `<div class="evbar ui"><div class="line"></div><div class="zero"></div><div class="dot" style="top:${y}%"></div><div class="v" style="top:${y}%;${fs(13)}">${ev(d.ev)}</div></div>` : '';
+    return `<div class="phone">
+      <div class="top" style="padding-top:92px">
+        <div class="vf"><img src="${d.img}" alt="">${evbar}</div>
+        <div class="meta row ui" style="${fs(15)}"><span class="k">Day</span><span class="m">${d.left === 1 ? 'Last frame' : 'Monday'}</span></div>
+        <div class="marks ui">${marks}</div>
+        ${d.low ? `<div class="say ui" style="${fs(13)}">Low light. Hold still. It will come back grainy.</div>` : ''}
+      </div>
+      <div class="controls row ui">
+        <a href="#" style="${fs(13)}">Library</a>
+        <button class="shutter" aria-label="Shutter"><i></i></button>
+        <a href="#" class="r" style="${fs(13)}">Lab</a>
+      </div>
+    </div>`;
+  },
+};
+</script>
+<script src="explore.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Typeface workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Libre+Caslon+Text:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  /* Workshop for atom 1, the typeface. Dec 2 2026. Never italics (Noah, Dec 2). */
+  :root {
+    --bg: #0b0b0b; --line: #222; --dim: #77756f; --mid: #a6a49d; --text: #ecebe6;
+    --paper: #f4f1ea; --paper-text: #1a1a18; --paper-dim: #86827a;
+    --ink: #121212; --ink-text: #f2f0eb; --ink-dim: #807e78;
+    --s: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { font: 12px/1.45 -apple-system, 'Helvetica Neue', Helvetica, sans-serif; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  a { color: inherit; }
+
+  /* the bar */
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 24px; background: rgba(11, 11, 11, 0.94); border-bottom: 1px solid var(--line); }
+  .bar h1 { font-size: 12px; font-weight: 500; letter-spacing: 0.01em; margin-right: auto; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .seg { display: inline-flex; border: 1px solid #333; border-radius: 3px; overflow: hidden; }
+  .seg button { background: none; border: 0; padding: 4px 10px; color: var(--mid); cursor: pointer; }
+  .seg button + button { border-left: 1px solid #333; }
+  .seg button[aria-pressed="true"] { background: var(--text); color: #000; }
+  .ctl { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); }
+  .ctl input[type="range"] { width: 90px; accent-color: var(--text); }
+  .ctl input[type="text"] { width: 220px; background: #151515; border: 1px solid #333; border-radius: 3px; padding: 4px 8px; color: var(--text); }
+  .ctl input[type="checkbox"] { accent-color: var(--text); }
+
+  .intro { padding: 26px 24px 22px; max-width: 760px; color: var(--mid); font-size: 13px; line-height: 1.55; }
+  .intro b { color: var(--text); font-weight: 500; }
+
+  /* the faces */
+  .faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .face { background: var(--bg); padding: 22px 20px 26px; min-width: 0; }
+  .faces.one { grid-template-columns: 1fr; }
+  .faces.one .face { display: none; }
+  .faces.one .face.on { display: block; padding: 26px 24px 30px; }
+  .faces.one .face.on .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .faces.one .face.on .card { margin-top: 0; }
+  .faces.one .face.on { --s: 1.25; }
+
+  .head { display: flex; align-items: baseline; gap: 12px; }
+  .head .letter { font-family: var(--f); font-size: 34px; line-height: 1; }
+  .head .name { font-size: 13px; color: var(--text); }
+  .why { margin-top: 8px; color: var(--dim); line-height: 1.5; min-height: 54px; max-width: 420px; }
+  .face.chosen .head .name::after { content: ' · chosen'; color: #d9c58a; }
+
+  .label { color: var(--dim); margin: 0 0 6px; font-size: 11px; letter-spacing: 0.02em; }
+  .card { margin-top: 18px; }
+  .sheet { font-family: var(--f); font-feature-settings: 'lnum' 1; border-radius: 2px; overflow: hidden; }
+  .t { font-size: calc(var(--px) * var(--s) * var(--adj, 1)); }
+
+  /* paper or ink */
+  .sheet.tone { background: var(--paper); color: var(--paper-text); }
+  .sheet.tone .d { color: var(--paper-dim); }
+  body.ink .sheet.tone { background: var(--ink); color: var(--ink-text); box-shadow: 0 0 0 1px #262626; }
+  body.ink .sheet.tone .d { color: var(--ink-dim); }
+
+  .mark { padding: 26px 22px 24px; }
+  .mark .w { line-height: 1; letter-spacing: -0.01em; }
+  .mark .l { margin-top: 10px; line-height: 1.25; }
+  .mark .b { margin-top: 14px; line-height: 1.5; max-width: 34em; }
+
+  /* camera: always dark, it's the viewfinder */
+  .cam { background: #000; color: #f2f0eb; padding: 22px 18px 18px; max-width: 320px; }
+  .cam img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cam .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .cam .cap { margin-top: 14px; }
+  .cam .sub { margin-top: 4px; color: #a8a59e; }
+  .cam .nav { margin-top: 22px; color: #8d8b85; }
+
+  .contact { padding: 16px 16px 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
+  .contact figure img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .contact figcaption { margin-top: 5px; display: flex; justify-content: space-between; line-height: 1.2; }
+
+  .wall { padding: 22px 22px 20px; display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: end; }
+  .wall img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .wall .lab div + div { margin-top: 3px; }
+  .wall .lab .h { margin-bottom: 6px; }
+
+  .note { padding: 16px 18px; }
+  .note .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .note .h { margin-top: 6px; }
+  .note .m { margin-top: 2px; line-height: 1.35; }
+
+  .nums { padding: 16px 18px; line-height: 1.5; }
+  .yours { padding: 18px 18px 20px; line-height: 1.25; word-wrap: break-word; }
+
+  .choose { margin-top: 20px; }
+  .choose > button, .form button { background: none; border: 1px solid #3a3a3a; border-radius: 3px; padding: 6px 12px; color: var(--text); cursor: pointer; }
+  .choose > button:hover, .form button:hover { border-color: var(--text); }
+  .form { display: none; margin-top: 10px; }
+  .form.open { display: block; }
+  .form textarea { width: 100%; min-height: 64px; resize: vertical; background: #141414; border: 1px solid #333; border-radius: 3px; padding: 8px; color: var(--text); font: inherit; }
+  .form .acts { display: flex; gap: 8px; margin-top: 8px; }
+  .form .acts .go { background: var(--text); color: #000; border-color: var(--text); }
+  .said { margin-top: 10px; color: var(--mid); }
+
+  /* references */
+  .refs { padding: 34px 24px 60px; }
+  .refs h2 { font-size: 13px; font-weight: 500; }
+  .refs .sub { margin-top: 6px; color: var(--dim); max-width: 760px; line-height: 1.55; }
+  .refs h3 { margin: 28px 0 12px; font-size: 11px; font-weight: 400; color: var(--dim); letter-spacing: 0.02em; }
+  .grid { columns: 5 210px; column-gap: 14px; }
+  .grid a { display: block; break-inside: avoid; margin-bottom: 16px; text-decoration: none; }
+  .grid img { display: block; width: 100%; background: #161616; min-height: 60px; }
+  .grid span { display: block; margin-top: 6px; color: var(--mid); line-height: 1.35; }
+  .grid a:hover span { color: var(--text); }
+
+  @media (max-width: 1100px) {
+    .faces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .faces.one .face.on .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .faces { grid-template-columns: 1fr; }
+    .faces.one .face.on .cards { grid-template-columns: 1fr; }
+    .ctl input[type="text"] { width: 160px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Flicker <span>· atom 1 ·</span> Typeface</h1>
+  <div class="seg" id="view" role="group" aria-label="View">
+    <button data-v="all">All four</button><button data-v="caslon">A</button><button data-v="newsreader">B</button><button data-v="source">C</button><button data-v="garamond">D</button>
+  </div>
+  <div class="seg" id="tone" role="group" aria-label="Paper or ink">
+    <button data-t="paper">Paper</button><button data-t="ink">Ink</button>
+  </div>
+  <label class="ctl">Size <input type="range" id="size" min="0.8" max="1.5" step="0.05" value="1"></label>
+  <label class="ctl"><input type="checkbox" id="match" checked> Same x-height</label>
+  <label class="ctl">Your words <input type="text" id="words" value="Take photos that matter." spellcheck="false"></label>
+</header>
+
+<p class="intro">Four upright serifs, each set in Flicker's own places: the camera, a contact sheet, a wall label for one frame, the Monday note, and the numbers. <b>Pick the one that is Flicker.</b> With "Same x-height" on, every face is scaled so its lowercase letters stand the same height, so you compare the shapes and not the sizes; turn it off to see each at its true size. Keys: 1–4 for one face, 0 for all four. References from photobooks and galleries are below.</p>
+
+<main class="faces" id="faces"></main>
+
+<section class="refs">
+  <h2>References · Are.na</h2>
+  <p class="sub" id="channel">Pulled from photobooks and gallery walls on Are.na. Each one opens its block on Are.na. All twenty are in your private channel, <a href="https://www.are.na/noah-oh-lzrmzfw11lq/flicker-w8ll44zftxw" target="_blank" rel="noopener"><b>flicker</b></a>.</p>
+  <h3>Photobooks and catalogues</h3>
+  <div class="grid" id="books"></div>
+  <h3>Gallery walls</h3>
+  <div class="grid" id="walls"></div>
+</section>
+
+<script>
+  const FACES = [
+    { key: 'caslon', v: 'v1a', letter: 'A', name: 'Libre Caslon Text', f: "'Libre Caslon Text'", why: 'The serif you saw in A · Gallery. Caslon, redrawn for reading on screens. Warm, a little old-fashioned, with a big lowercase.' },
+    { key: 'newsreader', v: 'v1b', letter: 'B', name: 'Newsreader', f: "'Newsreader'", why: 'Drawn for reading on screens, with optical sizes: it changes its drawing for small and large text. Calm and editorial, like a good magazine.' },
+    { key: 'source', v: 'v1c', letter: 'C', name: 'Source Serif 4', f: "'Source Serif 4'", why: 'Adobe’s open serif, also with optical sizes. Sturdy and plain at small sizes, so labels and numbers stay crisp on the camera.' },
+    { key: 'garamond', v: 'v1d', letter: 'D', name: 'EB Garamond', f: "'EB Garamond'", why: 'A revival of Garamond. The softest and most literary of the four. Its lowercase is small, so it runs light at small sizes.' },
+  ];
+  const PIECE = 'sc-mx6m3u9w-8and';
+  const P = '../../photos/', CAM = '../../explore/camera/img/vf-day.jpg';
+  const SHEET = [['ref02', 1, 'Tue'], ['ref03', 2, 'Tue'], ['ref04', 3, 'Wed'], ['ref06', 4, 'Thu'], ['ref08', 5, 'Thu'], ['ref09', 6, 'Sat']];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const t = (px) => `class="t" style="--px:${px}px"`;
+
+  function face(F) {
+    return `<section class="face" data-key="${F.key}" style="--f:${F.f}">
+      <div class="head"><span class="letter">${F.letter}</span><span class="name">${F.name}</span></div>
+      <p class="why">${F.why}</p>
+      <div class="cards">
+        <div class="card"><p class="label">The name</p>
+          <div class="sheet tone mark">
+            <div class="w t" style="--px:44px">Flicker</div>
+            <div class="l t" style="--px:20px">Take photos that matter.</div>
+            <p class="b t" style="--px:14px">Twelve frames a week, one stock. Your photos arrive every Monday at 8 am.</p>
+          </div></div>
+        <div class="card"><p class="label">Camera</p>
+          <div class="sheet cam">
+            <img src="${CAM}" alt="">
+            <div class="cap row"><span class="t" style="--px:20px">6 · Day</span><span class="t" style="--px:13px;color:#a8a59e">7 of 12</span></div>
+            <div class="sub t" style="--px:13px">Seven frames left. Develops Monday.</div>
+            <div class="nav row"><span class="t" style="--px:13px">Library</span><span class="t" style="--px:13px">Lab</span></div>
+          </div></div>
+        <div class="card"><p class="label">Contact sheet</p>
+          <div class="sheet tone contact">
+            ${SHEET.map(([img, n, d]) => `<figure><img src="${P}${img}.jpg" alt=""><figcaption><span class="t" style="--px:11px">${n}</span><span class="t d" style="--px:11px">${d}</span></figcaption></figure>`).join('')}
+          </div></div>
+        <div class="card"><p class="label">Wall label for one frame</p>
+          <div class="sheet tone wall">
+            <img src="${P}ref08.jpg" alt="">
+            <div class="lab">
+              <div class="h t" style="--px:17px">Frame 5</div>
+              <div class="t" style="--px:12px">Thursday 3 December</div>
+              <div class="t d" style="--px:12px">Day · 1/60</div>
+            </div>
+          </div></div>
+        <div class="card"><p class="label">Monday, 8 am</p>
+          <div class="sheet tone note">
+            <div class="row"><span class="t d" style="--px:11px">Flicker</span><span class="t d" style="--px:11px">8:00</span></div>
+            <div class="h t" style="--px:15px">Lab Day</div>
+            <div class="m t" style="--px:13px">Your roll is in. Twelve frames, developed in Day.</div>
+          </div></div>
+        <div class="card"><p class="label">Numbers</p>
+          <div class="sheet tone nums">
+            <div class="t" style="--px:18px">0123456789</div>
+            <div class="t d" style="--px:13px">1/15 · −⅓ · 8:00 · 7 of 12 · 11:59 pm</div>
+          </div></div>
+        <div class="card"><p class="label">Your words</p>
+          <div class="sheet tone yours"><div class="t mine" style="--px:24px"></div></div></div>
+      </div>
+      <div class="choose">
+        <button class="open">Choose ${F.letter}</button>
+        <div class="form">
+          <textarea placeholder="Why, in your words (optional). It goes on the desk as the decision."></textarea>
+          <div class="acts"><button class="go">Log ${F.letter} · ${F.name} on the desk</button><button class="cancel">Cancel</button></div>
+        </div>
+        <p class="said" hidden></p>
+      </div>
+    </section>`;
+  }
+  const faces = document.getElementById('faces');
+  faces.innerHTML = FACES.map(face).join('');
+
+  // controls, remembered per viewer
+  const store = { get(k, d) { try { return localStorage.getItem('tw.' + k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('tw.' + k, v); } catch (e) {} } };
+  function setView(v) {
+    faces.classList.toggle('one', v !== 'all');
+    faces.querySelectorAll('.face').forEach((el) => el.classList.toggle('on', el.dataset.key === v));
+    document.querySelectorAll('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+    store.set('view', v);
+  }
+  function setTone(tn) {
+    document.body.classList.toggle('ink', tn === 'ink');
+    document.querySelectorAll('#tone button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === tn));
+    store.set('tone', tn);
+  }
+  document.getElementById('view').onclick = (e) => e.target.dataset.v && setView(e.target.dataset.v);
+  document.getElementById('tone').onclick = (e) => e.target.dataset.t && setTone(e.target.dataset.t);
+  const size = document.getElementById('size');
+  size.oninput = () => { document.documentElement.style.setProperty('--s', size.value); store.set('size', size.value); };
+  const words = document.getElementById('words');
+  const putWords = () => { faces.querySelectorAll('.mine').forEach((el) => (el.textContent = words.value)); store.set('words', words.value); };
+  words.oninput = putWords;
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    const k = { 0: 'all', 1: 'caslon', 2: 'newsreader', 3: 'source', 4: 'garamond' }[e.key];
+    if (k) setView(k);
+  });
+
+  // same x-height: measure each face's lowercase once the fonts are in, and scale to the tallest
+  const match = document.getElementById('match');
+  function measure() {
+    const c = document.createElement('canvas').getContext('2d');
+    const xh = FACES.map((F) => { c.font = `400 100px ${F.f}`; return c.measureText('x').actualBoundingBoxAscent; });
+    const top = Math.max(...xh);
+    faces.querySelectorAll('.face').forEach((el, i) => el.style.setProperty('--adj', match.checked ? (top / xh[i]).toFixed(3) : 1));
+    store.set('match', match.checked ? '1' : '0');
+  }
+  match.onchange = measure;
+
+  // choosing: the desk's own choice, a decision in Noah's words; the other three go to the archive
+  faces.querySelectorAll('.face').forEach((el, i) => {
+    const F = FACES[i], form = el.querySelector('.form'), said = el.querySelector('.said');
+    el.querySelector('.open').onclick = () => form.classList.toggle('open');
+    el.querySelector('.cancel').onclick = () => form.classList.remove('open');
+    el.querySelector('.go').onclick = async () => {
+      const why = el.querySelector('textarea').value.trim();
+      try {
+        const r = await fetch('/api/desk', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ collection: 'screens', id: PIECE, patch: { choose: F.v, why } }) });
+        if (!r.ok) throw new Error(await r.text());
+        form.classList.remove('open');
+        el.classList.add('chosen');
+        said.hidden = false; said.textContent = `Chosen. ${F.letter} · ${F.name} is on the desk as a decision${why ? ', in your words' : ''}.`;
+        faces.querySelectorAll('.choose > button').forEach((b) => (b.disabled = true));
+      } catch (err) {
+        said.hidden = false; said.textContent = `Couldn't reach the desk. Tell Claude: ${F.letter}, ${F.name}.`;
+      }
+    };
+  });
+
+  // references from Are.na: [block id, image key, what it is, group]
+  const REFS = [
+    [52984382, '52984382/original_2d4802d7b4c4f47d8263ba09172f6756.webp', 'Tyler Mitchell identity', 'books'],
+    [36368792, '36368792/original_1e5d2b5e16c98b8d0b0184c5d2567df1.jpg', 'Pia-Paulina Guilmoth, Flowers Drink the River', 'books'],
+    [557369, '557369/original_d52f784313ad477e20160301-3-bxowvv.jpg', 'Museum signage design, title page', 'books'],
+    [26206089, '26206089/original_4773ba68ab43e75520240207-2-ov2sb2.png', 'Catalogue 20', 'books'],
+    [52872043, '52872043/original_fd49bb5252e4a123845203f7ec823c5b.jpg', 'A Common Purpose', 'books'],
+    [11311746, '11311746/original_72f8c152fb3ff6ce20210324-4-19qy20b.jpg', 'When Fact Is Fiction: Documentary Art in the Post-Truth Era', 'books'],
+    [25722787, '25722787/original_24bd3f1358ba5407d8dfc93a5ed54163.jpg', 'Visionnaire 22, Mario Testino, 1997', 'books'],
+    [39740154, '39740154/original_093a70497dce72e5ccfb4a06550e535c.webp', 'Stanley/Barker, cover', 'books'],
+    [52756946, '52756946/original_8684dcda3e2f412273ddc267c65673c4.jpg', 'ÇA VA, Eva: photobook spread', 'books'],
+    [51796922, '51796922/original_d42be4673f437cc92f5507e2611d310e.jpg', 'Atelier artists exhibition', 'books'],
+    [48683180, '48683180/original_968605a25312a867f8a225152adcc846.jpeg', 'Small photograph, wide margin', 'books'],
+    [53581618, '53581618/original_08518cc59efc2e433a15e07ba4598899.jpg', 'Exhibition catalogue for archivausstellung', 'books'],
+    [35529973, '35529973/original_7dbb3b3eb8a2c9aafc5856187a22d64d.jpg', 'Table of contents, PP Museum', 'books'],
+    [9312277, '9312277/original_1b7410038f592fdd7bd59d3164f5cdcf.png', 'A Seat at the Table, lyric book', 'books'],
+    [26307478, '26307478/original_36cabf5eaa00fbd164635c0855e32c4b.jpg', 'Home Crosses Borders', 'walls'],
+    [14590829, '14590829/original_dec0d0be2d0482ebe3bafa276e63bf57.jpg', 'Modern Couples, Barbican', 'walls'],
+    [31280752, '31280752/original_ed06d40d328715921b7efd3d80796be1.jpg', 'Wall label', 'walls'],
+    [17940432, '17940432/original_15251fa3525c355fb4d08fd5096f8663.jpg', 'Arch Schools, Center for Architecture, 2013', 'walls'],
+    [4257918, '4257918/original_ad40ba0a05ded4c8dbf7a7b926662b05.jpg', 'Wall text on blue', 'walls'],
+    [53464408, '53464408/original_aa2e92cc6301e3abecdd9171aca4208c.jpg', 'Wall text', 'walls'],
+  ];
+  const img = (key) => 'https://images.are.na/' + btoa(JSON.stringify({ bucket: 'arena_images', key, edits: { resize: { width: 600, height: 600, fit: 'inside', withoutEnlargement: true }, webp: { quality: 75 }, jpeg: { quality: 75 }, rotate: null } }));
+  for (const g of ['books', 'walls']) {
+    document.getElementById(g).innerHTML = REFS.filter((r) => r[3] === g).map(([id, key, what]) =>
+      `<a href="https://www.are.na/block/${id}" target="_blank" rel="noopener"><img src="${img(key)}" alt="" loading="lazy"><span>${esc(what)}</span></a>`).join('');
+  }
+
+  // start where the viewer left it
+  setView(store.get('view', 'all'));
+  setTone(store.get('tone', 'paper'));
+  size.value = store.get('size', '1'); size.oninput();
+  words.value = store.get('words', words.value); putWords();
+  match.checked = store.get('match', '1') === '1';
+  document.fonts.ready.then(measure);
+
+  // once chosen, the page says so (the desk keeps the decision)
+  fetch('/api/desk').then((r) => r.json()).then((d) => {
+    const sc = d.screens.find((x) => x.id === PIECE), v = sc && sc.versions.find((x) => x.status === 'Chosen');
+    const i = v ? FACES.findIndex((F) => F.v === v.id) : -1;
+    if (i < 0) return;
+    const el = faces.querySelectorAll('.face')[i], F = FACES[i];
+    el.classList.add('chosen');
+    faces.querySelectorAll('.choose > button').forEach((b) => (b.disabled = true));
+    const said = el.querySelector('.said'); said.hidden = false; said.textContent = `Chosen on ${new Date(v.chosen).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}.`;
+    document.querySelector('.intro b').textContent = `Chosen: ${F.letter} · ${F.name}.`;
+  }).catch(() => {});
+</script>
+</body>
+</html>
